@@ -152,7 +152,7 @@ public struct DataImportView: View {
 
           Text(Strings.DataImporter.importDataViewTutorialButtonTitle)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color(braveSystemName: .textInteractive))
+            .foregroundStyle(Color(uiColor: .scoutAccentAdaptive))
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12.0)
 

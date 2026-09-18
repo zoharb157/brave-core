@@ -5,6 +5,7 @@
 
 import BraveStrings
 import BraveUI
+import DesignSystem
 import Shared
 import SwiftUI
 
@@ -47,7 +48,7 @@ public struct OnboardingBottomBarView: View {
           .padding()
       }
       .frame(height: 44)
-      .background(Color(braveSystemName: .buttonBackground))
+      .background(Color.scoutAccent)
       .accentColor(Color(braveSystemName: .schemesOnPrimary))
       .clipShape(Capsule())
       .padding(.horizontal, 16)

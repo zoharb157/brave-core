@@ -53,7 +53,11 @@ public struct GlassFilledButtonStyle: ButtonStyle {
         .regular
           .tint(
             isEnabled
-              ? Color(braveSystemName: .primitivePrimary40) : Color(uiColor: .tertiarySystemFill)
+              // The same accent the non-glass style above already uses. This
+              // is the path that actually runs on a current OS, so retinting
+              // only the legacy one left every filled button — the tab tray's
+              // done button loudest among them — still wearing the old brand.
+              ? Color.scoutAccent : Color(uiColor: .tertiarySystemFill)
           )
           .interactive(isEnabled),
         in: .capsule

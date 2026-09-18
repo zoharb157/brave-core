@@ -6,6 +6,7 @@
 import BraveCore
 import BraveShared  // Strings (should be moved to this module)
 import BraveUI
+import DesignSystem
 import Foundation
 import Shared
 
@@ -156,7 +157,7 @@ private class ShareTrackersView: UIView {
     let actionButton = InsetButton().then {
       $0.addTarget(self, action: #selector(tappedActionButton), for: .touchUpInside)
 
-      $0.backgroundColor = UIColor(braveSystemName: .buttonBackground)
+      $0.backgroundColor = UIColor.scoutAccent
       $0.contentEdgeInsets = UX.actionButtonInsets
       $0.layer.cornerRadius = 20
       $0.layer.cornerCurve = .continuous

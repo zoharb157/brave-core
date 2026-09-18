@@ -14,10 +14,10 @@ public struct OutlineButtonStyle: ButtonStyle {
   public func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .modifier(ButtonLabelModifier())
-      .foregroundStyle(Color(braveSystemName: isEnabled ? .textInteractive : .textDisabled))
+      .foregroundStyle(isEnabled ? Color.scoutAccent : Color(braveSystemName: .textDisabled))
       .background {
         if configuration.isPressed {
-          Color(braveSystemName: .buttonBackground).opacity(0.1)
+          Color.scoutAccent.opacity(0.1)
         }
       }
       .background(

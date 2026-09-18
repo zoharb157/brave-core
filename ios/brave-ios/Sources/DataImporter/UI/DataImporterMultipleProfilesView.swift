@@ -58,10 +58,10 @@ struct DataImporterMultipleProfilesView: View {
             } label: {
               HStack {
                 Image(braveSystemName: "leo.user.picture")
-                  .foregroundStyle(Color(braveSystemName: .iconInteractive))
+                  .foregroundStyle(Color(uiColor: .scoutAccentAdaptive))
 
                 Text(profile.localizedCapitalized)
-                  .foregroundStyle(Color(braveSystemName: .textInteractive))
+                  .foregroundStyle(Color(uiColor: .scoutAccentAdaptive))
                   .padding(.vertical, 12.0)
 
                 Spacer()

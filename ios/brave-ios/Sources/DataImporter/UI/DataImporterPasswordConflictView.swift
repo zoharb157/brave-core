@@ -70,7 +70,7 @@ struct DataImporterPasswordConflictView: View {
               Strings.DataImporter
                 .importStatePasswordConflictKeepImportedPasswordsTitle
             )
-            .foregroundStyle(Color(braveSystemName: .textInteractive))
+            .foregroundStyle(Color(uiColor: .scoutAccentAdaptive))
             .frame(maxWidth: .infinity)
           }
         )

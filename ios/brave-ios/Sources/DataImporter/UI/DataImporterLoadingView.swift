@@ -14,7 +14,7 @@ struct DataImporterLoadingView: View {
       ProgressView()
         .progressViewStyle(BraveProgressStyleCircular(thickness: 5, speed: 3.0))
         .backgroundStyle(Color(braveSystemName: .blurple20))
-        .foregroundStyle(Color(braveSystemName: .iconInteractive))
+        .foregroundStyle(Color(uiColor: .scoutAccentAdaptive))
         .frame(width: 40, height: 40)
 
       VStack {

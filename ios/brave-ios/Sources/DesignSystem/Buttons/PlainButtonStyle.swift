@@ -14,10 +14,10 @@ public struct PlainBorderedButtonStyle: ButtonStyle {
   public func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .modifier(ButtonLabelModifier())
-      .foregroundStyle(Color(braveSystemName: isEnabled ? .textInteractive : .textDisabled))
+      .foregroundStyle(isEnabled ? Color.scoutAccent : Color(braveSystemName: .textDisabled))
       .background {
         if isEnabled {
-          Color(braveSystemName: .buttonBackground)
+          Color.scoutAccent
             .opacity(0.05)
             .mix(
               with: Color(braveSystemName: .fixedForeground),

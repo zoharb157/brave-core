@@ -41,4 +41,17 @@ extension Color {
 extension UIColor {
   public static let scoutAccent = UIColor(
     red: 0x54 / 255, green: 0x40 / 255, blue: 0x96 / 255, alpha: 1)
+  /// The lighter violet, for dark surfaces. The deep accent is tuned to sit on
+  /// white and goes muddy on a dark chrome.
+  public static let scoutAccentLight = UIColor(
+    red: 0x85 / 255, green: 0x70 / 255, blue: 0xD2 / 255, alpha: 1)
+  /// The accent as browser chrome needs it: deep on light, lighter on dark.
+  ///
+  /// Mirrors how Nala pairs `primitivePrimary40` with `primitivePrimary70`,
+  /// which is what this replaces. One value rather than two written out at
+  /// each call site, because chrome reads every one of them and a single
+  /// missed pair is a blue link in a violet toolbar.
+  public static let scoutAccentAdaptive = UIColor { traits in
+    traits.userInterfaceStyle == .dark ? .scoutAccentLight : .scoutAccent
+  }
 }

@@ -4,6 +4,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import BraveUI
+import DesignSystem
 import Foundation
 import Shared
 import UIKit
@@ -16,7 +17,7 @@ struct OnboardingCommon {
     /// A negative spacing is needed to make rounded corners for details view visible.
     static let negativeSpacing = -16.0
     static let descriptionContentInset = 25.0
-    static let linkColor: UIColor = UIColor(braveSystemName: .textInteractive)
+    static let linkColor: UIColor = .scoutAccentAdaptive
     static let animationContentInset = 50.0
     static let checkboxInsets = -44.0
 
@@ -28,7 +29,7 @@ struct OnboardingCommon {
     static func primaryButton(text: String = Strings.OBContinueButton) -> UIButton {
       let button = RoundInterfaceButton().then {
         $0.setTitle(text, for: .normal)
-        $0.backgroundColor = UIColor(braveSystemName: .buttonBackground)
+        $0.backgroundColor = UIColor.scoutAccent
         $0.setTitleColor(UIColor(braveSystemName: .schemesOnPrimary), for: .normal)
         $0.contentEdgeInsets = UIEdgeInsets(top: 12, left: 25, bottom: 12, right: 25)
       }

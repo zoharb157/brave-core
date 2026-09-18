@@ -84,8 +84,13 @@ struct StandardBrowserColors: BrowserColors {
     .init(lightRGBA: 0x2124_2A80, darkRGBA: 0xEDEE_F180)
   }
 
+  // Scout's accent, not Nala's primary. These two are the browser's own
+  // chrome — every interactive label and active icon in the toolbar, the URL
+  // bar and the tab tray reads them — and `primitivePrimary40` is Brave's
+  // blurple. The tokens ship in a prebuilt xcframework and cannot be retinted
+  // where they are defined, so the swap happens here, once, for all of it.
   var textInteractive: UIColor {
-    .init(light: .primitivePrimary40, dark: .primitivePrimary70)
+    .scoutAccentAdaptive
   }
 
   var iconDefault: UIColor {
@@ -97,7 +102,7 @@ struct StandardBrowserColors: BrowserColors {
   }
 
   var iconActive: UIColor {
-    .init(light: .primitivePrimary40, dark: .primitivePrimary70)
+    .scoutAccentAdaptive
   }
 
   var browserButtonBackgroundHover: UIColor {
@@ -113,7 +118,7 @@ struct StandardBrowserColors: BrowserColors {
   }
 
   var tabSwitcherSelectedCellBorder: UIColor {
-    .init(braveSystemName: .buttonBackground)
+    .scoutAccentAdaptive
   }
 
   var tabSwitcherCellBackground: UIColor {
@@ -191,8 +196,10 @@ struct PrivateModeBrowserColors: BrowserColors {
     .init(rgba: 0xEEEB_FF80)
   }
 
+  // Always the lighter violet here: private chrome is dark in both
+  // appearances, which is why Brave used `primitivePrimary70` alone.
   var textInteractive: UIColor {
-    .init(braveSystemName: .primitivePrimary70)
+    .scoutAccentLight
   }
 
   var iconDefault: UIColor {
@@ -204,7 +211,7 @@ struct PrivateModeBrowserColors: BrowserColors {
   }
 
   var iconActive: UIColor {
-    .init(braveSystemName: .primitivePrimary70)
+    .scoutAccentLight
   }
 
   var browserButtonBackgroundHover: UIColor {
@@ -224,7 +231,7 @@ struct PrivateModeBrowserColors: BrowserColors {
   }
 
   var tabSwitcherSelectedCellBorder: UIColor {
-    .init(braveSystemName: .buttonBackground)
+    .scoutAccentAdaptive
   }
 
   var tabSwitcherBackground: UIColor {
