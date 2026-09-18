@@ -432,20 +432,33 @@ public final class ScoutActivityReporter {
     }
   }
 
-  /// Whether a batch is already in flight.
+  /// How many events are in the batch currently being sent, zero when idle.
   ///
-  /// Without this, two flushes overlap — the second sends events the first is
-  /// still carrying, and whichever fails last decides what goes back on the
-  /// queue.
-  private var isSending = false
+  /// It stops two flushes overlapping — the second would send events the first
+  /// is still carrying, and whichever failed last would decide what goes back
+  /// on the queue — and it is the third term in what counts as lost: events in
+  /// flight are still in memory and still have a chance.
+  private var inFlight = 0
+
+  /// Visits this phone could not get into the log, as far as it can tell.
+  ///
+  /// Everything it counted as enqueued and has nowhere left to try again from.
+  /// Zero in the ordinary case. Shown on the activity screen, and sent with
+  /// the next report so the parent's page can say the same number — two views
+  /// of one log disagreeing about how complete it is would be worse than
+  /// neither of them mentioning it.
+  public var unreportedCount: Int {
+    ReportDelivery.lost(
+      unsent: Preferences.Scout.reportsUnsent.value, pending: pending.count, inFlight: inFlight)
+  }
 
   public func flush() {
     flushTask?.cancel()
     flushTask = nil
-    guard !pending.isEmpty, !isSending else { return }
+    guard !pending.isEmpty, inFlight == 0 else { return }
     let batch = Array(pending.prefix(50))
     pending.removeFirst(batch.count)
-    isSending = true
+    inFlight = batch.count
 
     // Events enqueued and no longer anywhere in memory: lost, whatever the
     // reason. Worked out here rather than counted at the moment of loss,
@@ -479,7 +492,7 @@ public final class ScoutActivityReporter {
       case .unsendable:
         break
       }
-      self.isSending = false
+      self.inFlight = 0
       if assertion != .invalid { UIApplication.shared.endBackgroundTask(assertion) }
       if !self.pending.isEmpty { self.scheduleFlush() }
     }

@@ -20,6 +20,8 @@ struct ScoutActivityView: View {
   private enum Load: Equatable { case loading, loaded, failed }
 
   @State private var records: [ScoutActivityReporter.ActivityRecord] = []
+  /// Visits the phone never managed to report. Almost always zero.
+  @State private var unreported = 0
   @State private var state: Load = .loading
   @State private var filter: Filter = .all
 
@@ -91,6 +93,24 @@ struct ScoutActivityView: View {
         }
       }
 
+      // Above the list, not inside it: this is about the list as a whole, and
+      // a row placed in the timeline would have to claim a time nobody knows.
+      // Rows that never arrived read exactly like an afternoon when nothing
+      // happened, which is the one thing this log must not say by accident.
+      if unreported > 0 {
+        Section {
+          Text(
+            String(
+              format: Strings.ScoutProtection.activityUnreported,
+              unreported == 1
+                ? Strings.ScoutProtection.activityUnreportedVisitsOne
+                : String(format: Strings.ScoutProtection.activityUnreportedVisitsOther, unreported))
+          )
+          .font(.footnote)
+          .foregroundStyle(Color(braveSystemName: .textSecondary))
+        }
+      }
+
       if state == .loaded {
         ForEach(days) { day in
           Section {
@@ -149,6 +169,9 @@ struct ScoutActivityView: View {
     if records.isEmpty { state = .loading }
     do {
       records = try await ScoutActivityReporter.shared.recentActivity()
+      // Read after the load, which flushes first: a batch that got through on
+      // the way in should not still be counted as missing.
+      unreported = ScoutActivityReporter.shared.unreportedCount
       state = .loaded
     } catch {
       state = .failed

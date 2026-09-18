@@ -403,6 +403,32 @@ extension Strings {
       value: "Every link Scout was asked to open, kept for 30 days.",
       comment: "Footer under the full activity list"
     )
+    /// Shown above the log when visits are known to be missing from it.
+    ///
+    /// Rows that never arrived look exactly like an afternoon when nothing
+    /// happened, and that is the one thing this log must not be able to say by
+    /// accident. `%@` is a count of visits.
+    public static let activityUnreported = NSLocalizedString(
+      "scoutProtection.activityUnreported",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "%@ could not be added to this log. Scout was closed or offline before it could send them.",
+      comment: "Notice that some visits are missing from the activity list; %@ is a count like '3 visits'"
+    )
+    public static let activityUnreportedVisitsOne = NSLocalizedString(
+      "scoutProtection.activityUnreportedVisitsOne",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "1 visit",
+      comment: "Singular count of visits missing from the activity list"
+    )
+    public static let activityUnreportedVisitsOther = NSLocalizedString(
+      "scoutProtection.activityUnreportedVisitsOther",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "%d visits",
+      comment: "Plural count of visits missing from the activity list"
+    )
     public static let activityEmpty = NSLocalizedString(
       "scoutProtection.activityEmpty",
       tableName: "BraveShared",
