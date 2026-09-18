@@ -4,6 +4,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import BraveUI
+import DesignSystem
 import Foundation
 import Shared
 import UIKit
@@ -138,7 +139,11 @@ class SearchActionsCell: UICollectionViewCell, CollectionViewReusable {
       $0.layer.cornerRadius = DesignUX.buttonCornerRadius
       $0.layer.borderColor = nil
       $0.layer.borderWidth = 0.0
-      $0.backgroundColor = UIColor(braveSystemName: .buttonBackground)
+      // Not `buttonBackground`. Nala ships as a prebuilt xcframework generated
+      // from Brave's Figma, so the token cannot be retinted here — it renders
+      // Brave's blurple, and this card is the first thing Scout shows when the
+      // address bar is tapped.
+      $0.backgroundColor = .scoutAccent
       $0.titleLabel?.font = buttonTitleFont
       $0.setTitleColor(
         UIColor(braveSystemName: .schemesOnPrimary),
@@ -150,7 +155,7 @@ class SearchActionsCell: UICollectionViewCell, CollectionViewReusable {
     secondaryButton.do {
       $0.backgroundColor = .clear
       $0.titleLabel?.font = buttonTitleFont
-      $0.setTitleColor(UIColor(braveSystemName: .textInteractive), for: .normal)
+      $0.setTitleColor(.scoutAccent, for: .normal)
       $0.contentEdgeInsets = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
     }
   }
