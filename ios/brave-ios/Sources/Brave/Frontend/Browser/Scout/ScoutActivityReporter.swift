@@ -58,6 +58,21 @@ extension Preferences.Scout {
   /// and is nearly always zero — so the one figure that says protection was
   /// bypassed read zero however often it happened.
   public static let sitesContinued = Preferences.Option<Int>(key: "scout.tally.continued", default: 0)
+  /// Events this phone has enqueued and not yet got through to the log.
+  ///
+  /// The queue itself is held in memory and nowhere else, deliberately: a
+  /// browsing record must not be written to this phone's disk. So a batch the
+  /// app dies holding is gone, and rows that never arrive read exactly like a
+  /// quiet afternoon. This count is what survives, and it is only a count —
+  /// it says some visits are missing, never which. A number does not become a
+  /// history.
+  ///
+  /// Kept as "not yet delivered" rather than "lost", because the phone cannot
+  /// tell the two apart until it next gets through. Anything this counts that
+  /// is no longer in memory by then was lost, and that subtraction is the
+  /// figure the parent's page prints.
+  public static let reportsUnsent = Preferences.Option<Int>(
+    key: "scout.reports-unsent", default: 0)
   /// Wrong PINs in a row, and the wait the latest one earned. Kept here rather
   /// than in memory so force-quitting the app does not hand back a clean slate.
   public static let pinFailures = Preferences.Option<Int>(key: "scout.pin.failures", default: 0)
@@ -78,9 +93,18 @@ extension Preferences.Scout {
 /// what lets a page that slipped through be traced back to the verdict that
 /// allowed it.
 ///
-/// It is strictly after the fact. Reporting is batched, never awaited by a
-/// navigation, and a failure is dropped rather than retried forever — a log
-/// must not be able to slow down or break the browsing it describes.
+/// It is strictly after the fact. Reporting is batched and never awaited by a
+/// navigation: a log must not be able to slow down or break the browsing it
+/// describes.
+///
+/// A batch that fails is tried again, in memory only. The rule this keeps is
+/// that nothing waiting to be sent is ever written to this phone's disk — a
+/// browser must not carry a list of everywhere it has been — and holding a
+/// failed batch in the same capped array it already sat in is not a breach of
+/// it. What cannot be delivered at all is counted, and only counted: the next
+/// report that gets through says how many visits are missing, so the parent's
+/// page can admit to the hole instead of showing fewer rows and looking like a
+/// quiet afternoon.
 @MainActor
 public final class ScoutActivityReporter {
   public static let shared = ScoutActivityReporter()
@@ -377,14 +401,26 @@ public final class ScoutActivityReporter {
 
   private func enqueue(_ event: [String: Any]) {
     pending.append(event)
-    if pending.count > Self.maxPending {
-      pending.removeFirst(pending.count - Self.maxPending)
-    }
+    // Counted on the way in, not on the way out. The queue lives in memory, so
+    // the app dying takes it with no chance to count anything then; this is
+    // already on disk when that happens, and the next report that gets through
+    // works out how many never made it.
+    Preferences.Scout.reportsUnsent.value += 1
+    trimToCap()
     if pending.count >= Self.batchSize {
       flush()
     } else {
       scheduleFlush()
     }
+  }
+
+  /// Drops the oldest events once the queue is over its cap.
+  ///
+  /// They stay counted in `reportsUnsent`: they were enqueued and never
+  /// delivered, which is exactly what that number is for.
+  private func trimToCap() {
+    guard pending.count > Self.maxPending else { return }
+    pending.removeFirst(pending.count - Self.maxPending)
   }
 
   private func scheduleFlush() {
@@ -396,44 +432,96 @@ public final class ScoutActivityReporter {
     }
   }
 
+  /// Whether a batch is already in flight.
+  ///
+  /// Without this, two flushes overlap — the second sends events the first is
+  /// still carrying, and whichever fails last decides what goes back on the
+  /// queue.
+  private var isSending = false
+
   public func flush() {
     flushTask?.cancel()
     flushTask = nil
-    guard !pending.isEmpty else { return }
+    guard !pending.isEmpty, !isSending else { return }
     let batch = Array(pending.prefix(50))
     pending.removeFirst(batch.count)
+    isSending = true
 
-    Task { [session] in
-      // The token says whose record this is. The install id used to travel
-      // with each event and be believed, which made the log writable by
-      // anyone who could name an install.
-      guard let token = await self.deviceToken(),
-        let body = try? JSONSerialization.data(
-          withJSONObject: [
-            "deviceToken": token,
-            "events": batch,
-            // The parent's page shows each visit on this phone's clock. The
-            // server runs in UTC and has no other way to know which day a
-            // late-evening visit belongs to.
-            "timeZone": TimeZone.current.identifier,
-          ])
-      else { return }
-      var request = URLRequest(url: Self.endpoint)
-      request.httpMethod = "POST"
-      request.setValue("kid-safe", forHTTPHeaderField: "x-app-id")
-      request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-      request.httpBody = body
+    // Events enqueued and no longer anywhere in memory: lost, whatever the
+    // reason. Worked out here rather than counted at the moment of loss,
+    // because the commonest loss is the app being killed, and nothing runs
+    // then to do the counting.
+    let lost = ReportDelivery.lost(
+      unsent: Preferences.Scout.reportsUnsent.value, pending: pending.count,
+      inFlight: batch.count)
 
-      // Dropped on failure, deliberately. A retry queue here would mean the
-      // browser holding on to a list of everywhere it has been, which is
-      // exactly what this should not become.
-      guard let (_, response) = try? await session.data(for: request) else { return }
-      // A token can expire, or be burned by turning sharing off. Minting a
-      // fresh one costs nothing and is what the phone would do on next launch
-      // anyway; doing it here means one rejected batch rather than a log that
-      // quietly stops for ninety days.
-      if (response as? HTTPURLResponse)?.statusCode == 401 { await self.forgetDeviceToken() }
+    // iOS suspends the process a moment after the app goes to the background,
+    // and this is called from exactly that notification. Without an assertion
+    // the request is cut off mid-flight — and the events are already off the
+    // queue, so they go with it. That is the ordinary end of a browsing
+    // session, not an edge case: below `batchSize`, backgrounding is what
+    // sends the last few links of an afternoon.
+    let assertion = UIApplication.shared.beginBackgroundTask(withName: "scout.activity.flush")
+
+    Task { @MainActor in
+      switch await self.send(batch, lost: lost) {
+      case .sent:
+        // Everything not in memory has now been accounted for — delivered, or
+        // admitted to as lost. What is left is what is still here.
+        Preferences.Scout.reportsUnsent.value = self.pending.count
+      case .retry:
+        // Back on the queue, oldest first. This is the same memory, the same
+        // cap, and the same lifetime as before the attempt: putting a failed
+        // batch back is not a new exposure. What the design refuses is a retry
+        // queue on disk, and nothing here survives the app.
+        self.pending.insert(contentsOf: batch, at: 0)
+        self.trimToCap()
+      case .unsendable:
+        break
+      }
+      self.isSending = false
+      if assertion != .invalid { UIApplication.shared.endBackgroundTask(assertion) }
+      if !self.pending.isEmpty { self.scheduleFlush() }
     }
+  }
+
+  /// Sends one batch, and the count of events that never made it into one.
+  private func send(_ batch: [[String: Any]], lost: Int) async -> ReportDelivery {
+    // The token says whose record this is. The install id used to travel with
+    // each event and be believed, which made the log writable by anyone who
+    // could name an install.
+    guard let token = await deviceToken() else { return .retry }
+    var payload: [String: Any] = [
+      "deviceToken": token,
+      "events": batch,
+      // The parent's page shows each visit on this phone's clock. The server
+      // runs in UTC and has no other way to know which day a late-evening
+      // visit belongs to.
+      "timeZone": TimeZone.current.identifier,
+    ]
+    // Only the number. The reason there is no queue on disk is that a browser
+    // must not keep a list of everywhere it has been; a count does not become
+    // one, and it is the difference between a page that says visits are
+    // missing and one that silently shows fewer rows.
+    if lost > 0 { payload["dropped"] = lost }
+    guard let body = try? JSONSerialization.data(withJSONObject: payload) else {
+      return .unsendable
+    }
+    var request = URLRequest(url: Self.endpoint)
+    request.httpMethod = "POST"
+    request.setValue("kid-safe", forHTTPHeaderField: "x-app-id")
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.httpBody = body
+
+    guard let (_, response) = try? await session.data(for: request),
+      let status = (response as? HTTPURLResponse)?.statusCode
+    else { return .retry }
+    // A token can expire, or be burned by turning sharing off. Minting a fresh
+    // one costs nothing and is what the phone would do on next launch anyway;
+    // the batch is kept either way, because a rejected credential says nothing
+    // about the events it was carrying.
+    if status == 401 { forgetDeviceToken() }
+    return ReportDelivery.of(status: status)
   }
 
   private func observeLifecycle() {
