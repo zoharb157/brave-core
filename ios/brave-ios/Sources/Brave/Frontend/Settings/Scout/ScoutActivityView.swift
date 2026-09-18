@@ -215,9 +215,13 @@ private struct ActivityRow: View {
   }
 
   private var symbol: String {
+    // A block someone walked through is the one row here that means protection
+    // did not stop it, and it looked exactly like the ones that did: the same
+    // raised hand, in the same rose. It takes the arrow this list already uses
+    // for going through something.
+    if record.continued { return "arrow.turn.down.right" }
     switch record.decision {
     case .allow:
-      if record.continued { return "arrow.turn.down.right" }
       return record.reason == .unavailable ? "questionmark.circle" : "checkmark.circle"
     case .warn: return "exclamationmark.circle"
     case .block: return "hand.raised.fill"
@@ -229,7 +233,9 @@ private struct ActivityRow: View {
     // Amber, not mint: nothing was established about the page.
     case .allow: return record.reason == .unavailable ? scoutAmber : scoutMint
     case .warn: return scoutAmber
-    case .block: return scoutRose
+    // Amber for one that was walked through. Rose means stopped everywhere
+    // else on this screen, and this one was not.
+    case .block: return record.continued ? scoutAmber : scoutRose
     }
   }
 
@@ -247,10 +253,18 @@ private struct ActivityRow: View {
     case .warn:
       return Strings.ScoutProtection.activityWarned
     case .block:
-      return BlockRecordRow.why(
+      // `why` answers what it was blocked for and has never read `continued`,
+      // so a bypassed block said only the reason — the same sentence as one
+      // that held. Both facts belong in the row, and the order is the order
+      // they matter in.
+      let why = BlockRecordRow.why(
         BlockRecord(
           site: record.site, reason: record.reason, categories: record.categories,
           date: record.date, continued: record.continued))
+      guard record.continued else { return why }
+      return String(
+        format: Strings.ScoutProtection.continuedAnywayReason,
+        Strings.ScoutProtection.continuedAnyway, why)
     }
   }
 

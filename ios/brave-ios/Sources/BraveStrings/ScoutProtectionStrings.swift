@@ -513,6 +513,18 @@ extension Strings {
       value: "Opened anyway",
       comment: "Badge on a blocked site the user chose to continue to"
     )
+    /// A block the user walked through, said together with what it was for.
+    ///
+    /// The row showed the reason alone, exactly as a block that held — so the
+    /// one entry meaning protection did not stop it was the one entry that did
+    /// not say so. First `%@` is "Opened anyway", second is the reason.
+    public static let continuedAnywayReason = NSLocalizedString(
+      "scoutProtection.continuedAnywayReason",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "%1$@ — %2$@",
+      comment: "Joins 'Opened anyway' to the reason a site was blocked"
+    )
     public static let blockedReasonUnsafe = NSLocalizedString(
       "scoutProtection.blockedReasonUnsafe",
       tableName: "BraveShared",
