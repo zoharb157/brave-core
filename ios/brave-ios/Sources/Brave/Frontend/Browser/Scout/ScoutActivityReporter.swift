@@ -400,6 +400,13 @@ public final class ScoutActivityReporter {
   // MARK: - Sending
 
   private func enqueue(_ event: [String: Any]) {
+    var event = event
+    // Minted here, so it is the same id however the batches are later cut,
+    // and the same id on every attempt to send it. A batch the server took
+    // whose reply was lost coming back is sent again; without this the
+    // parent's log shows that visit twice, and a log that turns one visit into
+    // two is one a parent stops believing.
+    event["eventId"] = UUID().uuidString
     pending.append(event)
     // Counted on the way in, not on the way out. The queue lives in memory, so
     // the app dying takes it with no chance to count anything then; this is
@@ -440,6 +447,15 @@ public final class ScoutActivityReporter {
   /// flight are still in memory and still have a chance.
   private var inFlight = 0
 
+  /// An id for the lost-visit figure currently being reported, held until a
+  /// report carrying it lands.
+  ///
+  /// The figure rides on a batch that is retried until it gets through, and
+  /// the server counts what it is told. Reusing one id lets it overwrite its
+  /// own earlier figure rather than adding to it, so a report that took four
+  /// attempts does not tell a parent four times as much is missing.
+  private var lostReportId: String?
+
   /// Visits this phone could not get into the log, as far as it can tell.
   ///
   /// Everything it counted as enqueued and has nowhere left to try again from.
@@ -467,6 +483,8 @@ public final class ScoutActivityReporter {
     let lost = ReportDelivery.lost(
       unsent: Preferences.Scout.reportsUnsent.value, pending: pending.count,
       inFlight: batch.count)
+    if lost > 0, lostReportId == nil { lostReportId = UUID().uuidString }
+    let lostId = lostReportId
 
     // iOS suspends the process a moment after the app goes to the background,
     // and this is called from exactly that notification. Without an assertion
@@ -477,11 +495,13 @@ public final class ScoutActivityReporter {
     let assertion = UIApplication.shared.beginBackgroundTask(withName: "scout.activity.flush")
 
     Task { @MainActor in
-      switch await self.send(batch, lost: lost) {
+      switch await self.send(batch, lost: lost, lostId: lostId) {
       case .sent:
         // Everything not in memory has now been accounted for — delivered, or
         // admitted to as lost. What is left is what is still here.
         Preferences.Scout.reportsUnsent.value = self.pending.count
+        // The figure landed, so the next one to be lost is a new figure.
+        self.lostReportId = nil
       case .retry:
         // Back on the queue, oldest first. This is the same memory, the same
         // cap, and the same lifetime as before the attempt: putting a failed
@@ -499,7 +519,7 @@ public final class ScoutActivityReporter {
   }
 
   /// Sends one batch, and the count of events that never made it into one.
-  private func send(_ batch: [[String: Any]], lost: Int) async -> ReportDelivery {
+  private func send(_ batch: [[String: Any]], lost: Int, lostId: String?) async -> ReportDelivery {
     // The token says whose record this is. The install id used to travel with
     // each event and be believed, which made the log writable by anyone who
     // could name an install.
@@ -516,7 +536,10 @@ public final class ScoutActivityReporter {
     // must not keep a list of everywhere it has been; a count does not become
     // one, and it is the difference between a page that says visits are
     // missing and one that silently shows fewer rows.
-    if lost > 0 { payload["dropped"] = lost }
+    if lost > 0 {
+      payload["dropped"] = lost
+      if let lostId { payload["droppedId"] = lostId }
+    }
     guard let body = try? JSONSerialization.data(withJSONObject: payload) else {
       return .unsendable
     }
