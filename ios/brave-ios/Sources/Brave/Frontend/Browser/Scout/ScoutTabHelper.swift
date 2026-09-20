@@ -146,7 +146,17 @@ public class ScoutTabHelper: TabPolicyDecider, @preconcurrency TabObserver {
     // AI-analyses the page, which takes seconds. What happens during those
     // seconds is the one place a supervised phone and a self-supervised one
     // part ways.
-    switch NavigationGuard.missBehaviour(supervised: ScoutSupervision.shared.isOn) {
+    // An address already shaped like a trap takes the waiting path whoever is
+    // using the phone. That is not a block and not a second opinion: the real
+    // verdict still decides, and a legitimate page at an odd address opens a
+    // few seconds later than it would have. What it stops is a phishing page
+    // being readable — and typeable into — for the whole time its verdict is
+    // in flight, which is the only time it needs.
+    let behaviour =
+      NavigationGuard.mayRenderWhileChecking(requestURL)
+      ? NavigationGuard.missBehaviour(supervised: ScoutSupervision.shared.isOn)
+      : .wait
+    switch behaviour {
 
     // Supervised: nothing renders until the verdict lands. Show that work
     // rather than freezing the tab — cancel, show the checking page, and hand

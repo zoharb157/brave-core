@@ -140,6 +140,30 @@ public final class NavigationGuard {
     return Decision(type: .allow, verdict: verdict, reason: .security)
   }
 
+  /// Whether a page at this address should be allowed to render while the
+  /// check that judges it is still running.
+  ///
+  /// Only ever consulted where nothing knows anything yet — `decideImmediately`
+  /// returned nil — so this is not a second opinion about a page something has
+  /// already judged. It does not decide anything: the real verdict still does,
+  /// and this only says whether to show it before or after.
+  ///
+  /// An unsupervised phone renders while it waits, which is the right trade
+  /// almost always: the seconds cost nothing and the page is taken back if the
+  /// verdict is bad. A phishing page is where it stops being right. Those same
+  /// seconds are its entire working life — long enough to draw a sign-in form
+  /// and be typed into — and taking the page back afterwards does not untype a
+  /// password.
+  ///
+  /// `.dangerous` alone. `.doubtful` means "would not survive a second look",
+  /// and the check about to run is that second look. At the dangerous line the
+  /// shape is a brand parked in a subdomain of somewhere else, or credentials
+  /// in front of the host — `resolveFailure` already refuses both outright
+  /// when no check can run, so waiting a moment for one is the milder answer.
+  public static func mayRenderWhileChecking(_ url: URL) -> Bool {
+    AddressRisk.judge(url).level != .dangerous
+  }
+
   /// What to do when the check produced no answer at all.
   ///
   /// The fail mode is the user's choice and it decides this, with one thing
