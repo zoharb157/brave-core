@@ -372,27 +372,38 @@ public class ScoutTabHelper: TabPolicyDecider, @preconcurrency TabObserver {
     takeBackIfCertificateIsWrong(tab)
   }
 
-  /// Takes the page back when it loaded over a certificate that did not check
-  /// out, on a supervised phone.
+  /// Answers a page that loaded over a certificate that did not check out.
   ///
   /// A certificate that fails brings up the browser's own warning, and behind
   /// "Advanced" is a button that goes on anyway — the exact tap that makes an
   /// intercepted connection or a fake hotspot work. Nothing is asked of the
   /// guard along that path: the page commits, and this is the first thing to
-  /// hear about it. So it is taken back here, the way the optimistic path
-  /// takes back a page whose verdict arrived late.
+  /// hear about it.
   ///
-  /// Only while supervised. On a phone that is its own, the warning and the
-  /// choice behind it are the browser's own and stay as they are.
+  /// Supervised, it is taken back, the way the optimistic path takes back a
+  /// page whose verdict arrived late.
+  ///
+  /// Unsupervised, the choice stands. It was made at an explicit warning by
+  /// someone the phone belongs to, and Scout's rule everywhere else is that
+  /// the user's own answer wins — `decideImmediately` consults their allow
+  /// list before it consults the threat lists, for the same reason.
+  ///
+  /// But it is written down. This used to return before recording anything, so
+  /// the one tap that undoes HTTPS left no trace in the log the user can read
+  /// — and a browser that counts what it checked and what it let through
+  /// should not be silent about the most consequential thing it let through.
+  /// The row says warned and continued, which is what happened.
   private func takeBackIfCertificateIsWrong(_ tab: some TabState) {
-    guard ScoutSupervision.shared.isOn,
-      tab.visibleSecureContentState == .invalidCertificate,
+    guard tab.visibleSecureContentState == .invalidCertificate,
       let url = tab.visibleURL, InternalURL(url) == nil
     else { return }
 
-    let decision = Scout.Decision(type: .block, reason: .insecureCertificate)
+    let supervised = ScoutSupervision.shared.isOn
+    let decision = Scout.Decision(
+      type: supervised ? .block : .warn, reason: .insecureCertificate)
     ScoutActivityReporter.shared.record(
-      decision, for: url, source: .none, isPrivate: tab.isPrivate)
+      decision, for: url, source: .none, isPrivate: tab.isPrivate, continued: !supervised)
+    guard supervised else { return }
     Self.note(decision, for: url, in: tab)
     ScoutPages.record(decision, for: url)
     showScoutPage(for: url, in: tab)
