@@ -55,6 +55,19 @@ struct ScoutProtectionView: View {
   @State private var allowedCount = 0
   @State private var blockedCount = 0
   @State private var recent: [BlockRecord] = []
+  @State private var threatLists = ScoutThreatListStore.Protection(
+    answering: 0, sources: 0, newestDownload: nil)
+  /// What the threat-list row says, in the order the facts matter.
+  private var threatListDetail: String {
+    guard let downloaded = threatLists.newestDownload else {
+      return Strings.ScoutProtection.threatListsPending
+    }
+    if threatLists.isLapsed { return Strings.ScoutProtection.threatListsLapsed }
+    if threatLists.isPartial { return Strings.ScoutProtection.threatListsPartial }
+    return String(
+      format: Strings.ScoutProtection.threatListsUpdated,
+      RelativeDateTimeFormatter().localizedString(for: downloaded, relativeTo: Date()))
+  }
   @State private var checkedCount = 0
   @State private var blockedTally = 0
   @State private var continuedTally = 0
@@ -122,6 +135,18 @@ struct ScoutProtectionView: View {
         }
         .disabled(supervised)
         .tint(scoutViolet)
+
+        // Named here because its absence is invisible everywhere else. Past
+        // their age the lists answer nothing and every page takes the ordinary
+        // route — the right call for stale data, and also phishing protection
+        // ending without a word. A date is enough: it is always true, it needs
+        // no special case for a phone that has just been installed, and a
+        // reader can see for themselves whether it is recent.
+        row(
+          symbol: threatLists.isLapsed ? "exclamationmark.triangle" : "checklist",
+          title: Strings.ScoutProtection.threatListsTitle,
+          detail: threatListDetail
+        )
       }
 
       Section(Strings.ScoutProtection.beyondScout) {
@@ -227,6 +252,7 @@ struct ScoutProtectionView: View {
     blockedCount = services.siteRules.sites(.block).count
     recent = services.blockLog.entries
     checkedCount = services.checkedSiteCount
+    threatLists = ScoutThreatListStore.shared.protection
     // Not `recent.count`: the list below is capped, so past that cap the card
     // would stop counting while blocks kept happening.
     blockedTally = services.blockedSiteCount

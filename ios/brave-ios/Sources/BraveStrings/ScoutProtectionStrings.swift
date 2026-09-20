@@ -408,6 +408,44 @@ extension Strings {
     /// Rows that never arrived look exactly like an afternoon when nothing
     /// happened, and that is the one thing this log must not be able to say by
     /// accident. `%@` is a count of visits.
+    /// The row naming the downloaded phishing and malware lists.
+    public static let threatListsTitle = NSLocalizedString(
+      "scoutProtection.threatListsTitle",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "Phishing and malware lists",
+      comment: "Settings row for the public threat lists Scout downloads"
+    )
+    /// `%@` is a relative time such as "2 hours ago".
+    public static let threatListsUpdated = NSLocalizedString(
+      "scoutProtection.threatListsUpdated",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "Updated %@",
+      comment: "Detail showing when the threat lists were last downloaded"
+    )
+    public static let threatListsPartial = NSLocalizedString(
+      "scoutProtection.threatListsPartial",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "One of the two is out of date and is not blocking. It will be fetched again shortly.",
+      comment: "Detail when only one of the two threat lists is current"
+    )
+    /// Shown when nothing from the lists is being blocked at all.
+    public static let threatListsLapsed = NSLocalizedString(
+      "scoutProtection.threatListsLapsed",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "Out of date, so they are not blocking anything. Scout still checks every link; only the published lists have stopped.",
+      comment: "Detail when the threat lists have expired and block nothing"
+    )
+    public static let threatListsPending = NSLocalizedString(
+      "scoutProtection.threatListsPending",
+      tableName: "BraveShared",
+      bundle: .module,
+      value: "Not downloaded yet. Scout still checks every link.",
+      comment: "Detail before the first threat list download has landed"
+    )
     public static let activityUnreported = NSLocalizedString(
       "scoutProtection.activityUnreported",
       tableName: "BraveShared",

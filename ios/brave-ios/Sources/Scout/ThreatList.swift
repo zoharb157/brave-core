@@ -29,6 +29,22 @@ public protocol ThreatListProviding {
 public final class ThreatList: ThreatListProviding {
   public var count: Int { hosts.count }
 
+  /// When this data was fetched, so a screen can say how old the protection
+  /// it is offering actually is.
+  public var downloadedAt: Date { builtAt }
+
+  /// Whether this list is still answering.
+  ///
+  /// Past `maxAge` `listsAsThreat` returns false for everything, which is the
+  /// right answer — stale threat data keeps a cleaned-up site blocked with
+  /// nothing on the page to explain it. But it is also protection quietly
+  /// ending, and nothing outside this type could tell. The same reading the
+  /// lookup does, offered to whatever wants to say so out loud.
+  public var isAnswering: Bool {
+    let age = now().timeIntervalSince(builtAt)
+    return age > -Self.clockSlack && age < maxAge
+  }
+
   private let hosts: Set<String>
   private let perPageHosts: Set<String>
   private let builtAt: Date

@@ -101,6 +101,37 @@ public final class ScoutThreatListStore: ThreatListProviding {
     }
   }
 
+  /// What the phone's threat lists are currently worth.
+  ///
+  /// Past their age the lists answer false to everything and every page takes
+  /// the ordinary route — which is the right call for stale data, and is also
+  /// phishing protection ending with nothing anywhere saying so. A phone in a
+  /// drawer for a fortnight, or a publisher having a bad week, gets there
+  /// quietly. This is what lets a screen say it out loud.
+  public struct Protection: Sendable {
+    /// Lists still answering, out of the sources there are.
+    public let answering: Int
+    public let sources: Int
+    /// The most recent successful download, or nil if there has never been one.
+    public let newestDownload: Date?
+
+    /// Nothing is being blocked from a list at all.
+    public var isLapsed: Bool { answering == 0 }
+    /// Some source is answering and some is not — one publisher down, or one
+    /// download that never landed.
+    public var isPartial: Bool { answering > 0 && answering < sources }
+  }
+
+  public var protection: Protection {
+    lock.lock()
+    let lists = current
+    lock.unlock()
+    return Protection(
+      answering: lists.filter(\.isAnswering).count,
+      sources: Self.sources.count,
+      newestDownload: lists.map(\.downloadedAt).max())
+  }
+
   /// Whether `url` is on either list.
   ///
   /// Non-isolated so `NavigationGuard` — a plain, non-actor type — can call it
