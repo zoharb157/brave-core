@@ -4,8 +4,27 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 body {
-  --primary-color: #4a46e0;
-  --primary-color-hover: #251491;
+  /* Scout's violet, not Brave's blurple. These drive the primary button and
+   * the secondary button's text and border on every Chromium-rendered page
+   * that links this file: the net error page, both large interstitials, the
+   * connection-help page and the interception disclosure. Keep them in step
+   * with Color.scoutAccent in ios/brave-ios/Sources/DesignSystem/Colors/. */
+  --primary-color: #544096;
+  --primary-color-hover: #3e2f72;
+
+  /* Chromium's stock palette, retinted at the source rather than rule by
+   * rule. neterror.css and interstitial_common.css reach for these directly
+   * in places no --primary-color override can reach -- the suggestion links
+   * under "Try:", the small-link colour inside the narrow-viewport media
+   * queries, the dino runner's focus ring -- and every one of those rules
+   * reads the variable rather than a literal. Redefining the four variables
+   * here catches all of them, and because this file is the fork's own it
+   * needs no patch against upstream and survives a gclient sync untouched.
+   * Hues sit at ~253deg to match --primary-color; the lightness of each one
+   * tracks the Google value it replaces, so contrast is preserved. */
+  --google-blue-300: #b3a6e4;
+  --google-blue-600: var(--primary-color);
+  --google-blue-700: var(--primary-color-hover);
 
   --primary-button-fill-color: var(--primary-color);
   --primary-button-fill-color-active: var(--primary-color-hover);
@@ -39,10 +58,32 @@ button:active {
 
 @media (prefers-color-scheme: dark) {
   body {
-    --primary-color: #c1c4ff;
-    --primary-color-hover: #dfe1ff;
+    --primary-color: #c5bbee;
+    --primary-color-hover: #dad3f6;
+
+    /* The dark-surface tint, lifted the same way --primary-color is: on a
+     * near-black page the accent itself is unreadable, and the primary
+     * button draws dark text on this fill. */
+    --google-blue-300: var(--primary-color);
 
     --link-color: var(--primary-color);
     --small-link-color: var(--link-color);
   }
+}
+
+/* Two links that the variable overrides above cannot reach. Both stylesheets
+ * are linked after this one in interstitial_large.html, so ordinary rules
+ * here would lose on cascade order; each selector below is one step more
+ * specific than the rule it replaces, which settles it without !important.
+ *
+ * interstitial_ssl.css writes the enhanced-protection link's blue as a
+ * literal rather than a variable. interstitial_httpsonly.css redeclares
+ * --google-blue-700/-300 on `html` and resolves --learn-more-link-color
+ * there, so it reads its own blues, not the ones set on `body` above. */
+html .ssl-enhanced-protection-message a:link {
+  color: var(--primary-color);
+}
+
+html .https-only #main-content a {
+  color: var(--primary-color);
 }
