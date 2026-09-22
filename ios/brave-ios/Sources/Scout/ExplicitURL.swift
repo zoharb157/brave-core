@@ -32,14 +32,26 @@ public enum ExplicitURL {
     "blowjob", "blowjobs", "deepthroat", "gangbang", "bukkake",
   ]
 
-  /// Words that mean little alone but settle what a run of x is doing beside
-  /// them. "xxx" next to any of these is not a number.
+  /// Words that mean little alone but settle what a marker beside them is
+  /// doing.
   ///
-  /// Mirrors `X_COMPANIONS` in `packages/cross/utils/url.ts`.
-  static let xCompanions: Set<String> = [
+  /// "xxx" next to any of these is not a number, and a single adult marker in
+  /// a path or a title next to any of these is a page selling the thing
+  /// rather than a page reporting on it.
+  ///
+  /// Mirrors `EXPLICIT_COMPANIONS` in `packages/cross/utils/url.ts`.
+  static let companions: Set<String> = [
     "sex", "sexo", "sexe", "video", "videos", "vids", "tube", "cam", "cams",
     "webcam", "webcams", "anal", "teen", "teens", "hardcore", "nude", "escort",
     "escorts", "fuck", "fucking", "hentai", "adult", "hd", "4k",
+    // Added when the two-signal rule arrived: the vocabulary of a page
+    // selling the thing, which a headline about it does not reach for.
+    // "Free hentai streaming" is a real title with one marker in it, and the
+    // list as it stood — tuned for what sits beside a run of x — let it
+    // through. "free" and "watch" are deliberately not here; a newspaper
+    // uses both.
+    "streaming", "stream", "clip", "clips", "gallery", "galleries", "pics",
+    "amateur", "uncensored",
   ]
 
   /// Whether a page's own title names explicit content.
@@ -56,10 +68,17 @@ public enum ExplicitURL {
   /// may need, and blocking it is recoverable but not free.
   public static func looksExplicit(title: String) -> Bool {
     let words = tokens(title.lowercased())
-    if words.contains(where: { markers.contains($0) }) { return true }
+    // Two signals, exactly as for a path, and for the same reason: a headline
+    // names the thing it is reporting on. "Pornhub age verification | The
+    // Guardian" and "Hentai - Wikipedia" are titles, and blocking them here
+    // would take back what relaxing the path rule just gave — this check runs
+    // on the page after it renders, so it is the second gate on the same
+    // pages. A spam page's own title is dense with these words, because
+    // announcing what it is selling is the entire point of it.
+    if namesTheThing(words) { return true }
     // A title has no host and no segments, so a run of x counts only when a
     // word beside it says what it means — "Super Bowl XXX" is a title too.
-    return words.contains(where: isRunOfX) && words.contains(where: { xCompanions.contains($0) })
+    return words.contains(where: isRunOfX) && words.contains(where: { companions.contains($0) })
   }
 
   /// Whether `url`'s address carries an adult marker.
@@ -70,12 +89,63 @@ public enum ExplicitURL {
   /// famous problem.
   public static func looksExplicit(_ url: URL) -> Bool {
     guard let host = url.host?.lowercased() else { return false }
-    // The host and the path are read together: the marker can be in either
-    // (`porn.example.com` or `example.com/porn`).
-    let address = host + " " + url.path.lowercased() + " " + (url.query?.lowercased() ?? "")
-    let words = tokens(address)
-    if words.contains(where: { markers.contains($0) }) { return true }
-    return hasRunOfX(host: host, path: url.path.lowercased(), words: words)
+    // The host and the path, and deliberately not the query.
+    //
+    // A marker can be in either of the first two (`porn.example.com`,
+    // `example.com/porn`) and those describe where the page is. A query
+    // string is what somebody typed. Reading it the same way made searching
+    // for a word the same act as visiting it, so `google.com/search?q=…`
+    // was blocked — on the google.com domain, which is every search anyone
+    // makes about the subject rather than the site itself. Every search
+    // engine, since they all put the query there.
+    //
+    // What this gives up is a redirector that carries its destination in a
+    // parameter. Very little: the guard runs again on whatever the redirect
+    // lands on, so the address is read there with the target as the host.
+    let hostWords = tokens(host)
+    if hostWords.contains(where: { markers.contains($0) }) { return true }
+
+    let path = url.path.lowercased()
+    let pathWords = tokens(path)
+    if namesTheThing(pathWords) { return true }
+
+    return hasRunOfX(host: host, path: path, words: hostWords + pathWords)
+  }
+
+  /// Whether a marker here is what the page *is*, rather than what it is
+  /// about.
+  ///
+  /// A host is read differently from a path, and this is the second place
+  /// that matters — `hasRunOfX` reached the same conclusion about runs of x
+  /// for the same reason. Nobody names a domain `pornhub` by accident, so one
+  /// marker in the host settles it. A path is a headline, an article title or
+  /// a dictionary entry at least as often as it is a spam slug, and one
+  /// marker there settles nothing:
+  ///
+  ///   theguardian.com/technology/2026/pornhub-age-verification
+  ///   en.wikipedia.org/wiki/Hentai
+  ///   bbc.com/news/articles/onlyfans-creators-report
+  ///   merriam-webster.com/dictionary/milf
+  ///
+  /// All four were blocked, in the worst way this check can manage: with
+  /// `.address`, before anything fetched the page, so with no verdict behind
+  /// it and nothing to appeal to. That is the same finding that took
+  /// "fetish" and "nsfw" out of the marker list, arriving again for every
+  /// other word in it.
+  ///
+  /// So two signals: a second marker, or one of the companions that say a
+  /// page is selling the thing rather than reporting on it.
+  ///
+  /// What this gives up is a lone `/porn` on a hacked but otherwise clean
+  /// domain, caught by the address alone. The errors are not symmetric. That
+  /// page is still checked against the public threat lists, still fetched and
+  /// rated by the service, and still read by the title check once it renders;
+  /// a blocked newspaper has none of those standing behind it.
+  private static func namesTheThing(_ words: [String]) -> Bool {
+    let found = words.filter { markers.contains($0) }
+    if found.isEmpty { return false }
+    if found.count >= 2 { return true }
+    return words.contains { companions.contains($0) && !markers.contains($0) }
   }
 
   private static func tokens(_ text: String) -> [String] {
@@ -99,7 +169,7 @@ public enum ExplicitURL {
   private static func hasRunOfX(host: String, path: String, words: [String]) -> Bool {
     if host.split(separator: ".").contains(where: { isRunOfX(String($0)) }) { return true }
     guard words.contains(where: isRunOfX) else { return false }
-    if words.contains(where: { xCompanions.contains($0) }) { return true }
+    if words.contains(where: { companions.contains($0) }) { return true }
     return path.split(separator: "/").contains { isRunOfX(String($0)) }
   }
 }
