@@ -161,7 +161,24 @@ public final class NavigationGuard {
   /// in front of the host — `resolveFailure` already refuses both outright
   /// when no check can run, so waiting a moment for one is the milder answer.
   public static func mayRenderWhileChecking(_ url: URL) -> Bool {
-    AddressRisk.judge(url).level != .dangerous
+    let assessment = AddressRisk.judge(url)
+    if assessment.level == .dangerous { return false }
+    // Credentials in front of the host, at any score.
+    //
+    // They weigh 50 and the dangerous line is 60, so on their own they land at
+    // doubtful — they reach dangerous only with `noHTTPS` added. Which means
+    // that before HTTPS-strict, `http://apple.com@evil.example/` was caught,
+    // and after the upgrade `https://apple.com@evil.example/` is not: the
+    // setting that secures the connection takes away the ten points that
+    // stopped the page rendering. The first test written for this used the
+    // http form and passed for that reason rather than the one it claimed.
+    //
+    // The weights are not touched. They mirror `signal-weights.ts` on purpose,
+    // so the phone and the server never describe one address two ways, and
+    // this gate is not a score — it asks only whether a page should be shown
+    // before it has been judged. `apple.com@` shows one name and opens
+    // another, which no amount of TLS makes honest.
+    return !assessment.reasons.contains(.credentialsInURL)
   }
 
   /// What to do when the check produced no answer at all.
