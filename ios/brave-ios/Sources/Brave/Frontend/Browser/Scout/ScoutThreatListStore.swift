@@ -254,22 +254,27 @@ public final class ScoutThreatListStore: ThreatListProviding {
     else { return nil }
 
     // Scoped so the megabytes of text are gone by the time this returns. What
-    // is kept is the set of hosts and nothing else.
-    let hosts: Set<String> = {
-      ThreatList.hosts(fromFilterText: String(decoding: data, as: UTF8.self))
+    // is kept is the parsed hosts and pages, never the file.
+    let parsed: (hosts: Set<String>, pages: ThreatList.PageRules) = {
+      let text = String(decoding: data, as: UTF8.self)
+      return (ThreatList.hosts(fromFilterText: text), ThreatList.pages(fromFilterText: text))
     }()
     // A list that parsed to nothing is not a list. Something else answered at
     // that address — a captive portal, an error page, a file that is no longer
     // a filter list — and installing it would quietly switch this off while
     // looking like it had worked.
-    guard !hosts.isEmpty else { return nil }
+    //
+    // Hosts, not pages, is what decides that: a list may legitimately carry no
+    // page rules, and treating that as a bad download would throw away a good
+    // one.
+    guard !parsed.hosts.isEmpty else { return nil }
 
     // The shared-hosting names are handed in, not written down again here:
     // a bare entry for one of them would block every tenant of it, and the
     // browser's list of them is the one the cache and the warm list use.
     let list = ThreatList(
-      hosts: hosts, builtAt: Date(), now: { Date() }, maxAge: Self.maxAge,
-      perPageHosts: ScoutServices.perPageHosts)
+      hosts: parsed.hosts, pages: parsed.pages, builtAt: Date(), now: { Date() },
+      maxAge: Self.maxAge, perPageHosts: ScoutServices.perPageHosts)
     if let url = Self.fileURL(source.name) {
       try? list.serialize().write(to: url, options: .atomic)
     }

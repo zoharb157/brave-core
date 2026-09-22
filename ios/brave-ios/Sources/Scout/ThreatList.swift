@@ -29,6 +29,9 @@ public protocol ThreatListProviding {
 public final class ThreatList: ThreatListProviding {
   public var count: Int { hosts.count }
 
+  /// How many individual pages are listed, as distinct from whole hosts.
+  public var pageCount: Int { pages.prefixes.count + pages.exact.count }
+
   /// When this data was fetched, so a screen can say how old the protection
   /// it is offering actually is.
   public var downloadedAt: Date { builtAt }
@@ -46,6 +49,8 @@ public final class ThreatList: ThreatListProviding {
   }
 
   private let hosts: Set<String>
+  /// Pages on hosts that are otherwise fine. See `pages(fromFilterText:)`.
+  private let pages: PageRules
   private let perPageHosts: Set<String>
   private let builtAt: Date
   private let now: () -> Date
@@ -78,12 +83,19 @@ public final class ThreatList: ThreatListProviding {
   /// - Parameter perPageHosts: the sites where one host name covers thousands
   ///   of unrelated people's pages, as `VerdictCache` and `WarmList` are given
   ///   them. The browser owns that list; nothing is hard-coded here.
-  public init(hosts: Set<String>, builtAt: Date, now: @escaping () -> Date,
+  /// - Parameter pages: individual pages on hosts that are otherwise fine.
+  ///   Not subtracted against `perPageHosts` the way `hosts` is, and that is
+  ///   the whole point of them: `weebly.com/someones-phishing-page` is a
+  ///   statement about one tenant, which is exactly what a bare `weebly.com`
+  ///   entry would not be.
+  public init(hosts: Set<String>, pages: PageRules = PageRules(), builtAt: Date,
+              now: @escaping () -> Date,
               maxAge: TimeInterval, perPageHosts: Set<String> = []) {
     // Refused here as well as at parse time, because a set can also be built
     // by hand. A bare shared-hosting domain in this list blocks every tenant
     // of it, and no report about one tenant justifies that.
     self.hosts = hosts.subtracting(perPageHosts)
+    self.pages = pages
     self.perPageHosts = perPageHosts
     self.builtAt = builtAt
     self.now = now
@@ -118,6 +130,11 @@ public final class ThreatList: ThreatListProviding {
     let age = now().timeIntervalSince(builtAt)
     guard age > -Self.clockSlack, age < maxAge else { return false }
     guard let host = url.host?.lowercased(), !host.isEmpty else { return false }
+    // The page rules first, and outside the walk entirely. The walk answers
+    // "is this site reported?", and for a shortener or a document service the
+    // answer is no and always will be — it even stops early at exactly those
+    // hosts. The link somebody was actually sent is on the list by its path.
+    if listsAsThreatPage(url, host: host) { return true }
     let site = eTLDPlusOne(host)
     var candidate = host
     while true {
@@ -135,6 +152,52 @@ public final class ThreatList: ThreatListProviding {
       // rather than the tenant, so the walk ends one step short of it.
       if perPageHosts.contains(candidate) { return false }
     }
+  }
+
+  /// Page rules, split by how each one may be matched.
+  public struct PageRules: Sendable, Equatable {
+    /// `host/path` — matches that page and anything under it.
+    public var prefixes: Set<String>
+    /// `host/path?query` — matches that URL and nothing else.
+    public var exact: Set<String>
+
+    public init(prefixes: Set<String> = [], exact: Set<String> = []) {
+      self.prefixes = prefixes
+      self.exact = exact
+    }
+
+    public var isEmpty: Bool { prefixes.isEmpty && exact.isEmpty }
+  }
+
+  private func listsAsThreatPage(_ url: URL, host: String) -> Bool {
+    guard !pages.isEmpty else { return false }
+    let path = url.path.lowercased()
+    for key in Self.pageKeys(host: host, path: path) where pages.prefixes.contains(key) {
+      return true
+    }
+    guard !pages.exact.isEmpty else { return false }
+    let query = url.query.map { "?\($0)" } ?? ""
+    return pages.exact.contains("\(host)\(path.isEmpty ? "/" : path)\(query.lowercased())")
+  }
+
+  /// The keys a URL could be listed under as a prefix, longest first: the page
+  /// itself, then each directory above it. Stops short of the bare host, which
+  /// the host set already answers for.
+  ///
+  /// This is how `||host/path^` is honoured without a pattern matcher — a rule
+  /// matches its own page and anything under it, and cannot match a longer
+  /// sibling. `bit.ly/4qabm4S` must not answer for `bit.ly/4qabm4S2`.
+  static func pageKeys(host: String, path: String) -> [String] {
+    var candidate = path
+    while candidate.hasSuffix("/") { candidate.removeLast() }
+    guard candidate.count > 1 else { return [] }
+    var keys: [String] = []
+    while candidate.count > 1 {
+      keys.append("\(host)\(candidate)")
+      guard let slash = candidate.lastIndex(of: "/"), slash != candidate.startIndex else { break }
+      candidate = String(candidate[candidate.startIndex..<slash])
+    }
+    return keys
   }
 
   // MARK: - Reading the published files
@@ -193,6 +256,64 @@ public final class ThreatList: ThreatListProviding {
     return found
   }
 
+  /// The pages named by one of the published filter files.
+  ///
+  /// Two fifths of the phishing list is this shape — 27,935 of 67,944 rules
+  /// the day it was counted — and all of it used to be dropped here, under a
+  /// comment saying page-level matching was the service's job. It is the
+  /// service's job, and the service does it now; this is the same reading on
+  /// the phone, so the answer arrives before the network does and survives a
+  /// check that times out.
+  ///
+  /// What is in them is the case nothing else covers: `bit.ly/4qabm4S`,
+  /// `qrco.de/befLga`, `docs.google.com/presentation/d/e/…/pub`. The host is
+  /// a shortener or a document service millions of people use legitimately —
+  /// it is on `perPageHosts` for that very reason — so blocking the host is
+  /// out of the question, and the path is the entire identity of the thing
+  /// that was reported.
+  ///
+  /// A rule carrying a query matches that URL and nothing else. Cutting the
+  /// query off and keeping the path is the obvious reading and the list says
+  /// why not: seventy-two rules share
+  /// `forms.office.com/pages/responsepage.aspx`, which is also where every
+  /// legitimate Microsoft Form is served from, and the same goes for
+  /// `app.powerbi.com/view` and `app.hubspot.com/login`. The query is what
+  /// tells the phishing ones apart.
+  ///
+  /// An option is not a path either. `||gravatar.com/avatar/$image` says
+  /// "images under this path"; read as a page it would take every avatar on
+  /// the internet. `$all` is the only option these publishers emit and the
+  /// only one honoured.
+  public static func pages(fromFilterText text: String) -> PageRules {
+    var rules = PageRules()
+    for rawLine in text.split(separator: "\n", omittingEmptySubsequences: true) {
+      let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+      guard line.hasPrefix("||"), !line.contains("*"), !line.contains("#"), !line.contains("@")
+      else { continue }
+      var rule = Substring(line.dropFirst(2))
+      if let dollar = rule.firstIndex(of: "$") {
+        guard rule[rule.index(after: dollar)...] == "all" else { continue }
+        rule = rule[rule.startIndex..<dollar]
+      }
+      if let caret = rule.firstIndex(of: "^") { rule = rule[rule.startIndex..<caret] }
+      guard let slash = rule.firstIndex(of: "/") else { continue }
+      let host = String(rule[rule.startIndex..<slash])
+      guard isHostName(host) else { continue }
+      let rest = rule[slash...]
+      guard let question = rest.firstIndex(of: "?") else {
+        var path = String(rest)
+        while path.hasSuffix("/") { path.removeLast() }
+        guard !path.isEmpty else { continue }
+        rules.prefixes.insert("\(host)\(path)")
+        continue
+      }
+      _ = question
+      // `&amp;` where the publisher escaped the separator for HTML.
+      rules.exact.insert("\(host)\(rest)".replacingOccurrences(of: "&amp;", with: "&"))
+    }
+    return rules
+  }
+
   /// Whether `host` reads as a host name: labels of letters, digits and
   /// hyphens, separated by dots, with at least two of them.
   ///
@@ -224,6 +345,14 @@ public final class ThreatList: ThreatListProviding {
   public func serialize() -> Data {
     var text = "\(Self.header) \(Int(builtAt.timeIntervalSince1970))\n"
     text += hosts.sorted().joined(separator: "\n")
+    // Two marker lines rather than a second file: a page set and the host set
+    // it came from have to age together, and one file is one timestamp. The
+    // markers cannot be mistaken for content — neither a host name nor a
+    // `host/path` key can contain a space.
+    text += "\n\(Self.prefixMarker)\n"
+    text += pages.prefixes.sorted().joined(separator: "\n")
+    text += "\n\(Self.exactMarker)\n"
+    text += pages.exact.sorted().joined(separator: "\n")
     return Data(text.utf8)
   }
 
@@ -244,19 +373,53 @@ public final class ThreatList: ThreatListProviding {
     else { return nil }
     lines.removeFirst()
     var hosts: Set<String> = []
+    var pages = PageRules()
     hosts.reserveCapacity(lines.count)
+    var section = 0
     for line in lines {
-      let host = line.trimmingCharacters(in: .whitespaces)
-      // Checked again on the way in. The file lives in a container other
-      // processes can write to, and a host that fails the same test it passed
-      // on the way out means these are not our bytes.
-      guard Self.isHostName(host) else { continue }
-      hosts.insert(host)
+      let value = line.trimmingCharacters(in: .whitespaces)
+      if value == Self.prefixMarker {
+        section = 1
+        continue
+      }
+      if value == Self.exactMarker {
+        section = 2
+        continue
+      }
+      switch section {
+      case 0:
+        // Checked again on the way in. The file lives in a container other
+        // processes can write to, and a host that fails the same test it
+        // passed on the way out means these are not our bytes.
+        guard Self.isHostName(value) else { continue }
+        hosts.insert(value)
+      case 1:
+        guard Self.isPageKey(value) else { continue }
+        pages.prefixes.insert(value)
+      default:
+        guard Self.isPageKey(value) else { continue }
+        pages.exact.insert(value)
+      }
     }
     self.init(
-      hosts: hosts, builtAt: Date(timeIntervalSince1970: stamp), now: now, maxAge: maxAge,
-      perPageHosts: perPageHosts)
+      hosts: hosts, pages: pages, builtAt: Date(timeIntervalSince1970: stamp), now: now,
+      maxAge: maxAge, perPageHosts: perPageHosts)
   }
 
-  private static let header = "# scout-threat-list 1"
+  /// The same suspicion `isHostName` applies to a host, applied to a key: a
+  /// host that reads as one, then a path. A malformed key here is a block
+  /// nobody can appeal, exactly as a malformed host would be.
+  static func isPageKey(_ key: String) -> Bool {
+    guard let slash = key.firstIndex(of: "/"), slash != key.startIndex else { return false }
+    guard key.index(after: slash) != key.endIndex else { return false }
+    return isHostName(String(key[key.startIndex..<slash]))
+  }
+
+  /// Bumped from 1 when the page rules arrived. A version 1 file fails to
+  /// parse and the store treats that as "no list here" and downloads a fresh
+  /// one — which is what should happen, since a version 1 file holds no pages
+  /// and would otherwise read as a list that simply has none.
+  private static let header = "# scout-threat-list 2"
+  private static let prefixMarker = "# pages prefix"
+  private static let exactMarker = "# pages exact"
 }
