@@ -47,7 +47,7 @@ public enum ScoutFeatures {
   /// entitlement. Without it Scout cannot appear in Settings → Default Apps, so
   /// the browser doesn't ask to be made default. Turn on together with the
   /// entitlement in `App/iOS/Entitlements` once Apple grants the request.
-  public static let defaultBrowserEntitlement = false
+  public static let defaultBrowserEntitlement = true
 }
 
 /// Where Scout users reach Zaatar Tech.
