@@ -18,10 +18,6 @@
 	<array>
 		<string>dns-settings</string>
 	</array>
-	<key>com.apple.developer.nfc.readersession.formats</key>
-	<array>
-		<string>TAG</string>
-	</array>
 	<key>com.apple.developer.playable-content</key>
 	<true/>
 	<key>com.apple.developer.siri</key>

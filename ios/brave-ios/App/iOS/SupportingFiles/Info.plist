@@ -65,8 +65,6 @@
 	<true/>
 	<key>MozDevelopmentTeam</key>
 	<string>$(DEVELOPMENT_TEAM)</string>
-	<key>NFCReaderUsageDescription</key>
-	<string>The application needs access to NFC reading to communicate with your Yubikey.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -128,7 +126,6 @@
 	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>audio</string>
 		<string>remote-notification</string>
 		<string>processing</string>
 	</array>
@@ -189,11 +186,6 @@
 				</array>
 			</dict>
 		</dict>
-	</array>
-	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
-	<array>
-		<string>A000000527471117</string>
-		<string>A0000006472F0001</string>
 	</array>
 </dict>
 </plist>

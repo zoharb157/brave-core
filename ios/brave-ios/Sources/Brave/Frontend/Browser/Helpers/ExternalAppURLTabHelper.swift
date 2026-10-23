@@ -42,6 +42,9 @@ class ExternalAppURLTabHelper: TabPolicyDecider, @preconcurrency TabObserver {
   /// The url the currently presented custom url-scheme alert is asking about
   private var externalAppURL: URL?
 
+  /// Schemes that would install software on the device. Never handed to the system.
+  private static let installSchemes: Set<String> = ["itms-services"]
+
   init(tab: some TabState, browserViewController: BrowserViewController) {
     self.tab = tab
     self.browserViewController = browserViewController
@@ -66,6 +69,13 @@ class ExternalAppURLTabHelper: TabPolicyDecider, @preconcurrency TabObserver {
     requestInfo: WebRequestInfo
   ) async -> WebPolicyDecision {
     guard let requestURL = request.url else { return .allow }
+
+    // A browser installs nothing. `itms-services` is how an enterprise profile hands the
+    // system an app to install; Scout refuses it outright, with no prompt and no hand-off.
+    if let scheme = requestURL.scheme?.lowercased(), Self.installSchemes.contains(scheme) {
+      return .cancel
+    }
+
     if isAlertPresented {
       // Some external-app schemes may fire the same request back-to-back.
       // Don't tear down and re-present the alert for a request that matches
