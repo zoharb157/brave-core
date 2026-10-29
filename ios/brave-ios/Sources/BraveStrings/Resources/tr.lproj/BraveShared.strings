@@ -280,9 +280,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Scout Kalkanları'nı değiştirmek için iki kez dokunun";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Scout Sohbet";
-
 /* Title for the button that allows you go to the language selection screen, to select a language you want to translate to/from. */
 "BraveTranslate.languageSelectionButtonTitle" = "Dil Seçiniz";
 

@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "सांख्यिकी रिपोर्टिंग";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "बात करें";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "मुख्य ऐडब्लॉक, गोपनीयता और गति बनाए रखें";
 

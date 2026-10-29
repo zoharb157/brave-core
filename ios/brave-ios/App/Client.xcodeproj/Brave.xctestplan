@@ -101,13 +101,6 @@
     {
       "target" : {
         "containerPath" : "container:..",
-        "identifier" : "BraveTalkTests",
-        "name" : "BraveTalkTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:..",
         "identifier" : "SharedTests",
         "name" : "SharedTests"
       }

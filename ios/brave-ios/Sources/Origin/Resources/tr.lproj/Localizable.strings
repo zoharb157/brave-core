@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "İstatistik raporlama";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "Sohbet";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "Temel adblock, gizlilik, & hızını koruyun";
 

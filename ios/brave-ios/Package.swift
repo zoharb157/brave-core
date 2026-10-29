@@ -52,7 +52,6 @@ var package = Package(
     .library(name: "PlaylistUI", targets: ["PlaylistUI"]),
     .library(name: "BrowserMenu", targets: ["BrowserMenu"]),
     .library(name: "Web", targets: ["Web"]),
-    .library(name: "BraveTalk", targets: ["BraveTalk"]),
     .library(name: "Origin", targets: ["Origin"]),
     .plugin(name: "IntentBuilderPlugin", targets: ["IntentBuilderPlugin"]),
     .plugin(name: "LoggerPlugin", targets: ["LoggerPlugin"]),
@@ -75,7 +74,6 @@ var package = Package(
       url: "https://github.com/venmo/Static",
       revision: "622a6804d39515600ead16e6259cb5d5e50f40df"
     ),
-    .package(name: "JitsiMeet", path: "../third_party/JitsiMeet"),
   ],
   targets: [
     .target(
@@ -118,7 +116,6 @@ var package = Package(
         "BrowserMenu",
         "Web",
         "BraveShields",
-        "BraveTalk",
         "Origin",
       ],
       exclude: [
@@ -242,9 +239,6 @@ var package = Package(
         .copy("WebFilters/ContentBlocker/Lists/block-trackers.json"),
         .copy("WebFilters/ContentBlocker/Lists/mixed-content-upgrade.json"),
         .copy("WebFilters/ShieldStats/Adblock/Resources/ABPFilterParserData.dat"),
-        .copy(
-          "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/DomainSpecific/Paged/BraveTalkScript.js"
-        ),
       ],
       plugins: ["LoggerPlugin"]
     ),
@@ -618,21 +612,6 @@ var package = Package(
     .testTarget(name: "BrowserMenuTests", dependencies: ["BrowserMenu"]),
     .plugin(name: "IntentBuilderPlugin", capability: .buildTool()),
     .plugin(name: "LoggerPlugin", capability: .buildTool()),
-    .target(
-      name: "BraveTalk",
-      dependencies: [
-        "Shared", "Preferences", "JitsiMeet", "BraveCore", "Web",
-        .product(name: "Collections", package: "swift-collections"),
-      ],
-      plugins: ["LoggerPlugin"]
-    ),
-    .testTarget(
-      name: "BraveTalkTests",
-      dependencies: [
-        "BraveTalk", "Shared", "TestHelpers", "BraveCore",
-        .product(name: "Collections", package: "swift-collections"),
-      ]
-    ),
     .target(
       name: "Origin",
       dependencies: [

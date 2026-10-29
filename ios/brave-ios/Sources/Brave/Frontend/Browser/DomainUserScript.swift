@@ -10,7 +10,6 @@ import WebKit
 
 enum DomainUserScript: CaseIterable {
   case braveSearchHelper
-  case braveTalkHelper
   case braveSkus
 
   /// Initialize this script with a URL
@@ -46,12 +45,6 @@ enum DomainUserScript: CaseIterable {
         "safesearch.brave.software", "safesearch.bravesoftware.com",
         "search-dev-local.brave.com",
       ])
-    case .braveTalkHelper:
-      return Set([
-        "talk.brave.com",
-        "talk.bravesoftware.com",
-        "talk.brave.software",
-      ])
     case .braveSkus:
       return Set([
         "account.brave.com",
@@ -63,7 +56,7 @@ enum DomainUserScript: CaseIterable {
 
   var isAllowedInPrivateMode: Bool {
     switch self {
-    case .braveSearchHelper, .braveTalkHelper:
+    case .braveSearchHelper:
       return true
     case .braveSkus:
       return false

@@ -7,7 +7,6 @@ import BraveCore
 import BraveNews
 import BraveShared
 import BraveShields
-import BraveTalk
 import BraveUI
 import BraveVPN
 import BraveWallet
@@ -267,9 +266,6 @@ public class BrowserViewController: UIViewController {
   var widgetFaviconFetchers: [Task<Favicon, Error>] = []
   let deviceCheckClient: DeviceCheckClient?
 
-  // Brave Talk native implementations
-  let braveTalkJitsiCoordinator: BraveTalkJitsiCoordinator
-
   /// The currently open WalletStore
   weak var walletStore: WalletStore?
 
@@ -316,7 +312,6 @@ public class BrowserViewController: UIViewController {
     self.privateBrowsingManager = privateBrowsingManager
     self.feedDataSource = newsFeedDataSource
     self.prefsChangeRegistrar = PrefChangeRegistrar(prefService: profileController.profile.prefs)
-    self.braveTalkJitsiCoordinator = .init(prefService: profileController.profile.prefs)
     self.downloadBackgroundTaskModel = downloadBackgroundTaskModel
 
     feedDataSource.historyAPI = profileController.historyAPI
@@ -443,19 +438,6 @@ public class BrowserViewController: UIViewController {
     } else {
       return .all
     }
-  }
-
-  override public func viewWillTransition(
-    to size: CGSize,
-    with coordinator: UIViewControllerTransitionCoordinator
-  ) {
-    super.viewWillTransition(to: size, with: coordinator)
-
-    coordinator.animate(
-      alongsideTransition: { context in
-        self.braveTalkJitsiCoordinator.resetPictureInPictureBounds(.init(size: size))
-      }
-    )
   }
 
   override public func didReceiveMemoryWarning() {
@@ -3453,15 +3435,5 @@ extension BrowserViewController {
       }
       tabManager.selectTab(tab)
     }
-  }
-}
-
-extension BraveTalkJitsiCoordinator: AIChatBraveTalkJavascript {
-  @MainActor
-  public func getTranscript() async -> String? {
-    if self.isCallActive {
-      return await jitsiTranscriptProcessor?.getTranscript()
-    }
-    return nil
   }
 }

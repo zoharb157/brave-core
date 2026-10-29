@@ -93,14 +93,6 @@ extension Action.Identifier {
     defaultVisibility: .hidden
   )
 
-  public static let braveTalk: Self = .init(
-    id: "BraveTalk",
-    title: Strings.ActionTitles.braveTalk,
-    braveSystemImage: "leo.product.brave-talk",
-    defaultRank: 2400,
-    defaultVisibility: .hidden
-  )
-
   public static let braveWallet: Self = .init(
     id: "BraveWallet",
     title: Strings.Wallet.wallet,

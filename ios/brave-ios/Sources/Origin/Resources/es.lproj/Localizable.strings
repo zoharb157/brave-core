@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "Informes estadísticos";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "Videollamadas";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "Mantener el núcleo adblock, privacidad, & velocidad";
 

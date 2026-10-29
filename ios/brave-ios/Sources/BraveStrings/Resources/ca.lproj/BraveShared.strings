@@ -280,9 +280,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Fes doble toc per activar Escuts de Scout";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Conversa de Scout";
-
 /* Title for the button that allows you go to the language selection screen, to select a language you want to translate to/from. */
 "BraveTranslate.languageSelectionButtonTitle" = "Seleccionar idioma";
 

@@ -17,8 +17,6 @@ public enum ScoutFeatures {
   public static let rewards = false
   /// Gated via `BraveWalletAPI.isAllowedInScout`.
   public static let wallet = false
-  /// Gated in `PrefService.isBraveTalkAvailable`.
-  public static let braveTalk = false
   /// Gated in `PrefService.isBraveNewsAvailable`.
   public static let braveNews = false
   /// Gated in `PrefService.isBraveVPNAvailable`.

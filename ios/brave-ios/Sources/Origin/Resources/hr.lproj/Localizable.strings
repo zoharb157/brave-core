@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "Izvješćivanje statistika";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "Razgovor";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "Očuvajte osnovno blokiranje oglasa, privatnost i brzinu";
 

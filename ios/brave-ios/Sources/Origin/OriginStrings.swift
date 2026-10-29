@@ -63,12 +63,6 @@ extension Strings {
       value: "Playlist",
       comment: "A toggle label for Brave Playlist feature"
     )
-    public static let talkLabel = NSLocalizedString(
-      "talkLabel",
-      bundle: .module,
-      value: "Talk",
-      comment: "A toggle label for Brave Talk feature"
-    )
     public static let vpnLabel = NSLocalizedString(
       "vpnLabel",
       bundle: .module,

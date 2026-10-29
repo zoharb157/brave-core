@@ -280,9 +280,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Πατήστε δύο φορές για εναλλαγή των Ασπίδων Scout";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Συνομιλία Scout";
-
 /* Title for the button that allows you go to the language selection screen, to select a language you want to translate to/from. */
 "BraveTranslate.languageSelectionButtonTitle" = "Επιλέξτε γλώσσα";
 

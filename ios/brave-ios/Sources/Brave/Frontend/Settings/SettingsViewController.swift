@@ -1862,15 +1862,6 @@ class SettingsViewController: TableViewController, BraveAccountAuthenticationObs
           cellClass: MultilineValue1Cell.self
         ),
         Row(
-          text: "Brave Talk Logs",
-          selection: { [unowned self] in
-            let controller = UIHostingController(rootView: BraveTalkLogsView())
-            self.navigationController?.pushViewController(controller, animated: true)
-          },
-          accessory: .disclosureIndicator,
-          cellClass: MultilineValue1Cell.self
-        ),
-        Row(
           text: "Leo Logs",
           selection: { [unowned self] in
             let controller = UIHostingController(rootView: AIChatLeoSkusLogsView())

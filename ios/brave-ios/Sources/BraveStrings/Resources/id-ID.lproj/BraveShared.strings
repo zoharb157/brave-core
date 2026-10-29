@@ -214,9 +214,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Ketuk dua kali untuk mengalihkan Shields";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Obrolan Scout";
-
 /* Title for setting to enable the browser lock privacy feature */
 "BrowserLock" = "Kunci Peramban";
 

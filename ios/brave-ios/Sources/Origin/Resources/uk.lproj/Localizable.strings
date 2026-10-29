@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "Статистична звітність";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "Talk";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "Збережіть основні блокування реклами, приватність та швидкість";
 

@@ -116,12 +116,6 @@ extension Strings {
       value: "AI Chat",
       comment: "A button title shown on the menu that presents the Brave Leo AI feature."
     )
-    public static let braveTalk = NSLocalizedString(
-      "ActionTitles.braveTalk",
-      bundle: .module,
-      value: "Scout Talk",
-      comment: "A button title shown on the menu that opens a link to the Brave Talk feature."
-    )
     public static let braveNews = NSLocalizedString(
       "ActionTitles.braveNews",
       bundle: .module,

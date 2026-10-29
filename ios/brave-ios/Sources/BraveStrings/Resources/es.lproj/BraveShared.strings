@@ -280,9 +280,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Toca dos veces para activar/desactivar Shields";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Videollamadas Scout";
-
 /* Title for the button that allows you go to the language selection screen, to select a language you want to translate to/from. */
 "BraveTranslate.languageSelectionButtonTitle" = "Seleccionar idioma";
 

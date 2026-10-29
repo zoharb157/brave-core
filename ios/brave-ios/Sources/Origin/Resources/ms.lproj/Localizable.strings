@@ -73,9 +73,6 @@
 /* A toggle label for statistics reporting feature */
 "statisticsReportingLabel" = "Pelaporan statistik";
 
-/* A toggle label for Brave Talk feature */
-"talkLabel" = "Cakap";
-
 /* An upsell point about maintaining core features like adblock, privacy, and speed */
 "upsellCoreFeatures" = "Kekalkan penapisan iklan asas, privasi, & kelajuan";
 

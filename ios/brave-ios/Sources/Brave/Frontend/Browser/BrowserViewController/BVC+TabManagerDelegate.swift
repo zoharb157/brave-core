@@ -44,7 +44,6 @@ extension BrowserViewController: TabManagerDelegate {
     tab.aiChatWebUIHelper = .init(
       tab: tab,
       webDelegate: tab.leoTabHelper,
-      braveTalkJavascript: braveTalkJitsiCoordinator,
       profileController: profileController
     )
     tab.aiChatWebUIHelper?.attachPrivacySensitiveTabHelpers = { [unowned self] detachedTab, _ in
@@ -133,22 +132,6 @@ extension BrowserViewController: TabManagerDelegate {
       tab.requestBlockingTabHelper = .init(tab: tab)
       tab.cosmeticFilteringTabHelper = .init(tab: tab)
       tab.scriptletsTabHelper = .init(tab: tab)
-    }
-
-    tab.braveTalk = .init(tab: tab, coordinator: braveTalkJitsiCoordinator)
-    tab.braveTalk?.onExitCall = { [weak self] in
-      guard let self = self else { return }
-      // When we close the call, redirect to Brave Talk home page if the selected tab is still the
-      // original talk URL
-      if let url = self.tabManager.selectedTab?.visibleURL,
-        let currentHost = url.host,
-        DomainUserScript.braveTalkHelper.associatedDomains.contains(currentHost)
-      {
-        var components = URLComponents()
-        components.host = currentHost
-        components.scheme = url.scheme
-        self.select(url: components.url!, isUserDefinedURLNavigation: false)
-      }
     }
 
     tab.braveSearch = .init(tab: tab, rewards: rewards, searchEngines: profile.searchEngines)

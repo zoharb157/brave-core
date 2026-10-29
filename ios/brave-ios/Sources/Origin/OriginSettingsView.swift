@@ -52,10 +52,6 @@ public struct OriginSettingsView: View {
           Label(Strings.Origin.playlistLabel, braveSystemImage: "leo.product.playlist")
         }
         .toggleStyle(.origin)
-        Toggle(isOn: $viewModel.isTalkDisabled.inversed) {
-          Label(Strings.Origin.talkLabel, braveSystemImage: "leo.product.brave-talk")
-        }
-        .toggleStyle(.origin)
         Toggle(isOn: $viewModel.isVPNDisabled.inversed) {
           Label(Strings.Origin.vpnLabel, braveSystemImage: "leo.product.vpn")
         }

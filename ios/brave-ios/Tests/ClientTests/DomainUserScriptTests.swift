@@ -40,32 +40,6 @@ class DomainUserScriptTests: XCTestCase {
     }
   }
 
-  func testBraveTalkAPIAvailability() throws {
-    let goodURLs = [
-      URL(string: "https://talk.brave.com"),
-      URL(string: "https://talk.bravesoftware.com"),
-      URL(string: "https://talk.brave.com/account"),
-    ].compactMap { $0 }
-
-    goodURLs.forEach {
-      XCTAssertEqual(DomainUserScript(for: $0, isPrivateBrowsing: false), .braveTalkHelper)
-    }
-
-    let badURLs = [
-      URL(string: "https://search.brave.com"),
-      URL(string: "https://search-dev.brave.com"),
-      URL(string: "https://search.brave.com/custom/path"),
-      URL(string: "https://search-dev.brave.com/custom/path"),
-      URL(string: "https://community.brave.app"),
-      URL(string: "https://subdomain.brave.com"),
-      URL(string: "https://brave.com"),
-    ].compactMap { $0 }
-
-    badURLs.forEach {
-      XCTAssertNotEqual(DomainUserScript(for: $0, isPrivateBrowsing: false), .braveTalkHelper)
-    }
-  }
-
   func testSKUsAPIAvailability() throws {
     let goodURLs = [
       URL(string: "https://account.brave.com"),

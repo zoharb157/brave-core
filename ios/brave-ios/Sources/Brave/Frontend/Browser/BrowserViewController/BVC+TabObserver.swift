@@ -359,10 +359,6 @@ extension BrowserViewController {
       ])
     }
 
-    if tab.profile.prefs.isBraveTalkAvailable {
-      injectedScripts.append(BraveTalkScriptHandler())
-    }
-
     if profileController.braveWalletAPI.isAllowedInScout {
       injectedScripts.append(Web3NameServiceScriptHandler())
     }

@@ -9,7 +9,6 @@ import BraveNews
 import BraveShared
 import BraveShields
 import BraveStore
-import BraveTalk
 import BraveVPN
 import BraveWallet
 import BraveWidgetsModels
@@ -347,20 +346,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     return shouldPerformAdditionalDelegateHandling
-  }
-
-  func application(
-    _ application: UIApplication,
-    continue userActivity: NSUserActivity,
-    restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
-  ) -> Bool {
-    guard let prefService = AppState.shared.braveCore.profileController?.profile.prefs else {
-      return false
-    }
-    return BraveTalkJitsiCoordinator.sendAppLifetimeEvent(
-      .continueUserActivity(userActivity, restorationHandler: restorationHandler),
-      prefService: prefService
-    )
   }
 
   func applicationWillTerminate(_ application: UIApplication) {

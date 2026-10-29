@@ -34,7 +34,6 @@ public class AIChatWebUIHelper: NSObject, TabObserver, AIChatUIHandler,
   public init?(
     tab: some TabState,
     webDelegate: AIChatWebDelegate?,
-    braveTalkJavascript: AIChatBraveTalkJavascript?,
     profileController: BraveProfileController
   ) {
     if !tab.isChromiumTab {
@@ -42,7 +41,6 @@ public class AIChatWebUIHelper: NSObject, TabObserver, AIChatUIHandler,
     }
     self.tab = tab
     self.webDelegate = webDelegate
-    self.braveTalkJavascript = braveTalkJavascript
     self.profileController = profileController
     super.init()
     tab.addObserver(self)
@@ -53,7 +51,6 @@ public class AIChatWebUIHelper: NSObject, TabObserver, AIChatUIHandler,
   }
 
   private weak var webDelegate: AIChatWebDelegate?
-  private weak var braveTalkJavascript: AIChatBraveTalkJavascript?
 
   // MARK: - TabObserver
 
@@ -123,7 +120,6 @@ public class AIChatWebUIHelper: NSObject, TabObserver, AIChatUIHandler,
       let childHelper = AIChatWebUIHelper(
         tab: tab,
         webDelegate: webDelegateForTab?(tab) ?? webDelegate,
-        braveTalkJavascript: braveTalkJavascript,
         profileController: profileController
       ),
       let context = ContextContainer(tab: tab, webUIHelper: childHelper)
@@ -172,10 +168,6 @@ public class AIChatWebUIHelper: NSObject, TabObserver, AIChatUIHandler,
   public func fetchPageContent() async -> (String?, Bool) {  // (content: String?, isVideo: Bool)
     guard let webDelegate else {
       return (nil, false)
-    }
-
-    if let transcript = await braveTalkJavascript?.getTranscript() {
-      return (transcript, false)
     }
 
     if await webDelegate.getPageContentType() == "application/pdf" {

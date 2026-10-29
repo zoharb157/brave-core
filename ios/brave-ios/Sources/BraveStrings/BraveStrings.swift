@@ -7552,19 +7552,6 @@ extension Strings {
   }
 }
 
-// MARK: - Talk
-extension Strings {
-  public struct BraveTalk {
-    public static let braveTalkTitle = NSLocalizedString(
-      "bravetalk.braveTalkTitle",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Scout Talk",
-      comment: "The name of the feature"
-    )
-  }
-}
-
 // MARK: - Ads
 extension Strings {
   public struct Ads {

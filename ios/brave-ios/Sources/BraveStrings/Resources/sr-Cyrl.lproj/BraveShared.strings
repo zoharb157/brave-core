@@ -280,9 +280,6 @@
 /* The accessibility hint spoken when focused on the main shields toggle */
 "BraveShieldsToggleHint" = "Двапут додирните да активирате Scout штитове";
 
-/* The name of the feature */
-"bravetalk.braveTalkTitle" = "Scout разговор";
-
 /* Title for the button that allows you go to the language selection screen, to select a language you want to translate to/from. */
 "BraveTranslate.languageSelectionButtonTitle" = "Изаберите језик";
 
