@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "'Playlist' をお探しですか？";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "'ウォレット' をお探しですか？";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "確認ですが、'ダウンロード' を探していましたか？";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "'Playlist' をお探しですか？";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "'ウォレット' をお探しですか？";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "確認ですが、'ダウンロード' を探していましたか？";
@@ -128,9 +122,6 @@
 "joEZJM" = "#2";
 
 /* (No Comment) */
-"jXiFQY" = "ウォレット";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "'新しいタブ’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "‘Playlist’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "‘ウォレット’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "‘ダウンロード’ に一致する ${count} 件の選択肢があります";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "'Playlist' をお探しですか？";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "'ウォレット' をお探しですか？";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "確認ですが、'ダウンロード' を探していましたか？";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "‘Playlist’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "‘ウォレット’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "‘ダウンロード’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "‘Playlist’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "‘ウォレット’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "‘ダウンロード’ に一致する ${count} 件の選択肢があります";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "'Playlist' をお探しですか？";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "'ウォレット' をお探しですか？";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "確認ですが、'ダウンロード' を探していましたか？";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "‘Playlist’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "‘ウォレット’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "‘ダウンロード’ に一致する ${count} 件の選択肢があります";

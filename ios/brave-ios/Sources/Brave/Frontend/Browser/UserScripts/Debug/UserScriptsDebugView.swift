@@ -35,12 +35,6 @@ struct UserScriptsDebugView: View {
   private var trackingProtectionStats = Preferences.UserScript.trackingProtectionStats
 
   @ObservedObject
-  private var ethereumProvider = Preferences.UserScript.ethereumProvider
-
-  @ObservedObject
-  private var solanaProvider = Preferences.UserScript.solanaProvider
-
-  @ObservedObject
   private var youtubeQuality = Preferences.UserScript.youtubeQuality
 
   @ObservedObject
@@ -71,10 +65,6 @@ struct UserScriptsDebugView: View {
         Toggle("Request Blocking", isOn: $requestBlocking.value)
 
         Toggle("Tracking Protection Stats", isOn: $trackingProtectionStats.value)
-
-        Toggle("Ethereum Provider", isOn: $ethereumProvider.value)
-
-        Toggle("Solana Provider", isOn: $solanaProvider.value)
 
         Toggle("Youtube Quality", isOn: $youtubeQuality.value)
 

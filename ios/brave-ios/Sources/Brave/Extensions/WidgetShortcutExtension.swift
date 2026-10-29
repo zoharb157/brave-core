@@ -13,16 +13,12 @@ import Strings
 import UIKit
 
 extension WidgetShortcut {
-  static func eligibleButtonShortcuts(
-    prefs: any PrefService,
-    isWalletAvailable: Bool
-  ) -> OrderedSet<WidgetShortcut> {
+  static func eligibleButtonShortcuts(prefs: any PrefService) -> OrderedSet<WidgetShortcut> {
     var options = OrderedSet<WidgetShortcut>([
       .bookmarks,
       .history,
       .downloads,
       .playlist,
-      .wallet,
       .braveNews,
     ])
     if !prefs.isPlaylistAvailable {
@@ -31,18 +27,12 @@ extension WidgetShortcut {
     if !prefs.isBraveNewsAvailable {
       options.remove(.braveNews)
     }
-    if !isWalletAvailable {
-      options.remove(.wallet)
-    }
     return options
   }
 
   /// The set of shortcuts that are currently unavailable and should be hidden from the Shortcuts
   /// widgets (for example, disabled by a Brave Origin or enterprise policy).
-  static func disabledWidgetShortcuts(
-    prefs: any PrefService,
-    isWalletAvailable: Bool
-  ) -> Set<WidgetShortcut> {
+  static func disabledWidgetShortcuts(prefs: any PrefService) -> Set<WidgetShortcut> {
     // Ask Brave is Brave Search's AI chat, which Scout does not offer.
     var disabled: Set<WidgetShortcut> = [.askBrave]
     if !prefs.isPlaylistAvailable {
@@ -50,9 +40,6 @@ extension WidgetShortcut {
     }
     if !prefs.isBraveNewsAvailable {
       disabled.insert(.braveNews)
-    }
-    if !isWalletAvailable {
-      disabled.insert(.wallet)
     }
     return disabled
   }
@@ -69,8 +56,6 @@ extension WidgetShortcut {
       return Strings.downloadsMenuItem
     case .playlist:
       return Strings.bravePlaylistItemTitle
-    case .wallet:
-      return Strings.Wallet.wallet
     case .braveNews:
       return Strings.braveNewsItemTitle
     case .askBrave:
@@ -98,8 +83,6 @@ extension WidgetShortcut {
       return "leo.product.playlist"
     case .search:
       return "leo.search"
-    case .wallet:
-      return "leo.product.brave-wallet"
     case .scanQRCode:
       return "leo.qr.code"
     case .braveNews:

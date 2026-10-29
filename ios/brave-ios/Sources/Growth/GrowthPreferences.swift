@@ -69,10 +69,6 @@ extension Preferences {
       key: "review.numberPlaylistItemsAdded",
       default: 0
     )
-    public static let dateWalletConnectedToDapp = Option<Date?>(
-      key: "review.connect-dapp.wallet",
-      default: nil
-    )
     public static let daysInUse = Option<[Date]>(key: "review.in-use", default: [])
     /// Review Threshold (the total amount of launches needed for the next review to show up) Default Value first Threashold which will be 14
     public static let threshold = Option<Int>(key: "review.threshold", default: 14)

@@ -156,10 +156,6 @@ class BrowserNavigationHelper {
     bvc?.openPlaylist(tab: nil, item: nil)
   }
 
-  func openWallet() {
-    bvc?.presentWallet()
-  }
-
   @objc private func dismissView() {
     guard let bvc = bvc else { return }
     bvc.presentedViewController?.dismiss(animated: true)

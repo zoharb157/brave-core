@@ -30,16 +30,6 @@
   },
   "testTargets" : [
     {
-      "skippedTests" : [
-        "DecentralizedDNSHelperTests"
-      ],
-      "target" : {
-        "containerPath" : "container:..",
-        "identifier" : "BraveWalletTests",
-        "name" : "BraveWalletTests"
-      }
-    },
-    {
       "target" : {
         "containerPath" : "container:..",
         "identifier" : "PrivateCDNTests",

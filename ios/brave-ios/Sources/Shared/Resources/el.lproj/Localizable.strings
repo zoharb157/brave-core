@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Ευθυγραμμίστε τον κωδικό QR εντός πλαισίου για σάρωση";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Τα δεδομένα δεν είναι έγκυρα";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Επιτρέψτε στο Scout να έχει πρόσβαση στην κάμερα της συσκευής σας στις Ρυθμίσεις -> Απόρρητο -> Κάμερα.";
 

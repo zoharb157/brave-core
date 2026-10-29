@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "將 QR 碼對齊方框即可掃瞄";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "資料無效";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "请允许 Scout 访问您的设备相机，方法是前往 “设置” -> “隐私” -> “相机”。";
 

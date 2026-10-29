@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Var det \"Spellista\" du sökte efter?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Var det \"Plånbok\" du sökte efter?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Var det ”Nedladdningar” du sökte efter?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Var det \"Spellista\" du sökte efter?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Var det \"Plånbok\" du sökte efter?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Var det ”Nedladdningar” du sökte efter?";
@@ -128,9 +122,6 @@
 "joEZJM" = "2";
 
 /* (No Comment) */
-"jXiFQY" = "Plånbok";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Det finns ${count} alternativ som matchar ”Ny flik”.";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Det finns ${count} alternativ som matchar \"Spellista\".";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Det finns ${count} alternativ som matchar \"Plånbok\".";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Det finns ${count} alternativ som matchar ”Nedladdningar”.";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Var det \"Spellista\" du sökte efter?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Var det \"Plånbok\" du sökte efter?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Var det ”Nedladdningar” du sökte efter?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Det finns ${count} alternativ som matchar \"Spellista\".";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Det finns ${count} alternativ som matchar \"Plånbok\".";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Det finns ${count} alternativ som matchar ”Nedladdningar”.";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Det finns ${count} alternativ som matchar \"Spellista\".";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Det finns ${count} alternativ som matchar \"Plånbok\".";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Det finns ${count} alternativ som matchar ”Nedladdningar”.";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Var det \"Spellista\" du sökte efter?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Var det \"Plånbok\" du sökte efter?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Var det ”Nedladdningar” du sökte efter?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Det finns ${count} alternativ som matchar \"Spellista\".";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Det finns ${count} alternativ som matchar \"Plånbok\".";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Det finns ${count} alternativ som matchar ”Nedladdningar”.";

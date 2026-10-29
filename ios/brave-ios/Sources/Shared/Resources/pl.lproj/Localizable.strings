@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Wyrównaj kod QR wewnątrz ramki, aby skanować";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Dane są nieprawidłowe";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Zezwól przeglądarce Scout na dostęp do aparatu, wybierając „Ustawienia” -> „Prywatność” -> „Aparat”.";
 

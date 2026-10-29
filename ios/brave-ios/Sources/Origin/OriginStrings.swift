@@ -57,12 +57,6 @@ extension Strings {
       value: "Playlist",
       comment: "A toggle label for Brave Playlist feature"
     )
-    public static let walletLabel = NSLocalizedString(
-      "walletLabel",
-      bundle: .module,
-      value: "Wallet",
-      comment: "A toggle label for Brave Wallet feature"
-    )
     public static let originFeatureDescription = NSLocalizedString(
       "featuresFooter",
       bundle: .module,

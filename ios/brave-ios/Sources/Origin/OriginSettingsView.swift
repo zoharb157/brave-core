@@ -48,10 +48,6 @@ public struct OriginSettingsView: View {
           Label(Strings.Origin.playlistLabel, braveSystemImage: "leo.product.playlist")
         }
         .toggleStyle(.origin)
-        Toggle(isOn: $viewModel.isWalletDisabled.inversed) {
-          Label(Strings.Origin.walletLabel, braveSystemImage: "leo.product.brave-wallet")
-        }
-        .toggleStyle(.origin)
       } header: {
         Text(Strings.Origin.featuresHeader)
       } footer: {

@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Zarovnajte QR kód do rámčeka, ktorý chcete naskenovať";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Údaje sú neplatné";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Povoľte Scout prístup k fotoaparátu vášho zariadenia v „Nastavenia“ -> „Ochrana osobných údajov“ -> „Fotoaparát“.";
 

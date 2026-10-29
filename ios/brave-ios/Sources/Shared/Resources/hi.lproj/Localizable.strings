@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "स्कैन करने के लिए QR कोड को फ़ेम में रखें";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "डेटा अमान्य है";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "कृपया ‘सेटिंग’ -> ‘प्राइवेसी’ -> ‘कैमरा’ में जाकर Scout को अपने डिवाइस का कैमरा ऐक्सेस करने की अनुमति दें।";
 

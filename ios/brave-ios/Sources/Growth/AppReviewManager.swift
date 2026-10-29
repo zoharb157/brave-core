@@ -25,7 +25,6 @@ public class AppReviewManager: ObservableObject {
     static let launchCountLimit = 5
     static let bookmarksCountLimit = 5
     static let playlistCountLimit = 5
-    static let dappConnectionPeriod = AppConstants.isOfficialBuild ? 7.days : 7.minutes
     static let daysInUseMaxPeriod = AppConstants.isOfficialBuild ? 7.days : 7.minutes
     static let daysInUseRequiredPeriod = 4
     static let revisedMinDaysBetweenReviewRequest = 30
@@ -75,10 +74,7 @@ public class AppReviewManager: ObservableObject {
       case .legacy:
         return []
       case .revised:
-        return [
-          .numberOfBookmarks, .walletConnectedDapp, .numberOfPlaylistItems,
-          .syncEnabledWithTabSync,
-        ]
+        return [.numberOfBookmarks, .numberOfPlaylistItems, .syncEnabledWithTabSync]
       case .revisedCrossPlatform:
         return [.numberOfBookmarks]
       case .newsRatingCard:
@@ -99,7 +95,6 @@ public class AppReviewManager: ObservableObject {
   /// A sub-criteria that should be satisfied if all main criterias are valid
   public enum AppReviewSubCriteriaType: CaseIterable {
     case numberOfBookmarks
-    case walletConnectedDapp
     case numberOfPlaylistItems
     case syncEnabledWithTabSync
   }
@@ -209,9 +204,6 @@ public class AppReviewManager: ObservableObject {
   /// - Parameter subCriteria: Type of the sub Criteria
   public func processSubCriteria(for subCriteria: AppReviewSubCriteriaType) {
     switch subCriteria {
-    case .walletConnectedDapp:
-      // Saving when a user is connected its wallet to a Dapp
-      Preferences.Review.dateWalletConnectedToDapp.value = Date()
     case .numberOfPlaylistItems:
       // Increase the number of playlist items added by the user
       Preferences.Review.numberPlaylistItemsAdded.value += 1
@@ -292,11 +284,6 @@ public class AppReviewManager: ObservableObject {
     switch type {
     case .numberOfBookmarks:
       return Preferences.Review.numberBookmarksAdded.value >= Constants.bookmarksCountLimit
-    case .walletConnectedDapp:
-      guard let connectedDappDate = Preferences.Review.dateWalletConnectedToDapp.value else {
-        return false
-      }
-      return Date() < connectedDappDate.addingTimeInterval(Constants.dappConnectionPeriod)
     case .numberOfPlaylistItems:
       return Preferences.Review.numberPlaylistItemsAdded.value >= Constants.playlistCountLimit
     case .syncEnabledWithTabSync:

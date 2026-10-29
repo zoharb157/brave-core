@@ -9,7 +9,6 @@ import BraveNews
 import BraveShared
 import BraveStrings
 import BraveUI
-import BraveWallet
 import BraveWidgetsModels
 import BrowserMenu
 import CertificateUtilities
@@ -73,37 +72,7 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
   }
 
   func topToolbarDidPressReload(_ topToolbar: TopToolbarView) {
-    if let url = topToolbar.currentURL {
-      if let decentralizedDNSHelper = decentralizedDNSHelperFor(url: topToolbar.currentURL) {
-        topToolbarDidPressReloadTask?.cancel()
-        topToolbarDidPressReloadTask = Task { @MainActor in
-          topToolbar.locationView.loading = true
-          let result = await decentralizedDNSHelper.lookup(
-            domain: url.schemelessAbsoluteDisplayString
-          )
-          topToolbar.locationView.loading = tabManager.selectedTab?.isLoading == true
-          guard !Task.isCancelled else { return }  // user pressed stop, or typed new url
-          switch result {
-          case .loadInterstitial(let service):
-            showWeb3ServiceInterstitialPage(service: service, originalURL: url)
-          case .load(let resolvedURL):
-            if resolvedURL.isIPFSScheme,
-              let resolvedIPFSURL = profileController.ipfsAPI.resolveGatewayUrl(for: resolvedURL)
-            {
-              tabManager.selectedTab?.loadRequest(URLRequest(url: resolvedIPFSURL))
-            } else {
-              tabManager.selectedTab?.loadRequest(URLRequest(url: resolvedURL))
-            }
-          case .none:
-            tabManager.selectedTab?.reload()
-          }
-        }
-      } else {
-        tabManager.selectedTab?.reload()
-      }
-    } else {
-      tabManager.selectedTab?.reload()
-    }
+    tabManager.selectedTab?.reload()
   }
 
   func topToolbarDidPressStop(_ topToolbar: TopToolbarView) {
@@ -293,34 +262,6 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
 
     guard let fixupURL = URIFixup.getURL(text) else {
       return false
-    }
-
-    // check text is decentralized DNS supported domain
-    if let decentralizedDNSHelper = self.decentralizedDNSHelperFor(url: fixupURL) {
-      dismissSearchInput()
-      updateToolbarCurrentURL(fixupURL)
-      topToolbar.locationView.loading = true
-      let result = await decentralizedDNSHelper.lookup(
-        domain: fixupURL.schemelessAbsoluteDisplayString
-      )
-      topToolbar.locationView.loading = tabManager.selectedTab?.isLoading == true
-      guard !Task.isCancelled else { return true }  // user pressed stop, or typed new url
-      switch result {
-      case .loadInterstitial(let service):
-        showWeb3ServiceInterstitialPage(service: service, originalURL: fixupURL)
-        return true
-      case .load(let resolvedURL):
-        if resolvedURL.isIPFSScheme,
-          let resolvedIPFSURL = profileController.ipfsAPI.resolveGatewayUrl(for: resolvedURL)
-        {
-          finishEditingAndSubmit(resolvedIPFSURL)
-        } else {
-          finishEditingAndSubmit(resolvedURL)
-        }
-        return true
-      case .none:
-        break
-      }
     }
 
     // The user entered a URL, so use it.
@@ -609,6 +550,23 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
     self.present(container, animated: true)
   }
 
+  /// Opens a link from a presented screen: dismisses it, then loads the link in the current tab
+  /// when that tab shows an internal page, or in a new tab otherwise.
+  private func openDestinationURL(_ destinationURL: URL) {
+    if presentedViewController != nil {
+      // dismiss to show the new tab
+      self.dismiss(animated: true)
+    }
+    if let url = tabManager.selectedTab?.visibleURL, InternalURL.isValid(url: url) {
+      select(url: destinationURL, isUserDefinedURLNavigation: false)
+    } else {
+      tabManager.addTabAndSelect(
+        URLRequest(url: destinationURL),
+        isPrivate: privateBrowsingManager.isPrivateBrowsing
+      )
+    }
+  }
+
   func shredData(for url: URL, in tab: some TabState) {
     LottieAnimationView.showShredAnimation(on: view) {
       self.tabManager.shredData(for: url, in: tab)
@@ -660,10 +618,7 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
   func topToolbarAvailableShortcutButtons(
     _ topToolbar: TopToolbarView
   ) -> OrderedSet<WidgetShortcut> {
-    return WidgetShortcut.eligibleButtonShortcuts(
-      prefs: profileController.profile.prefs,
-      isWalletAvailable: profileController.braveWalletAPI.isAllowedInScout
-    )
+    return WidgetShortcut.eligibleButtonShortcuts(prefs: profileController.profile.prefs)
   }
 
   func topToolbarDidTapBraveRewardsButton(_ topToolbar: TopToolbarView) {
@@ -767,18 +722,6 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
 
       self.speechRecognizer.clearSearch()
     }
-  }
-
-  func topToolbarDidTapWalletButton(_ urlBar: TopToolbarView) {
-    guard let selectedTab = tabManager.selectedTab,
-      let tabDappStore = selectedTab.wallet?.tabDappStore,
-      let origin = selectedTab.lastCommittedURL?.origin
-    else {
-      return
-    }
-    // System components sit on top so we want to dismiss it
-    selectedTab.dismissFindInteraction()
-    presentWalletPanel(from: origin, with: tabDappStore)
   }
 
   /// Handles selection of a recent search in the favorites screen: seeds the input field and, when
@@ -1043,7 +986,6 @@ extension BrowserViewController: ToolbarDelegate {
   func stopTabToolbarLoading() {
     tabManager.selectedTab?.stopLoading()
     processAddressBarTask?.cancel()
-    topToolbarDidPressReloadTask?.cancel()
     topToolbar.locationView.loading = tabManager.selectedTab?.isLoading == true
   }
 }

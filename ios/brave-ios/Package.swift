@@ -23,7 +23,6 @@ var package = Package(
     .library(name: "Scout", targets: ["Scout"]),
     .library(name: "BraveUI", targets: ["BraveUI"]),
     .library(name: "DesignSystem", targets: ["DesignSystem", "NalaAssets"]),
-    .library(name: "BraveWallet", targets: ["BraveWallet"]),
     .library(name: "Data", targets: ["Data"]),
     .library(name: "DataImporter", targets: ["DataImporter"]),
     .library(name: "Storage", targets: ["Storage"]),
@@ -59,14 +58,11 @@ var package = Package(
     .package(url: "https://github.com/cezheng/Fuzi", from: "3.1.3"),
     .package(url: "https://github.com/airbnb/lottie-spm", from: "4.4.3"),
     .package(url: "https://github.com/SDWebImage/SDWebImage", exact: "5.10.3"),
-    .package(url: "https://github.com/SDWebImage/SDWebImageSwiftUI", from: "2.2.0"),
     .package(url: "https://github.com/nmdias/FeedKit", from: "9.1.2"),
     .package(url: "https://github.com/apple/swift-collections", from: "1.0.0"),
     .package(url: "https://github.com/siteline/SwiftUI-Introspect", from: "0.1.3"),
     .package(url: "https://github.com/apple/swift-algorithms", from: "1.0.0"),
     .package(url: "https://github.com/devxoul/Then", from: "2.7.0"),
-    .package(name: "Swift-BigInt", path: "../third_party/swift-bigint"),
-    .package(url: "https://github.com/pointfreeco/swift-custom-dump", from: "0.6.0"),
     .package(
       url: "https://github.com/venmo/Static",
       revision: "622a6804d39515600ead16e6259cb5d5e50f40df"
@@ -79,7 +75,6 @@ var package = Package(
         "Scout",
         "BraveShared",
         "Shared",
-        "BraveWallet",
         "BraveCore",
         "PartitionAllocSupport",
         "BraveUI",
@@ -145,12 +140,10 @@ var package = Package(
         .copy("Assets/Fonts/NewYorkMedium-RegularItalic.otf"),
         .copy("Assets/InterstitialPages/Pages/BlockedDomain.html"),
         .copy("Assets/InterstitialPages/Pages/HTTPBlocked.html"),
-        .copy("Assets/InterstitialPages/Pages/Web3Domain.html"),
         .copy("Assets/InterstitialPages/Images/Info.svg"),
         .copy("Assets/InterstitialPages/Images/warning-triangle-outline.svg"),
         .copy("Assets/InterstitialPages/Styles/BlockedDomain.css"),
         .copy("Assets/InterstitialPages/Styles/InterstitialStyles.css"),
-        .copy("Assets/InterstitialPages/Styles/Web3Domain.css"),
         .copy("Assets/Lottie/shred.json"),
         .copy("Assets/SearchPlugins"),
         .copy("Frontend/Reader/Reader.css"),
@@ -191,15 +184,6 @@ var package = Package(
         ),
         .copy(
           "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/TrackingProtectionStats.js"
-        ),
-        .copy(
-          "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/WalletEthereumProviderScript.js"
-        ),
-        .copy(
-          "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/WalletSolanaProviderScript.js"
-        ),
-        .copy(
-          "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/WalletCardanoProviderScript.js"
         ),
         .copy(
           "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/YoutubeQualityScript.js"
@@ -347,30 +331,6 @@ var package = Package(
       plugins: ["LoggerPlugin"]
     ),
     .target(
-      name: "BraveWallet",
-      dependencies: [
-        "Data",
-        "BraveCore",
-        "PartitionAllocSupport",
-        "BraveShared",
-        "BraveUI",
-        "DesignSystem",
-        "Favicon",
-        "Strings",
-        "SDWebImageSwiftUI",
-        "SnapKit",
-        "Then",
-        "Shared",
-        "BraveStrings",
-        "Web",
-        .product(name: "BigNumber", package: "Swift-BigInt"),
-        .product(name: "Algorithms", package: "swift-algorithms"),
-        .product(name: "Collections", package: "swift-collections"),
-        .product(name: "Introspect", package: "SwiftUI-Introspect"),
-      ],
-      plugins: ["LoggerPlugin"]
-    ),
-    .target(
       name: "BrowserIntentsModels",
       dependencies: ["Shared"],
       sources: ["BrowserIntents.intentdefinition", "CustomIntentHandler.swift"],
@@ -490,14 +450,6 @@ var package = Package(
       dependencies: ["BraveShared", "Preferences"]
     ),
     .testTarget(
-      name: "BraveWalletTests",
-      dependencies: [
-        "BraveWallet",
-        "TestHelpers",
-        .product(name: "CustomDump", package: "swift-custom-dump"),
-      ]
-    ),
-    .testTarget(
       name: "StorageTests",
       dependencies: ["Storage", "TestHelpers"],
       resources: [.copy("fixtures/v33.db"), .copy("testcert1.pem"), .copy("testcert2.pem")]
@@ -553,8 +505,7 @@ var package = Package(
     .target(
       name: "BrowserMenu",
       dependencies: [
-        "DesignSystem", "BraveUI", "Preferences", "Strings", "BraveStrings", "BraveWallet",
-        "BraveShields",
+        "DesignSystem", "BraveUI", "Preferences", "Strings", "BraveStrings", "BraveShields",
       ]
     ),
     .target(

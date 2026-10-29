@@ -150,16 +150,6 @@
 				</dict>
 				<dict>
 					<key>INEnumValueDisplayName</key>
-					<string>Wallet</string>
-					<key>INEnumValueDisplayNameID</key>
-					<string>jXiFQY</string>
-					<key>INEnumValueIndex</key>
-					<integer>8</integer>
-					<key>INEnumValueName</key>
-					<string>wallet</string>
-				</dict>
-				<dict>
-					<key>INEnumValueDisplayName</key>
 					<string>Scan QR Code</string>
 					<key>INEnumValueDisplayNameID</key>
 					<string>qKrzyX</string>

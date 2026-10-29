@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Bare for å være sikker, ser du etter «Spilleliste»?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Bare for å være sikker, ser du etter «Lommebok»?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Bare som en bekreftelse – du ville ha 'Nedlastinger'?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Bare for å være sikker, ser du etter «Spilleliste»?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Bare for å være sikker, ser du etter «Lommebok»?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Bare som en bekreftelse – du ville ha 'Nedlastinger'?";
@@ -128,9 +122,6 @@
 "joEZJM" = "#2";
 
 /* (No Comment) */
-"jXiFQY" = "Lommebok";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "${count} alternativer matcher med 'Ny fane'.";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Det er ${count} alternativer som samsvarer med «Spilleliste».";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Det er ${count} alternativer som samsvarer med «Lommebok».";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "${count} alternativer matcher med 'Nedlastinger'.";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Bare for å være sikker, ser du etter «Spilleliste»?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Bare for å være sikker, ser du etter «Lommebok»?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Bare som en bekreftelse – du ville ha 'Nedlastinger'?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Det er ${count} alternativer som samsvarer med «Spilleliste».";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Det er ${count} alternativer som samsvarer med «Lommebok».";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "${count} alternativer matcher med 'Nedlastinger'.";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Det er ${count} alternativer som samsvarer med «Spilleliste».";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Det er ${count} alternativer som samsvarer med «Lommebok».";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "${count} alternativer matcher med 'Nedlastinger'.";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Bare for å være sikker, ser du etter «Spilleliste»?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Bare for å være sikker, ser du etter «Lommebok»?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Bare som en bekreftelse – du ville ha 'Nedlastinger'?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Det er ${count} alternativer som samsvarer med «Spilleliste».";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Det er ${count} alternativer som samsvarer med «Lommebok».";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "${count} alternativer matcher med 'Nedlastinger'.";

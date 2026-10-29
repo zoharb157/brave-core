@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Sejajarkan kode QR dalam bingkai untuk dipindai";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Data tidak valid";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Izinkan Scout untuk mengakses kamera perangkat Anda dalam ‘Pengaturan’ -> ‘Privasi’ -> ‘Kamera’.";
 

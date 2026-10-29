@@ -17,13 +17,9 @@ struct ShortcutButtonPickerView: View {
   @Environment(\.dismiss) var dismiss
 
   var prefs: any PrefService
-  var isWalletAvailable: Bool
 
   var body: some View {
-    let eligibleShortcuts = WidgetShortcut.eligibleButtonShortcuts(
-      prefs: prefs,
-      isWalletAvailable: isWalletAvailable
-    )
+    let eligibleShortcuts = WidgetShortcut.eligibleButtonShortcuts(prefs: prefs)
     Form {
       Picker("", selection: $selectedShortcut.value) {
         Label(Strings.ShortcutButton.hideButtonTitle, braveSystemImage: "leo.eye.off")

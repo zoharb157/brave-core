@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Solo para confirmar: ¿querías decir \"Playlist\"?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Solo para confirmar: ¿querías decir \"Cartera\"?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Solo para confirmar: ¿querías decir \"Descargas\"?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Solo para confirmar: ¿querías decir \"Playlist\"?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Solo para confirmar: ¿querías decir \"Cartera\"?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Solo para confirmar: ¿querías decir \"Descargas\"?";
@@ -128,9 +122,6 @@
 "joEZJM" = "n.º 2";
 
 /* (No Comment) */
-"jXiFQY" = "Cartera";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Hay ${count} opciones que coinciden con \"Nueva pestaña\".";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Hay ${count} opciones que coinciden con \"Playlist\".";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Hay ${count} opciones que coinciden con \"Cartera\".";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Hay ${count} opciones que coinciden con \"Descargas\".";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Solo para confirmar: ¿querías decir \"Playlist\"?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Solo para confirmar: ¿querías decir \"Cartera\"?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Solo para confirmar: ¿querías decir \"Descargas\"?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Hay ${count} opciones que coinciden con \"Playlist\".";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Hay ${count} opciones que coinciden con \"Cartera\".";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Hay ${count} opciones que coinciden con \"Descargas\".";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Hay ${count} opciones que coinciden con \"Playlist\".";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Hay ${count} opciones que coinciden con \"Cartera\".";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Hay ${count} opciones que coinciden con \"Descargas\".";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Solo para confirmar: ¿querías decir \"Playlist\"?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Solo para confirmar: ¿querías decir \"Cartera\"?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Solo para confirmar: ¿querías decir \"Descargas\"?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Hay ${count} opciones que coinciden con \"Playlist\".";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Hay ${count} opciones que coinciden con \"Cartera\".";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Hay ${count} opciones que coinciden con \"Descargas\".";

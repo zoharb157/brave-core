@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Vouliez-vous dire «Playlist» ?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Vouliez-vous dire «Portefeuille» ?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Vouliez-vous dire « Téléchargements » ?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Vouliez-vous dire «Playlist» ?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Vouliez-vous dire «Portefeuille» ?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Vouliez-vous dire « Téléchargements » ?";
@@ -128,9 +122,6 @@
 "joEZJM" = "Nº 2";
 
 /* (No Comment) */
-"jXiFQY" = "Portefeuille";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Il y a ${count} éléments correspondant à « Nouvel onglet ».";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Il y a ${count} éléments correspondant à «Playlist».";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Il y a ${count} éléments correspondant à «Portefeuille».";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Il y a ${count} éléments correspondant à « Téléchargements ».";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Vouliez-vous dire «Playlist» ?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Vouliez-vous dire «Portefeuille» ?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Vouliez-vous dire « Téléchargements » ?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Il y a ${count} éléments correspondant à «Playlist».";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Il y a ${count} éléments correspondant à «Portefeuille».";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Il y a ${count} éléments correspondant à « Téléchargements ».";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Il y a ${count} éléments correspondant à «Playlist».";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Il y a ${count} éléments correspondant à «Portefeuille».";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Il y a ${count} éléments correspondant à « Téléchargements ».";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Vouliez-vous dire «Playlist» ?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Vouliez-vous dire «Portefeuille» ?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Vouliez-vous dire « Téléchargements » ?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Il y a ${count} éléments correspondant à «Playlist».";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Il y a ${count} éléments correspondant à «Portefeuille».";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Il y a ${count} éléments correspondant à « Téléchargements ».";

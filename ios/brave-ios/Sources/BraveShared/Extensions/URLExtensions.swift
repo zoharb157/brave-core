@@ -38,8 +38,6 @@ extension URL {
   public var strippedInternalURL: URL? {
     if let internalURL = InternalURL(self) {
       switch internalURL.urlType {
-      case .web3Page:
-        return internalURL.extractedUrlParam
       case .blockedPage:
         return decodeEmbeddedInternalURL(for: .blocked)
       case .httpBlockedPage:
@@ -70,8 +68,7 @@ extension URL {
     }
 
     if let internalUrl = InternalURL(self),
-      internalUrl.isWeb3URL || internalUrl.isHTTPBlockedPage
-        || internalUrl.isBlockedPage || internalUrl.isScoutPage
+      internalUrl.isHTTPBlockedPage || internalUrl.isBlockedPage || internalUrl.isScoutPage
     {
       return internalUrl.extractedUrlParam?.displayURL
     }
@@ -393,7 +390,6 @@ extension InternalURL {
     case blockedPage
     case httpBlockedPage
     case readerModePage
-    case web3Page
     case other
   }
 
@@ -407,10 +403,6 @@ extension InternalURL {
 
     if isBlockedPage {
       return .blockedPage
-    }
-
-    if isWeb3URL {
-      return .web3Page
     }
 
     if isReaderModePage {

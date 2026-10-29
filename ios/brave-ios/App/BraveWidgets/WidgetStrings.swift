@@ -117,12 +117,6 @@ extension Strings {
       comment: "Description for the search option on the 'shortcuts' widget."
     )
 
-    public static let walletShortcutTitle = NSLocalizedString(
-      "widgets.walletShortcutTitle",
-      bundle: widgetBundle,
-      value: "Wallet",
-      comment: "Description for the Brave Wallet option on the 'shortcuts' widget."
-    )
     public static let bookmarksMenuItem = NSLocalizedString(
       "widgets.BookmarksMenuItem",
       bundle: widgetBundle,

@@ -50,20 +50,8 @@ extension URL {
       string: "https://support.apple.com/en-ca/guide/iphone/iph1852764a6/18.0/ios/18.0"
     )!
   }
-  public enum WebUI {
-    public enum Wallet {
-      public static let home = URL(string: "brave://wallet/crypto/portfolio/assets")!
-      public static let buy = URL(string: "brave://wallet/crypto/buy")!
-      public static let send = URL(string: "brave://wallet/crypto/send")!
-      public static let swap = URL(string: "brave://wallet/crypto/swap")!
-      public static let deposit = URL(string: "brave://wallet/crypto/deposit")!
-      public static let activity = URL(string: "brave://wallet/crypto/portfolio/activity")!
-    }
-    public static let wallet = Wallet.self
-  }
   public static let brave = Brave.self
   public static let apple = Apple.self
-  public static let webUI = WebUI.self
 }
 
 public struct AppURLScheme {

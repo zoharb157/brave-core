@@ -5,7 +5,6 @@
 
 import BraveShields
 import BraveStrings
-import BraveWallet
 import Foundation
 
 /// The list of action identifiers
@@ -75,14 +74,6 @@ extension Action.Identifier {
     braveSystemImage: "leo.product.brave-news",
     defaultRank: 2500,
     defaultVisibility: .hidden
-  )
-
-  public static let braveWallet: Self = .init(
-    id: "BraveWallet",
-    title: Strings.Wallet.wallet,
-    braveSystemImage: "leo.product.brave-wallet",
-    defaultRank: 900,
-    defaultVisibility: .visible
   )
 
   public static let playlist: Self = .init(

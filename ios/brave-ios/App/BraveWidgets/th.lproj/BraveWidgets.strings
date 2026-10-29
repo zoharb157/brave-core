@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Playlist' ใช่ไหม";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Wallet' ใช่ไหม";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'ดาวน์โหลด' ใช่ไหม";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Playlist' ใช่ไหม";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Wallet' ใช่ไหม";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'ดาวน์โหลด' ใช่ไหม";
@@ -128,9 +122,6 @@
 "joEZJM" = "#2";
 
 /* (No Comment) */
-"jXiFQY" = "Wallet";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "มี ${count} ตัวเลือกที่ตรงกับ ‘แท็บใหม่’";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Playlist’";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Wallet’";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "มี ${count} ตัวเลือกที่ตรงกับ ‘ดาวน์โหลด’";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Playlist' ใช่ไหม";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Wallet' ใช่ไหม";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'ดาวน์โหลด' ใช่ไหม";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Playlist’";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Wallet’";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "มี ${count} ตัวเลือกที่ตรงกับ ‘ดาวน์โหลด’";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Playlist’";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Wallet’";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "มี ${count} ตัวเลือกที่ตรงกับ ‘ดาวน์โหลด’";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Playlist' ใช่ไหม";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'Wallet' ใช่ไหม";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "นี่เป็นการถามเพื่อยืนยัน คุณต้องการ 'ดาวน์โหลด' ใช่ไหม";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Playlist’";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "มี ${count} ตัวเลือกที่ตรงกับ ‘Wallet’";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "มี ${count} ตัวเลือกที่ตรงกับ ‘ดาวน์โหลด’";

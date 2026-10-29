@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Skannaa kohdistamalla QR-koodi kehyksen kanssa";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Tiedot ovat virheellisiä";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Anna Scoutin käyttää laitteesi kameraa kohdassa Asetukset -> Tietosuoja -> Kamera.";
 

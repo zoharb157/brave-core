@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Samo da potrdi, ste hoteli »Seznam predvajanja«?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Samo da potrdi, ste hoteli »Denarnica«?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Samo da potrdi, ste hoteli »Prenosi«?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Samo da potrdi, ste hoteli »Seznam predvajanja«?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Samo da potrdi, ste hoteli »Denarnica«?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Samo da potrdi, ste hoteli »Prenosi«?";
@@ -128,9 +122,6 @@
 "joEZJM" = "#2";
 
 /* (No Comment) */
-"jXiFQY" = "Denarnica";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Obstaja ${count} možnosti, ki se ujemajo z »Nov zavihek«.";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Obstaja ${count} možnosti, ki se ujemajo z »Seznam predvajanja«.";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Obstaja ${count} možnosti, ki se ujemajo z »Denarnica«.";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Obstaja ${count} možnosti, ki se ujemajo z »Prenosi«.";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Samo da potrdi, ste hoteli »Seznam predvajanja«?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Samo da potrdi, ste hoteli »Denarnica«?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Samo da potrdi, ste hoteli »Prenosi«?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Obstaja ${count} možnosti, ki se ujemajo z »Seznam predvajanja«.";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Obstaja ${count} možnosti, ki se ujemajo z »Denarnica«.";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Obstaja ${count} možnosti, ki se ujemajo z »Prenosi«.";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Obstaja ${count} možnosti, ki se ujemajo z »Seznam predvajanja«.";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Obstaja ${count} možnosti, ki se ujemajo z »Denarnica«.";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Obstaja ${count} možnosti, ki se ujemajo z »Prenosi«.";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Samo da potrdi, ste hoteli »Seznam predvajanja«?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Samo da potrdi, ste hoteli »Denarnica«?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Samo da potrdi, ste hoteli »Prenosi«?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Obstaja ${count} možnosti, ki se ujemajo z »Seznam predvajanja«.";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Obstaja ${count} možnosti, ki se ujemajo z »Denarnica«.";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Obstaja ${count} možnosti, ki se ujemajo z »Prenosi«.";

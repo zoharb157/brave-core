@@ -56,24 +56,6 @@ extension Preferences {
         default: true
       )
 
-    public static let ethereumProvider =
-      Option<Bool>(
-        key: "userscript.preferences.\(UserScriptManager.ScriptType.ethereumProvider.rawValue)",
-        default: true
-      )
-
-    public static let solanaProvider =
-      Option<Bool>(
-        key: "userscript.preferences.\(UserScriptManager.ScriptType.solanaProvider.rawValue)",
-        default: true
-      )
-
-    public static let cardanoProvider =
-      Option<Bool>(
-        key: "userscript.preferences.\(UserScriptManager.ScriptType.cardanoProvider.rawValue)",
-        default: true
-      )
-
     public static let youtubeQuality =
       Option<Bool>(
         key: "userscript.preferences.\(UserScriptManager.ScriptType.youtubeQuality.rawValue)",

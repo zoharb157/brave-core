@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Căn chỉnh mã QR ở trong khung để quét";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Dữ liệu không hợp lệ";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Vui lòng cho phép Scout truy cập vào camera của thiết bị của bạn trong Cài đặt -> Quyền riêng tư -> Camera.";
 

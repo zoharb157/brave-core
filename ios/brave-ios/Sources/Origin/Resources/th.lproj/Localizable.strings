@@ -85,6 +85,3 @@
 /* A button title that when triggered will allow a user to view their App Store receipt */
 "viewAppStoreReceipt" = "ดูใบเสร็จ AppStore";
 
-/* A toggle label for Brave Wallet feature */
-"walletLabel" = "วอลเล็ท";
-

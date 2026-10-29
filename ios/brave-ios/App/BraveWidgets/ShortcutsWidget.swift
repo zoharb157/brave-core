@@ -151,8 +151,6 @@ extension WidgetShortcut {
       return Strings.Widgets.shortcutsPlaylistButton
     case .search:
       return Strings.Widgets.searchShortcutTitle
-    case .wallet:
-      return Strings.Widgets.walletShortcutTitle
     case .scanQRCode:
       return Strings.Widgets.QRCode
     case .braveNews:
@@ -184,8 +182,6 @@ extension WidgetShortcut {
       return Image(braveSystemName: "leo.product.playlist")
     case .search:
       return Image(braveSystemName: "leo.search")
-    case .wallet:
-      return Image(braveSystemName: "leo.product.brave-wallet")
     case .scanQRCode:
       return Image(braveSystemName: "leo.qr.code")
     case .braveNews:

@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "스캔할 QR 코드를 프레임에 맞추십시오.";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "데이터가 올바르지 않습니다.";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "'설정' -> '개인 정보 보호' -> '카메라'에서 Scout가 기기의 카메라에 액세스하는 것을 허용하십시오.";
 

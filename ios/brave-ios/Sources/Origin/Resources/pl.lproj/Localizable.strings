@@ -85,6 +85,3 @@
 /* A button title that when triggered will allow a user to view their App Store receipt */
 "viewAppStoreReceipt" = "Wyświetl potwierdzenie transakcji sklepu App Store";
 
-/* A toggle label for Brave Wallet feature */
-"walletLabel" = "Portfel";
-

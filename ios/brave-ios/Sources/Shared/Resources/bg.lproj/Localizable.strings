@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Подравни QR кода в рамката, за да го сканираш";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Данните са невалидни";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Моля, разреши на Scout да има достъп до камерата на устройството ти в „Настройки“ -> „Поверителност“ -> „Камера“.";
 

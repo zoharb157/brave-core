@@ -42,7 +42,7 @@ struct ClearableErrorType: Error {
 }
 
 // Remove all cookies and website data stored by the site.
-// This includes localStorage, sessionStorage, WebSQL/IndexedDB, web cache and wallet eth permissions.
+// This includes localStorage, sessionStorage, WebSQL/IndexedDB and web cache.
 class CookiesAndCacheClearable: Clearable {
 
   var label: String {

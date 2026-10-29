@@ -15,8 +15,6 @@ import Foundation
 public enum ScoutFeatures {
   /// Gated in `BraveRewards.isSupported`.
   public static let rewards = false
-  /// Gated via `BraveWalletAPI.isAllowedInScout`.
-  public static let wallet = false
   /// Gated in `PrefService.isBraveNewsAvailable`.
   public static let braveNews = false
   /// Sponsored new-tab-page backgrounds (ads) — contrary to an ad-blocking

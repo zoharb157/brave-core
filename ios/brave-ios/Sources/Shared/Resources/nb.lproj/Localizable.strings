@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "For at du skal kunne skanne, må QR-koden være innenfor rammen";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Ugyldige data";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Vennligst la Scout få tilgang til enhetens kamera i «Innstillinger» -> «Personvern» -> «Kamera».";
 

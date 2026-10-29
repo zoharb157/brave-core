@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Só para confirmar: você queria a opção \"Playlist\"?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Só para confirmar: você queria a opção \"Wallet\"?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Só para confirmar: você queria a opção \"Downloads\"?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Só para confirmar: você queria a opção \"Playlist\"?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Só para confirmar: você queria a opção \"Wallet\"?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Só para confirmar: você queria a opção \"Downloads\"?";
@@ -128,9 +122,6 @@
 "joEZJM" = "nº 2";
 
 /* (No Comment) */
-"jXiFQY" = "Wallet";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Há ${count} opções que correspondem a \"Nova guia\".";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Há ${count} opções que correspondem a \"Playlist\".";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Há ${count} opções que correspondem a \"Wallet\".";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Há ${count} opções que correspondem a \"Downloads\".";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Só para confirmar: você queria a opção \"Playlist\"?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Só para confirmar: você queria a opção \"Wallet\"?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Só para confirmar: você queria a opção \"Downloads\"?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Há ${count} opções que correspondem a \"Playlist\".";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Há ${count} opções que correspondem a \"Wallet\".";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Há ${count} opções que correspondem a \"Downloads\".";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Há ${count} opções que correspondem a \"Playlist\".";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Há ${count} opções que correspondem a \"Wallet\".";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Há ${count} opções que correspondem a \"Downloads\".";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Só para confirmar: você queria a opção \"Playlist\"?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Só para confirmar: você queria a opção \"Wallet\"?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Só para confirmar: você queria a opção \"Downloads\"?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Há ${count} opções que correspondem a \"Playlist\".";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Há ${count} opções que correspondem a \"Wallet\".";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Há ${count} opções que correspondem a \"Downloads\".";

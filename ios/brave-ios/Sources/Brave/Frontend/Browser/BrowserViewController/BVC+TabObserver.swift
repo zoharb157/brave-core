@@ -5,7 +5,6 @@
 
 import BraveCore
 import BraveUI
-import BraveWallet
 import Foundation
 import Preferences
 import Shared
@@ -55,33 +54,6 @@ extension BrowserViewController: TabObserver {
         }
       }
     }
-
-    // check if web view is loading a different origin than the one currently loaded
-    if let selectedTab = tabManager.selectedTab {
-      if selectedTab.visibleURL?.origin != visibleURL?.origin {
-        // new site has a different origin, hide wallet icon.
-        tabManager.selectedTab?.wallet?.isWalletIconVisible = false
-        // new site, reset connected addresses
-        tabManager.selectedTab?.wallet?.clearSolanaConnectedAccounts()
-        // close wallet panel if it's open
-        if let popoverController = self.presentedViewController as? PopoverController,
-          popoverController.contentController is WalletPanelHostingController
-        {
-          self.dismiss(animated: true)
-        }
-        // dismiss wallet notification (e.g. after redirect to different origin)
-        removeWalletNotificationAndClearOrigin()
-      } else if profileController.braveWalletAPI.isAllowedInScout,
-        let selectedTabVisibleURL = selectedTab.visibleURL,
-        selectedTabVisibleURL.isWalletWebUIURL
-      {
-        // loading wallet webui. show wallet button in url bar if there are
-        // 1. pending web requests
-        // 2. pending transactions
-        tabManager.selectedTab?.wallet?.isWalletIconVisible = true
-        updateURLBarWalletButton()
-      }
-    }
   }
 
   public func tabWasShown(_ tab: some TabState) {
@@ -113,20 +85,6 @@ extension BrowserViewController: TabObserver {
     // previews and etc will effect the status
     guard tabManager.selectedTab === tab else {
       return
-    }
-
-    // Dismiss wallet panel and notification if the tab's committed URL origin no longer matches
-    let committedOrigin = tab.lastCommittedURL?.origin
-    if let popoverController = self.presentedViewController as? PopoverController,
-      let walletPanel = popoverController.contentController as? WalletPanelHostingController,
-      let committedOrigin,
-      walletPanel.origin != committedOrigin
-    {
-      self.dismiss(animated: true)
-      removeWalletNotificationAndClearOrigin()
-    } else if let committedOrigin {
-      // Tab navigated to a different origin (e.g. redirect); dismiss wallet notification if it was for another origin
-      dismissWalletNotificationIfOriginDiffers(from: committedOrigin)
     }
 
     updateUIForReaderHomeStateForTab(tab)
@@ -358,26 +316,13 @@ extension BrowserViewController {
       ])
     }
 
-    if profileController.braveWalletAPI.isAllowedInScout {
-      injectedScripts.append(Web3NameServiceScriptHandler())
-    }
-
-    // Only add the logins handler, wallet provider and skus if the tab is NOT a private tab
+    // Only add the logins handler and skus if the tab is NOT a private tab
     if !tab.isPrivate {
       injectedScripts += [
         LoginsScriptHandler(passwordAPI: profileController.passwordAPI),
         BraveSearchResultAdScriptHandler(),
         BraveSkusScriptHandler(),
       ]
-      if profileController.braveWalletAPI.isAllowedInScout {
-        injectedScripts += [
-          EthereumProviderScriptHandler(),
-          SolanaProviderScriptHandler(),
-        ]
-      }
-      if WalletConstants.isCardanoDAppSupportEnabled {
-        injectedScripts.append(CardanoProviderScriptHandler())
-      }
     }
 
     if FeatureList.kBraveTranslateEnabled.enabled {
@@ -398,8 +343,5 @@ extension BrowserViewController {
         contentWorld: type(of: $0).scriptSandbox
       )
     }
-
-    (tab.browserData?.getContentScript(name: Web3NameServiceScriptHandler.scriptName)
-      as? Web3NameServiceScriptHandler)?.delegate = self
   }
 }

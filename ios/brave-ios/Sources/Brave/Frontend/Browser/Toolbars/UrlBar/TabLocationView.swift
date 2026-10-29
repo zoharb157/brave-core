@@ -29,7 +29,6 @@ protocol TabLocationViewDelegate {
   func tabLocationViewDidTapReload(_ tabLocationView: TabLocationView)
   func tabLocationViewDidTapStop(_ tabLocationView: TabLocationView)
   func tabLocationViewDidTapVoiceSearch(_ tabLocationView: TabLocationView)
-  func tabLocationViewDidTapWalletButton(_ urlBar: TabLocationView)
   func tabLocationViewDidTapSecureContentState(_ urlBar: TabLocationView)
 }
 
@@ -243,13 +242,6 @@ class TabLocationView: UIView {
     $0.addTarget(self, action: #selector(didTapTranslateButton), for: .touchUpInside)
   }
 
-  private(set) lazy var walletButton = WalletURLBarButton(frame: .zero).then {
-    $0.accessibilityIdentifier = "TabToolbar.walletButton"
-    $0.isAccessibilityElement = true
-    $0.buttonState = .inactive
-    $0.addTarget(self, action: #selector(didTapWalletButton), for: .touchUpInside)
-  }
-
   lazy var reloadButton = ToolbarButton().then {
     $0.accessibilityIdentifier = "TabToolbar.stopReloadButton"
     $0.isAccessibilityElement = true
@@ -344,7 +336,7 @@ class TabLocationView: UIView {
       leadingItemStackView.addArrangedSubview($0)
     }
 
-    var trailingOptionSubviews: [UIView] = [walletButton, playlistButton, voiceSearchButton]
+    var trailingOptionSubviews: [UIView] = [playlistButton, voiceSearchButton]
     voiceSearchButton.isHidden = !speechRecognizer.isVoiceSearchAvailable
     trailingOptionSubviews.append(contentsOf: [reloadButton])
 
@@ -614,9 +606,5 @@ class TabLocationView: UIView {
 
   @objc func didTapLocationBar(_ recognizer: UITapGestureRecognizer) {
     delegate?.tabLocationViewDidTapLocation(self)
-  }
-
-  @objc func didTapWalletButton() {
-    delegate?.tabLocationViewDidTapWalletButton(self)
   }
 }

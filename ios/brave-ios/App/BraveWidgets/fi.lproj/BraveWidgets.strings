@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Haluan vahvistaa, halusit tehdä haun ”Soittolista”?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Haluan vahvistaa, halusit tehdä haun ”Lompakko”?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Haluan vahvistaa, halusit tehdä haun ”Lataukset”?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Haluan vahvistaa, halusit tehdä haun ”Soittolista”?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Haluan vahvistaa, halusit tehdä haun ”Lompakko”?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Haluan vahvistaa, halusit tehdä haun ”Lataukset”?";
@@ -128,9 +122,6 @@
 "joEZJM" = "2.";
 
 /* (No Comment) */
-"jXiFQY" = "Lompakko";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Hakua ”Uusi välilehti” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Hakua ”Soittolista” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Hakua ”Lompakko” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Hakua ”Lataukset” vastaa ${count} vaihtoehtoa.";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Haluan vahvistaa, halusit tehdä haun ”Soittolista”?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Haluan vahvistaa, halusit tehdä haun ”Lompakko”?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Haluan vahvistaa, halusit tehdä haun ”Lataukset”?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Hakua ”Soittolista” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Hakua ”Lompakko” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Hakua ”Lataukset” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Hakua ”Soittolista” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Hakua ”Lompakko” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Hakua ”Lataukset” vastaa ${count} vaihtoehtoa.";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Haluan vahvistaa, halusit tehdä haun ”Soittolista”?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Haluan vahvistaa, halusit tehdä haun ”Lompakko”?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Haluan vahvistaa, halusit tehdä haun ”Lataukset”?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Hakua ”Soittolista” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Hakua ”Lompakko” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Hakua ”Lataukset” vastaa ${count} vaihtoehtoa.";

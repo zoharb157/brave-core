@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "A beolvasáshoz igazítsa a QR-kódot a kereten belülre";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Az adatok érvénytelenek";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Kérjük, engedélyezze a Scout számára, hogy hozzáférjen az eszköz kamerájához a „Beállítások” -> „Adatvédelem” -> „Kamera” menüpontban.";
 

@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "QR コードを枠内に合わせてスキャンします";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "データが無効です";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "「設定」->「プライバシー」->「カメラ」で Scout がデバイスのカメラにアクセスすることを許可してください。";
 

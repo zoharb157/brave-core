@@ -283,12 +283,6 @@ extension Strings {
     value: "Align QR code within frame to scan",
     comment: "Text for the instructions label, displayed in the QR scanner view"
   )
-  public static let scanQRCodeInvalidDataErrorMessage = NSLocalizedString(
-    "ScanQRCodeInvalidDataErrorMessage",
-    bundle: .module,
-    value: "The data is invalid",
-    comment: "Text of the prompt that is shown to the user when the data is invalid"
-  )
   public static let scanQRCodePermissionErrorMessage = NSLocalizedString(
     "ScanQRCodePermissionErrorMessage",
     bundle: .module,

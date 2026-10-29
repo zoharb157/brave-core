@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "จัดตำแหน่ง QR Code ให้อยู่ภายในกรอบเพื่อทำการสแกน";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "ข้อมูลไม่ถูกต้อง";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "โปรดอนุญาตให้ Scout เข้าถึงกล้องของอุปกรณ์คุณใน ‘การตั้งค่า’ -> ‘ความเป็นส่วนตัว’ -> ‘กล้อง’";
 

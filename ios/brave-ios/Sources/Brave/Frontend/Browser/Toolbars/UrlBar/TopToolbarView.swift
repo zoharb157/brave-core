@@ -53,7 +53,6 @@ protocol TopToolbarDelegate: AnyObject {
   func topToolbarDidPressStop(_ urlBar: TopToolbarView)
   func topToolbarDidPressReload(_ urlBar: TopToolbarView)
   func topToolbarDidPressQrCodeButton(_ urlBar: TopToolbarView)
-  func topToolbarDidTapWalletButton(_ urlBar: TopToolbarView)
   func topToolbarDidTapSecureContentState(_ urlBar: TopToolbarView)
   func topToolbarIsShieldsEnabled(_ topToolbar: TopToolbarView, for url: URL?) -> Bool
 }
@@ -71,7 +70,6 @@ class TopToolbarView: UIView, ToolbarProtocol {
   // MARK: URLBarButton
 
   enum URLBarButton {
-    case wallet
     case playlist
     case translate
   }
@@ -243,7 +241,6 @@ class TopToolbarView: UIView, ToolbarProtocol {
   /// The currently visible URL bar button beside the refresh button.
   private(set) var currentURLBarButton: URLBarButton? {
     didSet {
-      locationView.walletButton.isHidden = currentURLBarButton != .wallet
       locationView.playlistButton.isHidden = currentURLBarButton != .playlist
     }
   }
@@ -501,16 +498,9 @@ class TopToolbarView: UIView, ToolbarProtocol {
     updateURLBarButtonsVisibility()
   }
 
-  func updateWalletButtonState(_ state: WalletURLBarButton.ButtonState) {
-    locationView.walletButton.buttonState = state
-    updateURLBarButtonsVisibility()
-  }
-
-  /// Updates the `currentURLBarButton` based on priority: 1) Wallet 2) Playlist 3) ReaderMode.
+  /// Updates the `currentURLBarButton` based on priority: 1) Playlist 2) ReaderMode.
   private func updateURLBarButtonsVisibility() {
-    if locationView.walletButton.buttonState != .inactive {
-      currentURLBarButton = .wallet
-    } else if locationView.playlistButton.buttonState != .none {
+    if locationView.playlistButton.buttonState != .none {
       currentURLBarButton = .playlist
     } else {
       currentURLBarButton = nil
@@ -776,10 +766,6 @@ extension TopToolbarView: TabLocationViewDelegate {
 
   func tabLocationViewDidBeginDragInteraction(_ tabLocationView: TabLocationView) {
     delegate?.topToolbarDidBeginDragInteraction(self)
-  }
-
-  func tabLocationViewDidTapWalletButton(_ urlBar: TabLocationView) {
-    delegate?.topToolbarDidTapWalletButton(self)
   }
 
   func tabLocationViewDidTapSecureContentState(_ urlBar: TabLocationView) {

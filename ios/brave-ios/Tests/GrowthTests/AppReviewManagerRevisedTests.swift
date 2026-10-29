@@ -19,7 +19,6 @@ class AppReviewManagerTests: XCTestCase {
 
   private enum SubCriteriaType {
     case numberOfBookmarks
-    case walletConnectedDapp
     case numberOfPlaylistItems
     case syncEnabledWithTabSync
   }
@@ -150,7 +149,6 @@ class AppReviewManagerTests: XCTestCase {
     Preferences.Review.daysInUse.reset()
     Preferences.AppState.backgroundedCleanly.reset()
     Preferences.Review.numberBookmarksAdded.reset()
-    Preferences.Review.dateWalletConnectedToDapp.value = nil
     Preferences.Review.numberPlaylistItemsAdded.reset()
     Preferences.Chromium.syncEnabled.reset()
     Preferences.Chromium.syncOpenTabsEnabled.reset()
@@ -212,7 +210,6 @@ class AppReviewManagerTests: XCTestCase {
   private func generateSubCriterias(failing: Bool, passingCriteria: SubCriteriaType?) {
     if failing {
       Preferences.Review.numberBookmarksAdded.value = 1
-      Preferences.Review.dateWalletConnectedToDapp.value = nil
       Preferences.Review.numberPlaylistItemsAdded.value = 3
       Preferences.Chromium.syncOpenTabsEnabled.value = false
       Preferences.Chromium.syncEnabled.value = false
@@ -225,8 +222,6 @@ class AppReviewManagerTests: XCTestCase {
         Preferences.Review.numberBookmarksAdded.value = 5
       case .numberOfPlaylistItems:
         Preferences.Review.numberPlaylistItemsAdded.value = 5
-      case .walletConnectedDapp:
-        Preferences.Review.dateWalletConnectedToDapp.value = Date().addingTimeInterval(-5.days)
       case .syncEnabledWithTabSync:
         Preferences.Chromium.syncOpenTabsEnabled.value = true
         Preferences.Chromium.syncEnabled.value = true

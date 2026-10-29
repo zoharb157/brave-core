@@ -56,9 +56,6 @@
 "e13lS3-FGO5qW" = "Czy na pewno masz na myśli „Lista odtwarzania”?";
 
 /* (No Comment) */
-"e13lS3-jXiFQY" = "Czy na pewno masz na myśli „Wallet”?";
-
-/* (No Comment) */
 "e13lS3-nthxSL" = "Czy na pewno masz na myśli „Pobrania”?";
 
 /* (No Comment) */
@@ -90,9 +87,6 @@
 
 /* (No Comment) */
 "EvESs0-FGO5qW" = "Czy na pewno masz na myśli „Lista odtwarzania”?";
-
-/* (No Comment) */
-"EvESs0-jXiFQY" = "Czy na pewno masz na myśli „Wallet”?";
 
 /* (No Comment) */
 "EvESs0-nthxSL" = "Czy na pewno masz na myśli „Pobrania”?";
@@ -128,9 +122,6 @@
 "joEZJM" = "#2";
 
 /* (No Comment) */
-"jXiFQY" = "Wallet";
-
-/* (No Comment) */
 "L1fziM-0W40Cl" = "Do „Nowa karta” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
@@ -141,9 +132,6 @@
 
 /* (No Comment) */
 "L1fziM-FGO5qW" = "Do „Lista odtwarzania” pasuje następująca liczba opcji: ${count}.";
-
-/* (No Comment) */
-"L1fziM-jXiFQY" = "Do „Wallet” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
 "L1fziM-nthxSL" = "Do „Pobrania” pasuje następująca liczba opcji: ${count}";
@@ -188,9 +176,6 @@
 "r2EI05-FGO5qW" = "Czy na pewno masz na myśli „Lista odtwarzania”?";
 
 /* (No Comment) */
-"r2EI05-jXiFQY" = "Czy na pewno masz na myśli „Wallet”?";
-
-/* (No Comment) */
 "r2EI05-nthxSL" = "Czy na pewno masz na myśli „Pobrania”?";
 
 /* (No Comment) */
@@ -230,9 +215,6 @@
 "tNCrcE-FGO5qW" = "Do „Lista odtwarzania” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
-"tNCrcE-jXiFQY" = "Do „Wallet” pasuje następująca liczba opcji: ${count}.";
-
-/* (No Comment) */
 "tNCrcE-nthxSL" = "Do „Pobrania” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
@@ -264,9 +246,6 @@
 
 /* (No Comment) */
 "TxuMja-FGO5qW" = "Do „Lista odtwarzania” pasuje następująca liczba opcji: ${count}.";
-
-/* (No Comment) */
-"TxuMja-jXiFQY" = "Do „Wallet” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
 "TxuMja-nthxSL" = "Do „Pobrania” pasuje następująca liczba opcji: ${count}";
@@ -323,9 +302,6 @@
 "YQiQuz-FGO5qW" = "Czy na pewno masz na myśli „Lista odtwarzania”?";
 
 /* (No Comment) */
-"YQiQuz-jXiFQY" = "Czy na pewno masz na myśli „Wallet”?";
-
-/* (No Comment) */
 "YQiQuz-nthxSL" = "Czy na pewno masz na myśli „Pobrania”?";
 
 /* (No Comment) */
@@ -354,9 +330,6 @@
 
 /* (No Comment) */
 "z517nu-FGO5qW" = "Do „Lista odtwarzania” pasuje następująca liczba opcji: ${count}.";
-
-/* (No Comment) */
-"z517nu-jXiFQY" = "Do „Wallet” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
 "z517nu-nthxSL" = "Do „Pobrania” pasuje następująca liczba opcji: ${count}";

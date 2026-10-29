@@ -20,10 +20,7 @@ extension BrowserViewController: NSFetchedResultsControllerDelegate {
   /// by a Brave Origin policy) to shared storage so the Shortcuts widgets can
   /// hide them from both the configuration picker and installed widgets.
   func updateWidgetShortcutsData() {
-    let disabled = WidgetShortcut.disabledWidgetShortcuts(
-      prefs: profileController.profile.prefs,
-      isWalletAvailable: profileController.braveWalletAPI.isAllowedInScout
-    )
+    let disabled = WidgetShortcut.disabledWidgetShortcuts(prefs: profileController.profile.prefs)
     Task {
       await DisabledShortcutsWidgetData.updateDisabledShortcuts(disabled)
     }

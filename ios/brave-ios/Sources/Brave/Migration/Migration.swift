@@ -31,7 +31,6 @@ public class BraveProfileMigrations {
     migrateGPCPreference()
     migrateMediaBackgroundingPreference()
     migrateBlockAllCookiesPreference()
-    migrateDefaultWalletPreferences()
   }
 
   private func migrateDefaultUserAgentPreferences() {
@@ -134,33 +133,6 @@ public class BraveProfileMigrations {
       profileController.profile.prefs.set(value, forPath: kBlockAllCookiesEnabled)
     }
   }
-
-  private func migrateDefaultWalletPreferences() {
-    // iOS only ever exposed `none` and `brave` (`WalletType`) as options, which
-    // map onto the `DefaultWallet` values stored in the `PrefService`.
-    func defaultWallet(from value: Int) -> BraveWallet.DefaultWallet {
-      value == Preferences.DeprecatedPreferences.DeprecatedWalletType.none.rawValue
-        ? .none : .braveWallet
-    }
-    Preferences.DeprecatedPreferences.defaultEthWallet.migrate { value in
-      profileController.profile.prefs.set(
-        defaultWallet(from: value).rawValue,
-        forPath: kDefaultEthereumWallet
-      )
-    }
-    Preferences.DeprecatedPreferences.defaultSolWallet.migrate { value in
-      profileController.profile.prefs.set(
-        defaultWallet(from: value).rawValue,
-        forPath: kDefaultSolanaWallet
-      )
-    }
-    Preferences.DeprecatedPreferences.defaultCardanoWallet.migrate { value in
-      profileController.profile.prefs.set(
-        defaultWallet(from: value).rawValue,
-        forPath: kDefaultCardanoWallet
-      )
-    }
-  }
 }
 
 public class BraveLocalStateMigration {
@@ -213,7 +185,6 @@ public class Migration {
 
   public func launchMigrations(keyPrefix: String) {
     Preferences.migratePreferences(keyPrefix: keyPrefix)
-    Preferences.migrateWalletPreferences()
     Preferences.migrateAdAndTrackingProtection()
     Preferences.migrateHTTPSUpgradeLevel()
     Preferences.migrateBackgroundSponsoredImages()
@@ -421,41 +392,11 @@ extension Preferences {
       key: "privacy.block-all-cookies",
       default: false
     )
-
-    enum DeprecatedWalletType: Int, CaseIterable {
-      case none
-      case brave
-    }
-
-    /// The default wallet to use for Ethereum to communicate with web3.
-    /// Superseded by `kDefaultEthereumWallet` in the profile `PrefService`.
-    static let defaultEthWallet = Option<Int>(
-      key: "wallet.default-wallet",
-      default: DeprecatedWalletType.brave.rawValue
-    )
-
-    /// The default wallet to use for Solana to communicate with web3.
-    /// Superseded by `kDefaultSolanaWallet` in the profile `PrefService`.
-    static let defaultSolWallet = Option<Int>(
-      key: "wallet.default-sol-wallet",
-      default: DeprecatedWalletType.brave.rawValue
-    )
-
-    /// The default wallet to use for Cardano to communicate with web3.
-    /// Superseded by `kDefaultCardanoWallet` in the profile `PrefService`.
-    static let defaultCardanoWallet = Option<Int>(
-      key: "wallet.default-cardano-wallet",
-      default: DeprecatedWalletType.brave.rawValue
-    )
   }
 
   /// Migration preferences
   internal final class Migration {
     static let completed = Option<Bool>(key: "migration.completed", default: false)
-
-    /// A new preference key will be introduced in 1.44.x, indicates if Wallet Preferences migration has completed
-    static let walletProviderAccountRequestCompleted =
-      Option<Bool>(key: "migration.wallet-provider-account-request-completed", default: false)
 
     static let tabMigrationToInteractionStateCompleted = Option<Bool>(
       key: "migration.tab-to-interaction-state",
@@ -647,20 +588,6 @@ extension Preferences {
     }
 
     Migration.adBlockAndTrackingProtectionShieldLevelCompleted.value = true
-  }
-
-  /// Migrate Wallet Preferences from version <1.43
-  fileprivate class func migrateWalletPreferences() {
-    guard Preferences.Migration.walletProviderAccountRequestCompleted.value != true else { return }
-
-    // Migrate `allowDappProviderAccountRequests` to `allowEthProviderAccess`
-    migrate(
-      keyPrefix: "",
-      key: "wallet.allow-eth-provider-account-requests",
-      to: Preferences.Wallet.allowEthProviderAccess
-    )
-
-    Preferences.Migration.walletProviderAccountRequestCompleted.value = true
   }
 
   fileprivate class func migrateBackgroundSponsoredImages() {

@@ -60,7 +60,6 @@ public class InternalSchemeHandler: NSObject, WKURLSchemeHandler {
       // interstitial
       "/interstitial-style/InterstitialStyles.css": "text/css",
       "/interstitial-style/BlockedDomain.css": "text/css",
-      "/interstitial-style/Web3Domain.css": "text/css",
       "/interstitial-icon/Info.svg": "image/svg+xml",
       "/interstitial-icon/warning-triangle-outline.svg": "image/svg+xml",
 

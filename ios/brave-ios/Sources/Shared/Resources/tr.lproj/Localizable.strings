@@ -88,9 +88,6 @@
 /* Text for the instructions label, displayed in the QR scanner view */
 "ScanQRCodeInstructionsLabel" = "Taramak için QR kodunu çerçeve içinde hizalayın";
 
-/* Text of the prompt that is shown to the user when the data is invalid */
-"ScanQRCodeInvalidDataErrorMessage" = "Veriler geçersiz";
-
 /* Text of the prompt user to setup the camera authorization. */
 "ScanQRCodePermissionErrorMessage" = "Lütfen 'Ayarlar' -> 'Gizlilik' -> 'Kamera'dan Scout'in cihazınızın kamerasına erişmesine izin verin.";
 

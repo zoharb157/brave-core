@@ -9,7 +9,6 @@ import BraveNews
 import BraveShared
 import BraveShields
 import BraveStore
-import BraveWallet
 import BraveWidgetsModels
 import Combine
 import CoreSpotlight

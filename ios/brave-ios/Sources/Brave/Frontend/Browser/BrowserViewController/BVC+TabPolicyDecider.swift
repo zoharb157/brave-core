@@ -124,35 +124,6 @@ extension BrowserViewController: TabPolicyDecider {
       }
     }
 
-    // handles Decentralized DNS
-    if let decentralizedDNSHelper = self.decentralizedDNSHelperFor(url: requestURL),
-      requestInfo.isMainFrame
-    {
-      topToolbar.locationView.loading = true
-      let result = await decentralizedDNSHelper.lookup(
-        domain: requestURL.schemelessAbsoluteDisplayString
-      )
-      topToolbar.locationView.loading = tabManager.selectedTab?.isLoading == true
-      guard !Task.isCancelled else {  // user pressed stop, or typed new url
-        return .cancel
-      }
-      switch result {
-      case .loadInterstitial(let service):
-        showWeb3ServiceInterstitialPage(service: service, originalURL: requestURL)
-        return .cancel
-      case .load(let resolvedURL):
-        if resolvedURL.isIPFSScheme,
-          let resolvedIPFSURL = profileController.ipfsAPI.resolveGatewayUrl(for: resolvedURL)
-        {
-          // FIXME: This should cancel & load the resolvedIPFSURL
-        } else {
-          // FIXME: This should cancel & load the resolvedURL
-        }
-      case .none:
-        break
-      }
-    }
-
     tab.currentRequestURL = requestURL
 
     // Website redirection logic
@@ -298,6 +269,13 @@ extension BrowserViewController: TabPolicyDecider {
       // Scout does not ship Brave's AI chat: brave://leo-ai and its
       // chrome-untrusted://leo-ai-* frames never load.
       if requestURL.host?.hasPrefix("leo-ai") == true {
+        return .cancel
+      }
+      // Nor Brave Wallet: brave://wallet and the chrome-untrusted:// frames
+      // its pages embed never load.
+      if let host = requestURL.host,
+        ["wallet", "nft-display", "line-chart-display", "market-display"].contains(host)
+      {
         return .cancel
       }
       // brave://account should not be treated as a regular WebUI page.
