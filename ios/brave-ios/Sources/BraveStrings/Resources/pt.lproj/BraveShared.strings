@@ -1210,15 +1210,6 @@
 /* Button to show Brave Rewards. */
 "OBTurnOnButton" = "Começar";
 
-/* Button text to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptButton" = "Associar a sua assinatura de VPN";
-
-/* Popup description to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptDescription" = "A sua assinatura da VPN Scout pode proteger até 10 dispositivos, incluindo Android, iOS e computadores. Basta associar sua assinatura da App Store à sua conta do Scout.";
-
-/* Popup title to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptTitle" = "Expanda a sua proteção de Firewall + VPN Scout";
-
 /* Description for the NTP pop-over that describes the tracking information on NTP */
 "onboarding.ntpOnboardingPopOverTrackerDescription" = "Ao bloquear rastreadores de atividade e anúncios, os websites utilizam menos dados e carregam mais rapidamente.";
 
@@ -1690,9 +1681,6 @@
 /* Title under which we display a website on which there's the highest number of trackers or ads. */
 "privacyHub.allTimeWebsiteTitle" = "Site";
 
-/* Text for a button to display a list of all alerts caught by the Brave VPN. VPN alert is a notificaion of what item has been blocked by the vpn, similar to a regular adblocker */
-"privacyHub.allVPNAlertsButtonText" = "Todos os alertas";
-
 /* Text which explain by what type of ad blocker a given resource was blocked. Context is like: 'Blocked by Shields', 'Blocked by BraveVPN */
 "privacyHub.blockedBy" = "Bloqueado por";
 
@@ -1765,12 +1753,6 @@
 /* Title of a setting that lets Brave monitor blocked network requests */
 "privacyHub.settingsEnableShieldsTitle" = "Mostrar dados das Proteções";
 
-/* This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsFooter" = "A definição só se aplica se tiver adquirido uma subscrição de VPN.";
-
-/* Title of a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsTitle" = "Mostrar alertas de VPN";
-
 /* This text explains what the button to clear datain the Privacy Hub is for. */
 "privacyHub.settingsSlearDataFooter" = "Reinicia a contagem de tudo o que as Proteções bloquearam.";
 
@@ -1782,33 +1764,6 @@
 
 /* Text of a callout that tells the user they shields tracking data is disabled. The %@ placeholder will name the setting that needs to be enabled */
 "privacyHub.trackingDisabledCalloutBody" = "Ative '%@' para ver os dados aqui";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypePlural" = "\"Trackers\" em e-mails";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypeSingular" = "\"Tracker\" em e-mail";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypePlural" = "Pings de localização";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypeSingular" = "Ping de localização";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypePlural" = "Rastreadores de Atividade e AnúncioS";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypeSingular" = "\"Tracker\" ou anúncio";
-
-/* Section title, this section displays vpn alerts: items which the vpn managed to block on users behalf. */
-"privacyHub.vpnAlertsHeader" = "Alertas da Firewall + VPN Scout";
-
-/* This label says about Brave VPN, as a source of by what the resource was blocked by. Think of it in context of 'Blocked by VPN' */
-"privacyHub.vpnLabel" = "Firewall + VPN";
-
-/* It shows a total count of items blocked by our VPN shields */
-"privacyHub.vpvnAlertsTotalCount" = "Contagem total";
 
 /* Show Brave Browser Privacy Policy page from the Privacy section in the settings. */
 "PrivacyPolicy" = "Política de Privacidade";
@@ -2585,15 +2540,6 @@
 "shortcuts.activityTypeClearHistoryTitle" = "Limpar histórico de navegação do Scout";
 
 /* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNDescription" = "Abrir o navegador em uma nova aba e ativar a VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNSuggestedPhrase" = "Ativar a VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNTitle" = "Abrir o navegador Scout e ativar a VPN";
-
-/* No comment provided by engineer. */
 "shortcuts.activityTypeNewPrivateTabSuggestedPhrase" = "Abrir nova aba privada";
 
 /* No comment provided by engineer. */
@@ -2670,12 +2616,6 @@
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsClearBrowserHistoryTitle" = "Limpar histórico do navegador";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNDescription" = "Usar atalhos para ativar o Scout VPN com a Siri - Assistente de voz";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNTitle" = "Ativar a VPN";
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsOpenBookmarksDescription" = "Usar atalhos para abrir o ecrã de marcadores com a Siri – Assistente de voz";
@@ -3099,12 +3039,6 @@
 
 /* A bullet point explaining the benefits of private browsing */
 "tabGrid.privateBrowsingInfoBulletOneTitle" = "Não deixe rasto no seu dispositivo";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeBody" = "O Scout VPN encripta e protege qualquer coisa que faça online, mesmo fora do navegador.";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeTitle" = "VPN Scout";
 
 /* A bullet point explaining that your browsing data is still visible to the users ISP, network observers, or your employer */
 "tabGrid.privateBrowsingInfoBulletTwoBody" = "Tenha em atenção que - mesmo em janelas privadas - a sua atividade de navegação pode ser visível para o seu ISP, observadores de rede ou para o seu empregador (se estiver a utilizar uma máquina/rede de trabalho).";

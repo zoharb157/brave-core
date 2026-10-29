@@ -1210,15 +1210,6 @@
 /* Button to show Brave Rewards. */
 "OBTurnOnButton" = "Begynn";
 
-/* Button text to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptButton" = "Link VPN-abonnementet ditt";
-
-/* Popup description to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptDescription" = "Scout VPN-abonnementet ditt kan beskytte opptil 10 enheter på tvers av Andrid, iOS og datamaskiner. Bare knytt App Store-abonnementet ditt til Scout-kontoen.";
-
-/* Popup title to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptTitle" = "Utvid Scout Firewall + VPN-beskyttelsen";
-
 /* Description for the NTP pop-over that describes the tracking information on NTP */
 "onboarding.ntpOnboardingPopOverTrackerDescription" = "Når du blokkerer sporering og annonser bruker nettsidene mindre data og lastes inn mye raskere.";
 
@@ -1690,9 +1681,6 @@
 /* Title under which we display a website on which there's the highest number of trackers or ads. */
 "privacyHub.allTimeWebsiteTitle" = "Nettsted";
 
-/* Text for a button to display a list of all alerts caught by the Brave VPN. VPN alert is a notificaion of what item has been blocked by the vpn, similar to a regular adblocker */
-"privacyHub.allVPNAlertsButtonText" = "Alle varsler";
-
 /* Text which explain by what type of ad blocker a given resource was blocked. Context is like: 'Blocked by Shields', 'Blocked by BraveVPN */
 "privacyHub.blockedBy" = "Blokkert av";
 
@@ -1765,12 +1753,6 @@
 /* Title of a setting that lets Brave monitor blocked network requests */
 "privacyHub.settingsEnableShieldsTitle" = "Vis Skjold-data";
 
-/* This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsFooter" = "Innstillingen gjelder bare hvis du har kjøpt et VPN-abonnement.";
-
-/* Title of a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsTitle" = "Vis VPN-varsler";
-
 /* This text explains what the button to clear datain the Privacy Hub is for. */
 "privacyHub.settingsSlearDataFooter" = "Tilbakestiller tallet for alt Skjoldet har blokkert.";
 
@@ -1782,33 +1764,6 @@
 
 /* Text of a callout that tells the user they shields tracking data is disabled. The %@ placeholder will name the setting that needs to be enabled */
 "privacyHub.trackingDisabledCalloutBody" = "Aktiver «%@» for å se data her";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypePlural" = "E-postsporere";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypeSingular" = "E-postsporer";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypePlural" = "Posisjonsping";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypeSingular" = "onsping";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypePlural" = "Sporere og annonser";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypeSingular" = "Sporer eller annonse";
-
-/* Section title, this section displays vpn alerts: items which the vpn managed to block on users behalf. */
-"privacyHub.vpnAlertsHeader" = "Scout Firewall + VPN-varsler";
-
-/* This label says about Brave VPN, as a source of by what the resource was blocked by. Think of it in context of 'Blocked by VPN' */
-"privacyHub.vpnLabel" = "Firewall + VPN";
-
-/* It shows a total count of items blocked by our VPN shields */
-"privacyHub.vpvnAlertsTotalCount" = "Totalt antall";
 
 /* Show Brave Browser Privacy Policy page from the Privacy section in the settings. */
 "PrivacyPolicy" = "Personvernerklæring";
@@ -2585,15 +2540,6 @@
 "shortcuts.activityTypeClearHistoryTitle" = "Slett Scout-nettleserhistorikk";
 
 /* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNDescription" = "Åpne nettleseren i en ny fane og aktiver VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNSuggestedPhrase" = "Aktiver VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNTitle" = "Åpne Scout-nettleseren og aktiver VPN";
-
-/* No comment provided by engineer. */
 "shortcuts.activityTypeNewPrivateTabSuggestedPhrase" = "Åpne en ny privat fane";
 
 /* No comment provided by engineer. */
@@ -2670,12 +2616,6 @@
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsClearBrowserHistoryTitle" = "Slett nettleserhistorikk";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNDescription" = "Bruk snarveier for å aktivere Scout VPN via Siri – Stemmeassistent";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNTitle" = "Aktiver VPN";
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsOpenBookmarksDescription" = "Bruk snarveier for å åpne skjermbildet for bokmerker via Siri – Stemmeassistent";
@@ -3099,12 +3039,6 @@
 
 /* A bullet point explaining the benefits of private browsing */
 "tabGrid.privateBrowsingInfoBulletOneTitle" = "Uten et eneste spor på enheten";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeBody" = "Scout VPN krypterer og beskytter alt du gjør på nett, også det du gjør i andre nettlesere.";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeTitle" = "Scout-VPN";
 
 /* A bullet point explaining that your browsing data is still visible to the users ISP, network observers, or your employer */
 "tabGrid.privateBrowsingInfoBulletTwoBody" = "Vær oppmerksom på at aktiviteten din kan være synlig for ISP-leverandøren, nettverksleverandøren og arbeidsgiveren din (dersom du bruker en jobbenhet eller -nettverk), selv om du bruker private vinduer.";

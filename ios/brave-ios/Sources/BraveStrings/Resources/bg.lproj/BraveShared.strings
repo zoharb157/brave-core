@@ -1210,15 +1210,6 @@
 /* Button to show Brave Rewards. */
 "OBTurnOnButton" = "Начало";
 
-/* Button text to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptButton" = "Свържете абонамента си за VPN";
-
-/* Popup description to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptDescription" = "Твоят абонамент за Scout VPN може да защитава до 10 устройства с Android, iOS и компютър. Просто свържи абонамента си за App Store към акаунта си в Scout.";
-
-/* Popup title to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptTitle" = "Удължете защитата от Защитна стена на Scout + VPN";
-
 /* Description for the NTP pop-over that describes the tracking information on NTP */
 "onboarding.ntpOnboardingPopOverTrackerDescription" = "След блокиране на тракерите и рекламите, уебсайтовете използват по-малко данни и се зареждат много по-бързо.";
 
@@ -1690,9 +1681,6 @@
 /* Title under which we display a website on which there's the highest number of trackers or ads. */
 "privacyHub.allTimeWebsiteTitle" = "Уебсайт";
 
-/* Text for a button to display a list of all alerts caught by the Brave VPN. VPN alert is a notificaion of what item has been blocked by the vpn, similar to a regular adblocker */
-"privacyHub.allVPNAlertsButtonText" = "Всички сигнали";
-
 /* Text which explain by what type of ad blocker a given resource was blocked. Context is like: 'Blocked by Shields', 'Blocked by BraveVPN */
 "privacyHub.blockedBy" = "Блокирано от";
 
@@ -1765,12 +1753,6 @@
 /* Title of a setting that lets Brave monitor blocked network requests */
 "privacyHub.settingsEnableShieldsTitle" = "Показване на данни от Защити";
 
-/* This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsFooter" = "Настройката се прилага само ако си закупил абонамент за VPN.";
-
-/* Title of a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsTitle" = "Показване на сигнали от VPN";
-
 /* This text explains what the button to clear datain the Privacy Hub is for. */
 "privacyHub.settingsSlearDataFooter" = "Нулира броя на всичко, блокирано от Защити.";
 
@@ -1782,33 +1764,6 @@
 
 /* Text of a callout that tells the user they shields tracking data is disabled. The %@ placeholder will name the setting that needs to be enabled */
 "privacyHub.trackingDisabledCalloutBody" = "Активирай %@, за да видиш данните тук";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypePlural" = "Имейл тракери";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypeSingular" = "Имейл тракер";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypePlural" = "Пингове на местоположението";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypeSingular" = "Пинг на местоположението";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypePlural" = "Тракери и реклами";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypeSingular" = "Тракер или реклама";
-
-/* Section title, this section displays vpn alerts: items which the vpn managed to block on users behalf. */
-"privacyHub.vpnAlertsHeader" = "Сигнали от Scout Защитна стена + VPN";
-
-/* This label says about Brave VPN, as a source of by what the resource was blocked by. Think of it in context of 'Blocked by VPN' */
-"privacyHub.vpnLabel" = "Защитна стена + VPN";
-
-/* It shows a total count of items blocked by our VPN shields */
-"privacyHub.vpvnAlertsTotalCount" = "Общ брой";
 
 /* Show Brave Browser Privacy Policy page from the Privacy section in the settings. */
 "PrivacyPolicy" = "Политика за поверителност";
@@ -2585,15 +2540,6 @@
 "shortcuts.activityTypeClearHistoryTitle" = "Изчистване на историята на сърфирането в Scout";
 
 /* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNDescription" = "Отваряне на браузъра в нов раздел и активиране на VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNSuggestedPhrase" = "Активиране на VPN";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNTitle" = "Отваряне на браузъра Scout и активиране на VPN";
-
-/* No comment provided by engineer. */
 "shortcuts.activityTypeNewPrivateTabSuggestedPhrase" = "Отваряне на нов поверителен раздел";
 
 /* No comment provided by engineer. */
@@ -2670,12 +2616,6 @@
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsClearBrowserHistoryTitle" = "Изчистване на историята на браузъра";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNDescription" = "Използвай „Преки пътища“, за да активираш Scout VPN чрез Siri – Voice Assistant";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNTitle" = "Активиране на VPN";
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsOpenBookmarksDescription" = "Използвай „Преки пътища“, за да отвориш екрана с отметките чрез Siri – Voice Assistant";
@@ -3099,12 +3039,6 @@
 
 /* A bullet point explaining the benefits of private browsing */
 "tabGrid.privateBrowsingInfoBulletOneTitle" = "Не оставяйте следи на устройството си";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeBody" = "Scout VPN криптира и защитава всичко, което правите онлайн, дори извън браузъра Scout.";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeTitle" = "Scout VPN";
 
 /* A bullet point explaining that your browsing data is still visible to the users ISP, network observers, or your employer */
 "tabGrid.privateBrowsingInfoBulletTwoBody" = "Имайте предвид, че дори в частни прозорци активността ви при сърфиране може да е видима за доставчика на интернет услуги, мрежовите наблюдатели или работодателя ви (ако използвате служебна машина/мрежа).";

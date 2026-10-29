@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Налог на Scout-у";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Сазнајте више о Scout VPN";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "Имате промотивни код?";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "Искористи промотивни код";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "Освежите своје акредитиве";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "Изаберите начин плаћања који вам одговара:";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "Започните бесплатни 7-дневни пробни период";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "Поново отвори одабрану картицу";
 

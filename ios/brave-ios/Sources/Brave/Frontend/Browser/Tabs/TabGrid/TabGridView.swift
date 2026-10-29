@@ -912,13 +912,6 @@ private struct PrivateModeInfoView: View {
           title: Strings.TabGrid.privateBrowsingInfoScoutTitle,
           description: Strings.TabGrid.privateBrowsingInfoScoutBody
         )
-        if ScoutFeatures.vpn {
-          BulletPointView(
-            icon: "leo.product.vpn",
-            title: Strings.TabGrid.privateBrowsingInfoBulletThreeTitle,
-            description: Strings.TabGrid.privateBrowsingInfoBulletThreeBody
-          )
-        }
       }
     }
   }

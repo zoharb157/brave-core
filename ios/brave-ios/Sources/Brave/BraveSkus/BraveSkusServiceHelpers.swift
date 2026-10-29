@@ -5,7 +5,6 @@
 
 import BraveCore
 import BraveStore
-import BraveVPN
 import Foundation
 import Preferences
 import Shared
@@ -27,26 +26,11 @@ extension SkusSkusService {
   @MainActor
   func updatePreferences(for domain: String, summaryData: Data) async {
     do {
-      // Once we switch VPN over to the new Skus v2 APIs, the we can switch this to SkusCredentials
-      // from the SDK. Not sure if VPN has CredentialSummary.order.id so leaving as is for now.
       let credentialSummary = try CredentialSummary.from(data: summaryData)
       let credentialType = CredentialType.from(domain: domain)
       switch credentialSummary.state {
       case .valid:
         switch credentialType {
-        case .vpn:
-          Logger.module.debug("[SkusManager] - Preparing VPN Credentials")
-          let credential = await prepareCredentialsPresentation(domain: domain, path: "*").message
-          if !credential.isEmpty,
-            let vpnCredential = BraveSkusWebHelper.fetchVPNCredential(credential, domain: domain)
-          {
-            Preferences.VPN.skusCredential.value = credential
-            BraveVPN.setCustomVPNCredential(vpnCredential)
-          }
-
-          Preferences.VPN.skusCredentialDomain.value = domain
-          Preferences.VPN.expirationDate.value = credentialSummary.expiresAt
-          Preferences.VPN.subscriptionProductId.value = credentialSummary.product?.rawValue
         case .leo:
           if Preferences.AIChat.subscriptionOrderId.value == nil {
             Preferences.AIChat.subscriptionOrderId.value = credentialSummary.orderId
@@ -73,9 +57,6 @@ extension SkusSkusService {
         }
       case .sessionExpired:
         Logger.module.debug("[SkusManager] - This credential session has expired")
-        if credentialType == .vpn {
-          BraveVPN.markSkusSessionExpired()
-        }
       }
     } catch {
       Logger.module.error("[SkusManager] - \(error)")
@@ -86,13 +67,11 @@ extension SkusSkusService {
 
 private enum CredentialType {
   case unknown
-  case vpn
   case leo
   case origin
 
   static func from(domain: String) -> CredentialType {
     switch domain {
-    case "vpn.brave.software", "vpn.bravesoftware.com", "vpn.brave.com": return .vpn
     case "leo.brave.software", "leo.bravesoftware.com", "leo.brave.com": return .leo
     case "origin.brave.software", "origin.bravesoftware.com", "origin.brave.com": return .origin
     default:
@@ -102,7 +81,6 @@ private enum CredentialType {
 }
 
 private struct CredentialSummary {
-  let expiresAt: Date?
   let active: Bool
   let remainingCredentialCount: Int
   let product: BraveStoreProduct?
@@ -111,10 +89,8 @@ private struct CredentialSummary {
   static func from(data: Data) throws -> CredentialSummary {
     let summary = try jsonDecoder.decode(SkusCredentialSummary.self, from: data)
     let orderId = summary.order.id
-    let expiresAt = summary.order.expiresAt
     let product = summary.order.items.compactMap({ BraveStoreProduct(rawValue: $0.sku) }).first
     return CredentialSummary(
-      expiresAt: expiresAt,
       active: summary.active,
       remainingCredentialCount: Int(summary.remainingCredentialCount),
       product: product,

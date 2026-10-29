@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Compte de Scout";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Més informació sobre VPN de Scout";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "Tens un codi promocional?";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "Bescanviar codi promocional";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "Actualitza les teves credencials";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "Tria el mètode de pagament que prefereixis:";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "Comença la teva prova gratuïta de 7 dies";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "Torna a obrir la pestanya tancada";
 

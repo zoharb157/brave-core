@@ -19,8 +19,6 @@ public enum ScoutFeatures {
   public static let wallet = false
   /// Gated in `PrefService.isBraveNewsAvailable`.
   public static let braveNews = false
-  /// Gated in `PrefService.isBraveVPNAvailable`.
-  public static let vpn = false
   /// Sponsored new-tab-page backgrounds (ads) — contrary to an ad-blocking
   /// browser. Gated in `Preferences.NewTabPage.backgroundMediaType`.
   public static let sponsoredImages = false

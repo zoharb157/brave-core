@@ -139,13 +139,6 @@
     {
       "target" : {
         "containerPath" : "container:..",
-        "identifier" : "BraveVPNTests",
-        "name" : "BraveVPNTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:..",
         "identifier" : "PlaylistUITests",
         "name" : "PlaylistUITests"
       }

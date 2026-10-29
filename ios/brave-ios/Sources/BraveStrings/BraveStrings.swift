@@ -806,34 +806,6 @@ extension Strings {
         value: "See the Scout difference:\nNo ads. No trackers. Way faster page load.",
         comment: "Description for the Omnibox (URL Bar) pop-over that describes faster load times."
       )
-
-    public static let linkReceiptTitle =
-      NSLocalizedString(
-        "onboarding.linkReceiptTitle",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Extend your Scout Firewall + VPN protection",
-        comment: "Popup title to let users know they can use the vpn on all their devices"
-      )
-
-    public static let linkReceiptDescription =
-      NSLocalizedString(
-        "onboarding.linkReceiptDescription",
-        tableName: "BraveShared",
-        bundle: .module,
-        value:
-          "Your Scout VPN subscription can protect up to 10 devices, across Android, iOS, and desktop. Just link your App Store subscription to your Scout account.",
-        comment: "Popup description to let users know they can use the vpn on all their devices"
-      )
-
-    public static let linkReceiptButton =
-      NSLocalizedString(
-        "onboarding.linkReceiptButton",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Link your VPN subscription",
-        comment: "Button text to let users know they can use the vpn on all their devices"
-      )
   }
 }
 
@@ -1314,20 +1286,6 @@ extension Strings {
       bundle: .module,
       value: "Note that—even in private windows—your browsing activity may still be visible to your ISP, network observers, or your employer (if you're using a work machine/network).",
       comment: "A bullet point explaining that your browsing data is still visible to the users ISP, network observers, or your employer"
-    )
-    public static let privateBrowsingInfoBulletThreeTitle = NSLocalizedString(
-      "tabGrid.privateBrowsingInfoBulletThreeTitle",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Scout VPN",
-      comment: "A bullet point explaining the benefits of Brave VPN"
-    )
-    public static let privateBrowsingInfoBulletThreeBody = NSLocalizedString(
-      "tabGrid.privateBrowsingInfoBulletThreeBody",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Scout VPN encrypts and protects anything you do online, even outside the Scout browser.",
-      comment: "A bullet point explaining the benefits of Brave VPN"
     )
     public static let selectedTabs = NSLocalizedString(
       "tabGrid.selectedTabs",
@@ -5551,15 +5509,6 @@ extension Strings {
         comment: ""
       )
 
-    public static let activityTypeEnableVPNTitle =
-      NSLocalizedString(
-        "shortcuts.activityTypeEnableVPNTitle",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Open Scout Browser and Enable VPN",
-        comment: ""
-      )
-
     public static let activityTypeOpenBraveNewsTitle =
       NSLocalizedString(
         "shortcuts.activityTypeOpenBraveNewsTitle",
@@ -5620,15 +5569,6 @@ extension Strings {
         tableName: "BraveShared",
         bundle: .module,
         value: "Open Browser in a New Tab and Delete All Private Browser History Data",
-        comment: ""
-      )
-
-    public static let activityTypeEnableVPNDescription =
-      NSLocalizedString(
-        "shortcuts.activityTypeEnableVPNDescription",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Open Browser in a New Tab and Enable VPN",
         comment: ""
       )
 
@@ -5701,15 +5641,6 @@ extension Strings {
         tableName: "BraveShared",
         bundle: .module,
         value: "Clear Browser History",
-        comment: ""
-      )
-
-    public static let activityTypeEnableVPNSuggestedPhrase =
-      NSLocalizedString(
-        "shortcuts.activityTypeEnableVPNSuggestedPhrase",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Enable VPN",
         comment: ""
       )
 
@@ -5864,24 +5795,6 @@ extension Strings {
         bundle: .module,
         value: "Use Shortcuts to open a new tab & clear browser history via Siri - Voice Assistant",
         comment: "Description of Clear Browser History Siri Shortcut in Settings Screen"
-      )
-
-    public static let shortcutSettingsEnableVPNTitle =
-      NSLocalizedString(
-        "shortcuts.shortcutSettingsEnableVPNTitle",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Enable VPN",
-        comment: ""
-      )
-
-    public static let shortcutSettingsEnableVPNDescription =
-      NSLocalizedString(
-        "shortcuts.shortcutSettingsEnableVPNDescription",
-        tableName: "BraveShared",
-        bundle: .module,
-        value: "Use Shortcuts to enable Scout VPN via Siri - Voice Assistant",
-        comment: ""
       )
 
     public static let shortcutSettingsOpenBraveNewsTitle =
@@ -7982,24 +7895,6 @@ extension Strings {
         "Do NOT localize asterisk('*') characters, they are used to make the text bold in the app. It says which website had the most tracker per visit, example usage: 'example.com had an average of 10 trackers & ads blocked per visit '"
     )
 
-    public static let vpnAlertsHeader = NSLocalizedString(
-      "privacyHub.vpnAlertsHeader",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Scout Firewall + VPN Alerts",
-      comment:
-        "Section title, this section displays vpn alerts: items which the vpn managed to block on users behalf."
-    )
-
-    public static let allVPNAlertsButtonText = NSLocalizedString(
-      "privacyHub.allVPNAlertsButtonText",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "All alerts",
-      comment:
-        "Text for a button to display a list of all alerts caught by the Brave VPN. VPN alert is a notificaion of what item has been blocked by the vpn, similar to a regular adblocker"
-    )
-
     public static let allTimeListsHeader = NSLocalizedString(
       "privacyHub.allTimeListsHeader",
       tableName: "BraveShared",
@@ -8094,14 +7989,6 @@ extension Strings {
       comment: "Header title for a list of websites with ads and trackers."
     )
 
-    public static let vpvnAlertsTotalCount = NSLocalizedString(
-      "privacyHub.vpvnAlertsTotalCount",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Total count",
-      comment: "It shows a total count of items blocked by our VPN shields"
-    )
-
     public static let shieldsLabel = NSLocalizedString(
       "privacyHub.shieldsLabel",
       tableName: "BraveShared",
@@ -8111,15 +7998,6 @@ extension Strings {
         "This label says shields, as a source of by what a resource was blocked. Think of it in context of 'Blocked by Shields'"
     )
 
-    public static let vpnLabel = NSLocalizedString(
-      "privacyHub.vpnLabel",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Firewall + VPN",
-      comment:
-        "This label says about Brave VPN, as a source of by what the resource was blocked by. Think of it in context of 'Blocked by VPN'"
-    )
-
     public static let blockedLabel = NSLocalizedString(
       "privacyHub.blockedLabel",
       tableName: "BraveShared",
@@ -8127,54 +8005,6 @@ extension Strings {
       value: "Blocked",
       comment:
         "It says that a ad or tracker was blocked. Think of it in context of 'A tracker X was blocked'"
-    )
-
-    public static let vpnAlertRegularTrackerTypeSingular = NSLocalizedString(
-      "privacyHub.vpnAlertRegularTrackerTypeSingular",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Tracker or Ad",
-      comment: "Type of tracker blocked by the VPN, it's a regular tracker or an ad."
-    )
-
-    public static let vpnAlertLocationTrackerTypeSingular = NSLocalizedString(
-      "privacyHub.vpnAlertLocationTrackerTypeSingular",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Location Ping",
-      comment: "Type of tracker blocked by the VPN, it's a tracker that asks you for your location."
-    )
-
-    public static let vpnAlertEmailTrackerTypeSingular = NSLocalizedString(
-      "privacyHub.vpnAlertEmailTrackerTypeSingular",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Email Tracker",
-      comment: "Type of tracker blocked by the VPN, it's a tracker contained in an email."
-    )
-
-    public static let vpnAlertRegularTrackerTypePlural = NSLocalizedString(
-      "privacyHub.vpnAlertRegularTrackerTypePlural",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Trackers & Ads",
-      comment: "Type of tracker blocked by the VPN, it's a regular tracker or an ad."
-    )
-
-    public static let vpnAlertLocationTrackerTypePlural = NSLocalizedString(
-      "privacyHub.vpnAlertLocationTrackerTypePlural",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Location Pings",
-      comment: "Type of tracker blocked by the VPN, it's a tracker that asks you for your location."
-    )
-
-    public static let vpnAlertEmailTrackerTypePlural = NSLocalizedString(
-      "privacyHub.vpnAlertEmailTrackerTypePlural",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Email Trackers",
-      comment: "Type of tracker blocked by the VPN, it's a tracker contained in an email."
     )
 
     public static let notificationTitle = NSLocalizedString(
@@ -8210,24 +8040,6 @@ extension Strings {
       value:
         "Privacy Hub shows a count of what Shields blocked. Setting will not affect Shields counter on new tab page. Shields data is not counted in private windows.",
       comment: "This text explains a setting that lets Brave monitor blocked network requests"
-    )
-
-    public static let settingsEnableVPNAlertsTitle = NSLocalizedString(
-      "privacyHub.settingsEnableVPNAlertsTitle",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Show VPN Alerts",
-      comment:
-        "Title of a setting that lets Brave monitor blocked network requests captured by Brave VPN"
-    )
-
-    public static let settingsEnableVPNAlertsFooter = NSLocalizedString(
-      "privacyHub.settingsEnableVPNAlertsFooter",
-      tableName: "BraveShared",
-      bundle: .module,
-      value: "Setting only applies if you've purchased VPN subscription.",
-      comment:
-        "This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN"
     )
 
     public static let settingsSlearDataTitle = NSLocalizedString(
@@ -8817,42 +8629,6 @@ extension Strings {
       bundle: .module,
       value: "Already purchased on the web?",
       comment: "Title label text for refreshing credentials from brave site."
-    )
-    public static let refreshCredentialsButtonTitle = NSLocalizedString(
-      "paywall.refreshCredentialsButtonTitle",
-      bundle: .module,
-      value: "Refresh your credentials",
-      comment: "Button action text for refreshing credentials from brave site."
-    )
-    public static let braveVPNLearnMoreButtonTitle = NSLocalizedString(
-      "paywall.braveVPNLearnMoreButtonTitle",
-      bundle: .module,
-      value: "Learn More About Scout VPN",
-      comment: "Button action text which will bring user to Brave VPN web page for more information."
-    )
-    public static let havePromoCodeTitle = NSLocalizedString(
-      "paywall.havePromoCodeTitle",
-      bundle: .module,
-      value: "Have a promo code?",
-      comment: "Title label text for entering a promo code."
-    )
-    public static let redeemPromoCodeButtonTitle = NSLocalizedString(
-      "paywall.redeemPromoCodeButtonTitle",
-      bundle: .module,
-      value: "Redeem Promo Code",
-      comment: "Button action text for redeem promo code"
-    )
-    public static let startTrialTitle = NSLocalizedString(
-      "paywall.startTrialTitle",
-      bundle: .module,
-      value: "Start your free 7-day trial",
-      comment: "Text shown above buttons that give the user the option to start a trial"
-    )
-    public static let startTrialSubtitle = NSLocalizedString(
-      "paywall.startTrialSubtitle",
-      bundle: .module,
-      value: "Choose the checkout method that works for you:",
-      comment: "Text shown above buttons that give the user the option to choose a checkout option"
     )
     public static let appStoreCheckoutOptionTitle = NSLocalizedString(
       "paywall.appStoreCheckoutOptionTitle",

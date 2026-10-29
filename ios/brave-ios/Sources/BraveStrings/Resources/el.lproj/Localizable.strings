@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Λογαριασμός Scout";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Μάθετε περισσότερα για το Scout VPN";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "Έχετε κωδικό προσφοράς;";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "Εξαργύρωση κωδικού προσφοράς";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "Ανανεώστε τα διαπιστευτήριά σας";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "Επιλέξτε τν τρόπο πληρωμής που σας βολεύει:";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "Ξεκινήστε τη δωρεάν δοκιμή 7 ημερών";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "Εκ νέου άνοιγμα κλειστής καρτέλας";
 

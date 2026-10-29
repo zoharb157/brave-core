@@ -16,9 +16,6 @@
 /* A button title shown on the menu that translates the page into a different language. */
 "ActionTitles.translate" = "Перевести страницу";
 
-/* A button title shown on the menu that when tapped presents a Brave VPN paywall */
-"ActionTitles.vpn" = "Scout VPN";
-
 /* The title of a button that presents the settings screen */
 "BrowserMenu.allSettingsButtonTitle" = "Все настройки";
 
@@ -54,7 +51,4 @@
 
 /* A title shown above the list of actions that are visible on the menu. */
 "BrowserMenu.visibleActionsTitle" = "Основные действия";
-
-/* A title on a button that lets the user switch the active VPN's selected region. */
-"BrowserMenu.vpnButtonTitle" = "Scout VPN";
 

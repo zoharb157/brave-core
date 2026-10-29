@@ -85,9 +85,6 @@
 /* A button title that when triggered will allow a user to view their App Store receipt */
 "viewAppStoreReceipt" = "Veure el rebut de l'App Store";
 
-/* A toggle label for Brave VPN feature */
-"vpnLabel" = "VPN";
-
 /* A toggle label for Brave Wallet feature */
 "walletLabel" = "Cartera";
 

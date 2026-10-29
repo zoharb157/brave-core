@@ -87,10 +87,6 @@ public class OriginSettingsViewModel {
   var isWalletDisabled: Bool
 
   @ObservationIgnored
-  @OriginPolicyBooleanValue(key: .vpnDisabled)
-  var isVPNDisabled: Bool
-
-  @ObservationIgnored
   @OriginPolicyBooleanValue(key: .playlistEnabled)
   var isPlaylistEnabled: Bool
 
@@ -118,7 +114,6 @@ public class OriginSettingsViewModel {
     self.isP3AEnabled = false
     self.isStatsPingEnabled = false
     self.isWalletDisabled = true
-    self.isVPNDisabled = true
     self.isPlaylistEnabled = false
   }
 }

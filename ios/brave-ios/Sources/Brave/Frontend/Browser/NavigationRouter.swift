@@ -11,7 +11,6 @@ import Shared
 // Used by the App to navigate to different views.
 // To open a URL use /open-url or to open a blank tab use /open-url with no params
 public enum DeepLink: String {
-  case vpnCrossPlatformPromo = "vpn_promo"
   case playlist
   case browserMenu = "menu"
   case setDefaultBrowser = "set-default"
@@ -88,8 +87,6 @@ public enum NavigationPath: Equatable {
 
   private static func handleDeepLink(_ link: DeepLink, with bvc: BrowserViewController) {
     switch link {
-    case .vpnCrossPlatformPromo:
-      bvc.presentVPNInAppEventCallout()
     case .playlist:
       let helper = BrowserNavigationHelper(bvc)
       helper.openPlaylist()

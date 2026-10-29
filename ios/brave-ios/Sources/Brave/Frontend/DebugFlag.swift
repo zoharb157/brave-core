@@ -15,7 +15,7 @@ extension Preferences {
 
     static let skipOnboardingIntro = boolOrNil(for: "BRSkipOnboarding")
     static let skipEduPopups = boolOrNil(for: "BRSkipEduPopups")
-    /// Skips default browser, Brave VPN and other in-app callouts.
+    /// Skips default browser and other in-app callouts.
     static let skipNTPCallouts = boolOrNil(for: "BRSkipAppLaunchPopups")
     /// Enables Screen Time by default
     static let enableScreenTimeByDefault = boolOrNil(for: "BREnableScreenTimeByDefault")

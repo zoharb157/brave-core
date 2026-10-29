@@ -57,12 +57,6 @@ extension Strings {
       value: "Playlist",
       comment: "A toggle label for Brave Playlist feature"
     )
-    public static let vpnLabel = NSLocalizedString(
-      "vpnLabel",
-      bundle: .module,
-      value: "VPN",
-      comment: "A toggle label for Brave VPN feature"
-    )
     public static let walletLabel = NSLocalizedString(
       "walletLabel",
       bundle: .module,

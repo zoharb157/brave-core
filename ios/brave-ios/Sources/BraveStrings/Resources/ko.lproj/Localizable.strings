@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Scout 계정";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Scout VPN 자세히 알아보기";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "프로모션 코드가 있으신가요?";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "프로모션 코드 사용";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "자격증명 새로고침";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "본인에게 맞는 결제 방법을 선택하세요.";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "7일 무료 체험 시작하기";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "닫은 탭 다시 열기";
 

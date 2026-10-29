@@ -10,12 +10,10 @@ import Shared
 import os.log
 
 public enum FeatureLinkageType: CaseIterable {
-  case vpn, playlist
+  case playlist
 
   var adKeywords: [String] {
     switch self {
-    case .vpn:
-      return ["vpn, 1.1.1.1"]
     case .playlist:
       return ["youtube", "video player", "playlist"]
     }
@@ -23,27 +21,6 @@ public enum FeatureLinkageType: CaseIterable {
 
   var campaignIds: [Int] {
     switch self {
-    case .vpn:
-      return [
-        1_475_635_127,
-        1_475_635_126,
-        1_485_804_102,
-        1_480_261_455,
-        1_480_274_213,
-        1_480_244_775,
-        1_485_313_498,
-        1_480_289_866,
-        1_480_327_301,
-        1_480_338_501,
-        1_485_590_008,
-        1_485_843_602,
-        1_480_298_771,
-        1_480_271_827,
-        1_485_600_647,
-        1_484_999_295,
-        1_480_285_450,
-        1_480_274_211,
-      ]
     case .playlist:
       return [
         1_487_969_368,

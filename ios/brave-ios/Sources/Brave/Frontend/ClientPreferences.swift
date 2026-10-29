@@ -376,9 +376,7 @@ extension Preferences {
       key: "privacy-hub.capture-shields-data",
       default: true
     )
-    /// When disabled, no Brave VPN alerts will be recorded for the Privacy Reports.
-    static let captureVPNAlerts = Option<Bool>(key: "privacy-hub.capture-vpn-alerts", default: true)
-    /// Tracker when to consolidate tracker and vpn data. By default the first consolidation happens 7 days after Privacy Reports build is installed.
+    /// Tracker when to consolidate tracker data. By default the first consolidation happens 7 days after Privacy Reports build is installed.
     static let nextConsolidationDate =
       Option<Date?>(key: "privacy-hub.next-consolidation-date", default: nil)
     /// Determines whether to show a Privacy Reports onboarding popup on the NTP.

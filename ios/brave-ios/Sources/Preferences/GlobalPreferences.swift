@@ -155,14 +155,6 @@ extension Preferences {
     @MainActor public static let lastFilterListCatalogueComponentFolderPath =
       Option<String?>(key: "caching.last-filter-list-catalogue-component-folder-path", default: nil)
 
-    /// A cached value for indicating if onboarding is actively going on
-    ///
-    /// This is used to determine if a promoted purchase from store can be triggered and shown user
-    public static let shouldDeferPromotedPurchase = Option<Bool>(
-      key: "appstate.onboarding-active",
-      default: false
-    )
-
     /// A cached value for indicating if dau ping is awaiting for p3a choice on onboarding
     ///
     /// This is used to determine if a user gave consent to p3a in onboarding and dau ping can fetch referral code from Apple API

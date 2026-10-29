@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Scoutアカウント";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Scout VPNについてもっと知る";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "プロモコードをお持ちですか？";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "プロモコードを使う";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "認証情報を更新";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "ご都合の良い支払い方法をお選びください: ";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "7日間の無料トライアルを開始";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "閉じたタブを再度開く";
 

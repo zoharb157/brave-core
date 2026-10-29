@@ -9,7 +9,6 @@ import BraveNews
 import BraveShared
 import BraveShields
 import BraveStore
-import BraveVPN
 import BraveWallet
 import BraveWidgetsModels
 import Combine
@@ -26,7 +25,6 @@ import RuntimeWarnings
 import SDWebImage
 @_spi(AppLaunch) import Shared
 import Storage
-import StoreKit
 import UserAgent
 import UserNotifications
 import os
@@ -72,9 +70,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     // Set the Safari UA for browsing.
     setUserAgent()
-
-    // Fetching details of GRDRegion for Automatic Region selection
-    BraveVPN.fetchLastUsedRegionDetail()
 
     // Start the keyboard helper to monitor and cache keyboard state.
     KeyboardHelper.defaultHelper.startObserving()
@@ -136,15 +131,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // Run migrations that need access to Data
     Migration.postDataLoadMigration()
 
-    // IAPs can trigger on the app as soon as it launches,
-    // for example when a previous transaction was not finished and is in pending state.
-    SKPaymentQueue.default().add(BraveVPN.iapObserver)
-    // Editing Product Promotion List
-    Task { @MainActor in
-      await BraveVPN.updateStorePromotionOrder()
-      await BraveVPN.hideActiveStorePromotion()
-    }
-
     // Override point for customization after application launch.
     var shouldPerformAdditionalDelegateHandling = true
     AdblockEngine.setDomainResolver()
@@ -173,8 +159,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     let isFirstLaunch = Preferences.General.isFirstLaunch.value
 
     Preferences.AppState.dailyUserPingAwaitingUserConsent.value = isFirstLaunch
-
-    Preferences.AppState.shouldDeferPromotedPurchase.value = isFirstLaunch
 
     if Preferences.Onboarding.basicOnboardingCompleted.value
       == OnboardingState.undetermined.rawValue
@@ -256,11 +240,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
       let currentDate = Date()
       Preferences.DAU.installationDate.value = currentDate
       Preferences.P3A.installationDate.value = currentDate
-
-      // VPN credentials are kept in keychain and persist between app reinstalls.
-      // To avoid unexpected problems we clear all vpn keychain items.
-      // New set of keychain items will be created on purchase or iap restoration.
-      BraveVPN.clearCredentials()
 
       // Always load YouTube in Brave for new users
       Preferences.General.keepYouTubeInBrave.value = true
@@ -349,8 +328,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   }
 
   func applicationWillTerminate(_ application: UIApplication) {
-    SKPaymentQueue.default().remove(BraveVPN.iapObserver)
-
     // Clean up BraveCore
     AppState.shared.braveCore.profileController?.syncAPI.removeAllObservers()
 

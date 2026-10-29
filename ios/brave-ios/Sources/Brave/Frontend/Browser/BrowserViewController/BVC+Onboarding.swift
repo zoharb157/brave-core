@@ -6,11 +6,9 @@
 import BraveCore
 import BraveShields
 import BraveUI
-import BraveVPN
 import Onboarding
 import Preferences
 import Shared
-import StoreKit
 import SwiftUI
 import UIKit
 
@@ -25,9 +23,6 @@ extension BrowserViewController {
   }
 
   func showNTPOnboarding() {
-    Preferences.AppState.shouldDeferPromotedPurchase.value = false
-    iapObserver.savedPayment = nil
-
     if !isSearchContainerVisible,
       topToolbar.currentURL == nil,
       Preferences.DebugFlag.skipNTPCallouts != true
@@ -37,15 +32,6 @@ extension BrowserViewController {
         showPrivacyReportsOnboardingIfNeeded()
       }
     }
-  }
-
-  private func triggerPromotedInAppPurchase(savedPayment: SKPayment?) {
-    guard let productPayment = savedPayment else {
-      return
-    }
-
-    navigationHelper.openVPNBuyScreen(iapObserver: iapObserver)
-    BraveVPN.activatePaymentTypeForStoredPromotion(savedPayment: productPayment)
   }
 
   private func showPrivacyReportsOnboardingIfNeeded() {
@@ -125,7 +111,6 @@ extension BrowserViewController {
 
   func completeOnboarding(_ controller: UIViewController) {
     Preferences.Onboarding.basicOnboardingCompleted.value = OnboardingState.completed.rawValue
-    Preferences.AppState.shouldDeferPromotedPurchase.value = false
     controller.dismiss(animated: true)
   }
 
@@ -233,7 +218,6 @@ extension BrowserViewController {
     // Check user has never seen onboarding - new user
     guard Preferences.Onboarding.basicOnboardingCompleted.value == OnboardingState.unseen.rawValue
     else {
-      Preferences.AppState.shouldDeferPromotedPurchase.value = false
       // A returning user: the scene became active before this controller could
       // observe it, so this is where a cold launch asks.
       presentDefaultBrowserReminderIfNeeded()
@@ -279,7 +263,6 @@ extension BrowserViewController {
       steps: steps,
       onCompletion: {
         Preferences.Onboarding.basicOnboardingCompleted.value = OnboardingState.completed.rawValue
-        Preferences.AppState.shouldDeferPromotedPurchase.value = false
         Preferences.FocusOnboarding.focusOnboardingFinished.value = true
         // Onboarding just asked; the reminder waits its usual gap before it
         // asks again.

@@ -45,14 +45,6 @@ extension Action.Identifier {
     defaultVisibility: .visible
   )
 
-  public static let vpn: Self = .init(
-    id: "ToggleVPN",
-    title: Strings.ActionTitles.vpn,
-    braveSystemImage: "leo.product.vpn",
-    defaultRank: 100,
-    defaultVisibility: .visible
-  )
-
   public static let bookmarks: Self = .init(
     id: "Bookmarks",
     title: Strings.bookmarksMenuItem,

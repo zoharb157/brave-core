@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Scout 账户";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "了解有关 Scout VPN 的更多信息";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "有促销代码吗？";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "兑换促销代码";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "刷新您的凭证";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "选择适合您的结账方式：";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "开始您的 7 天免费试用";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "重新开启已关闭的标签";
 

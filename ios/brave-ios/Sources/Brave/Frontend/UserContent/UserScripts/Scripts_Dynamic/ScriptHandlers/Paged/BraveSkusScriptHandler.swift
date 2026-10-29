@@ -6,7 +6,6 @@
 import BraveCore
 import BraveShared
 import BraveStore
-import BraveVPN
 import Foundation
 import Preferences
 import Shared
@@ -119,7 +118,7 @@ class BraveSkusScriptHandler: TabContentScript {
         Logger.module.debug("[SkusManager] - Failed to Serialize Credential Summary")
         return nil
       }
-      // Update credentials for VPN
+      // Update the stored purchase for the summary's product
       if !message.isEmpty, message != "{}" {
         await skusService.updatePreferences(for: summary.domain, summaryData: data)
       }

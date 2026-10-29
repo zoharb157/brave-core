@@ -7,7 +7,6 @@ import Brave
 import BraveCore
 import BraveNews
 import BraveShared
-import BraveVPN
 import BraveWidgetsModels
 import BrowserIntentsModels
 import Combine
@@ -215,13 +214,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
   func sceneWillResignActive(_ scene: UIScene) {
     Preferences.AppState.backgroundedCleanly.value = true
-    Preferences.AppState.shouldDeferPromotedPurchase.value = false
     scene.userActivity?.resignCurrent()
     AppState.shared.uptimeMonitor.pauseMonitoring()
-  }
-
-  func sceneDidEnterBackground(_ scene: UIScene) {
-    BraveVPN.sendVPNWorksInBackgroundNotification()
   }
 
   func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
@@ -467,7 +461,6 @@ extension SceneDelegate {
     PrivacyReportsManager.scheduleProcessingBlockedRequests(
       isPrivateBrowsing: browserViewController.privateBrowsingManager.isPrivateBrowsing
     )
-    PrivacyReportsManager.scheduleVPNAlertsTask()
 
     // Handle Custom Activity and Intents
     if let currentActivity = sceneState.connectionOptions.userActivities.first {
@@ -584,15 +577,6 @@ extension SceneDelegate {
       }
 
       return
-    case ActivityType.enableBraveVPN.identifier:
-      if let browserViewController = scene.browserViewController {
-        ActivityShortcutManager.shared.performShortcutActivity(
-          type: .enableBraveVPN,
-          using: browserViewController
-        )
-      }
-
-      return
     case ActivityType.openBraveNews.identifier:
       let isNewsAvailable =
         AppState.shared.braveCore.profileController?.profile.prefs.isBraveNewsAvailable ?? true
@@ -625,14 +609,6 @@ extension SceneDelegate {
     }
 
     if let url = userActivity.webpageURL {
-      switch UniversalLinkManager.universalLinkType(for: url, checkPath: false) {
-      case .buyVPN:
-        scene.browserViewController?.presentCorrespondingVPNViewController()
-        return
-      case .none:
-        break
-      }
-
       let isPrivateBrowsing =
         scene.browserViewController?.privateBrowsingManager.isPrivateBrowsing == true
       scene.browserViewController?.switchToTabForURLOrOpen(

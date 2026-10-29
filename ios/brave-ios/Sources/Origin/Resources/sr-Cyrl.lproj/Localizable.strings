@@ -85,9 +85,6 @@
 /* A button title that when triggered will allow a user to view their App Store receipt */
 "viewAppStoreReceipt" = "Прикажи признаницу App Store-а";
 
-/* A toggle label for Brave VPN feature */
-"vpnLabel" = "VPN";
-
 /* A toggle label for Brave Wallet feature */
 "walletLabel" = "Новчаник";
 

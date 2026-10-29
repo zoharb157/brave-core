@@ -118,29 +118,6 @@ public class MultilineValue1Cell: Value1Cell {
   }
 }
 
-public class ColoredDetailCell: UITableViewCell, Cell {
-
-  public static let colorKey = "color"
-
-  public override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
-    super.init(style: .value1, reuseIdentifier: reuseIdentifier)
-  }
-
-  required init?(coder aDecoder: NSCoder) {
-    fatalError("init(coder:) has not been implemented")
-  }
-
-  public func configure(row: Row) {
-    textLabel?.text = row.text
-    detailTextLabel?.text = row.detailText
-    accessoryType = row.accessory.type
-    imageView?.image = row.image
-
-    guard let detailColor = row.context?[ColoredDetailCell.colorKey] as? UIColor else { return }
-    detailTextLabel?.textColor = detailColor
-  }
-}
-
 open class MultilineSubtitleCell: SubtitleCell {
 
   public override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {

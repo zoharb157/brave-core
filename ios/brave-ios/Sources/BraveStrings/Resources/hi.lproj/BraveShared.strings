@@ -1210,15 +1210,6 @@
 /* Button to show Brave Rewards. */
 "OBTurnOnButton" = "शुरू करें";
 
-/* Button text to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptButton" = "अपनी VPN की सदस्यता को लिंक करें";
-
-/* Popup description to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptDescription" = "Scout VPN की आपकी सदस्यता Android, iOS और डेक्सटॉप पर 10 डिवाइस तक की सुरक्षा कर सकती है। बस App Store की अपनी सदस्यता को अपने Scout अकाउंट से लिंक करें।";
-
-/* Popup title to let users know they can use the vpn on all their devices */
-"onboarding.linkReceiptTitle" = "अपनी Scout Firewall + VPN की सुरक्षा को बढ़ाएँ";
-
 /* Description for the NTP pop-over that describes the tracking information on NTP */
 "onboarding.ntpOnboardingPopOverTrackerDescription" = "ट्रैकर्स & ऐड्स को ब्लॉक करके, वेबसाइटें कम डेटा इस्तेमाल करती हैं और जल्दी लोड होती हैं।";
 
@@ -1690,9 +1681,6 @@
 /* Title under which we display a website on which there's the highest number of trackers or ads. */
 "privacyHub.allTimeWebsiteTitle" = "वेबसाइट";
 
-/* Text for a button to display a list of all alerts caught by the Brave VPN. VPN alert is a notificaion of what item has been blocked by the vpn, similar to a regular adblocker */
-"privacyHub.allVPNAlertsButtonText" = "सभी चेतावनियाँ";
-
 /* Text which explain by what type of ad blocker a given resource was blocked. Context is like: 'Blocked by Shields', 'Blocked by BraveVPN */
 "privacyHub.blockedBy" = "इसके द्वारा ब्लॉक किया गया";
 
@@ -1765,12 +1753,6 @@
 /* Title of a setting that lets Brave monitor blocked network requests */
 "privacyHub.settingsEnableShieldsTitle" = "Shields डेटा दिखाएँ";
 
-/* This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsFooter" = "सेटिंग सिर्फ़ तब लागू होता है, जब आपने VPN सब्सक्रिप्शन खरीदा हो।";
-
-/* Title of a setting that lets Brave monitor blocked network requests captured by Brave VPN */
-"privacyHub.settingsEnableVPNAlertsTitle" = "VPN चेतावनियाँ दिखाएँ";
-
 /* This text explains what the button to clear datain the Privacy Hub is for. */
 "privacyHub.settingsSlearDataFooter" = "Shields ने जो भी ब्लॉक किया है उसकी गिनती रीसेट करता है।";
 
@@ -1782,33 +1764,6 @@
 
 /* Text of a callout that tells the user they shields tracking data is disabled. The %@ placeholder will name the setting that needs to be enabled */
 "privacyHub.trackingDisabledCalloutBody" = "यहाँ डेटा देखने के लिए '%@' चालू करें";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypePlural" = "ईमेल ट्रैकर्स";
-
-/* Type of tracker blocked by the VPN, it's a tracker contained in an email. */
-"privacyHub.vpnAlertEmailTrackerTypeSingular" = "ईमेल ट्रैकर";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypePlural" = "लोकेशन पिंग्स";
-
-/* Type of tracker blocked by the VPN, it's a tracker that asks you for your location. */
-"privacyHub.vpnAlertLocationTrackerTypeSingular" = "लोकेशन पिंग";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypePlural" = "ट्रैकर्स & ऐड्स";
-
-/* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypeSingular" = "ट्रैकर या ऐड";
-
-/* Section title, this section displays vpn alerts: items which the vpn managed to block on users behalf. */
-"privacyHub.vpnAlertsHeader" = "Scout Firewall + VPN चेतावनियाँ";
-
-/* This label says about Brave VPN, as a source of by what the resource was blocked by. Think of it in context of 'Blocked by VPN' */
-"privacyHub.vpnLabel" = "फ़ायरवॉल + VPN ";
-
-/* It shows a total count of items blocked by our VPN shields */
-"privacyHub.vpvnAlertsTotalCount" = "कुल गिनती";
 
 /* Show Brave Browser Privacy Policy page from the Privacy section in the settings. */
 "PrivacyPolicy" = "गोपनीयता नीति";
@@ -2585,15 +2540,6 @@
 "shortcuts.activityTypeClearHistoryTitle" = "Scout की ब्राउज़िंग हिस्ट्री मिटाएँ";
 
 /* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNDescription" = "नए टैब में ब्राउज़र खोलें और VPN चालू करें";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNSuggestedPhrase" = "VPN चालू करें";
-
-/* No comment provided by engineer. */
-"shortcuts.activityTypeEnableVPNTitle" = "Scout ब्राउज़र खोलें और VPN चालू करें";
-
-/* No comment provided by engineer. */
 "shortcuts.activityTypeNewPrivateTabSuggestedPhrase" = "नया प्राइवेट टैब खोलें";
 
 /* No comment provided by engineer. */
@@ -2670,12 +2616,6 @@
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsClearBrowserHistoryTitle" = "ब्राउज़र हिस्ट्री मिटाएँ";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNDescription" = "Siri के ज़रिए Scout VPN चालू करने के लिए शॉर्टकट्स इस्तेमाल करें - वॉइस असिस्टेंट";
-
-/* No comment provided by engineer. */
-"shortcuts.shortcutSettingsEnableVPNTitle" = "VPN चालू करें";
 
 /* No comment provided by engineer. */
 "shortcuts.shortcutSettingsOpenBookmarksDescription" = "Siri के ज़रिए बुकमार्क्स खोलने के लिए शॉर्टकट्स इस्तेमाल करें - वॉइस असिस्टेंट";
@@ -3099,12 +3039,6 @@
 
 /* A bullet point explaining the benefits of private browsing */
 "tabGrid.privateBrowsingInfoBulletOneTitle" = "अपने डिवाइस पर कोई सबूत न छोड़ें";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeBody" = "Scout VPN उन सभी गतिविधियों को एन्क्रिप्ट और सुरक्षित करता है जो आप ऑनलाइन करते हैं, Scout ब्राउज़र के बाहर भी।";
-
-/* A bullet point explaining the benefits of Brave VPN */
-"tabGrid.privateBrowsingInfoBulletThreeTitle" = "Scout VPN";
 
 /* A bullet point explaining that your browsing data is still visible to the users ISP, network observers, or your employer */
 "tabGrid.privateBrowsingInfoBulletTwoBody" = "ध्यान दें—प्राइवेट विंडो में भी—आपकी ब्राउज़िंग गतिविधि आपके ISP, नेटवर्क ऑब्ज़र्वर या आपके नियोक्ता (अगर आप दफ़्तर की मशीन/नेटवर्क इस्तेमाल कर रहे हैं) को दिख सकती है।";

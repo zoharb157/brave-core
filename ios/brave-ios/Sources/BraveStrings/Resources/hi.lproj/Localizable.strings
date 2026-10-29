@@ -61,24 +61,6 @@
 /* The checkout option that lets the user use Brave's own purchase flow */
 "paywall.braveAccountCheckoutOptionTitle" = "Scout अकाउंट";
 
-/* Button action text which will bring user to Brave VPN web page for more information. */
-"paywall.braveVPNLearnMoreButtonTitle" = "Scout VPN के बारे में और जानें";
-
-/* Title label text for entering a promo code. */
-"paywall.havePromoCodeTitle" = "कोई प्रोमो कोड है?";
-
-/* Button action text for redeem promo code */
-"paywall.redeemPromoCodeButtonTitle" = "प्रोमो कोड रिडीम करें";
-
-/* Button action text for refreshing credentials from brave site. */
-"paywall.refreshCredentialsButtonTitle" = "अपने क्रेडेंशियल रिफ़्रेश करें";
-
-/* Text shown above buttons that give the user the option to choose a checkout option */
-"paywall.startTrialSubtitle" = "आपके लिए काम करने वाला चेकआउट का तरीका चुनें:";
-
-/* Text shown above buttons that give the user the option to start a trial */
-"paywall.startTrialTitle" = "अपना 7 दिन का ट्रायल शुरू करें";
-
 /* Label to display in the Discoverability overlay for keyboard shortcuts used for opening recently closed tab. */
 "RecentlyClosedTabTitle" = "बंद किया गया टैब फिर से खोलें";
 

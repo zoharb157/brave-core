@@ -11,7 +11,6 @@ extension URL {
     // Scout: links shown in Scout's own UI go to Scout's pages; the rest belong
     // to Brave features Scout hides (see ScoutFeatures).
     public static let community = ScoutContact.supportURL
-    public static let account = URL(string: "https://account.brave.com")!
     public static let privacy = ScoutContact.privacyURL
     public static let braveNews = URL(string: "https://brave.com/brave-news/")!
     public static let braveNewsPrivacy = URL(string: "https://brave.com/privacy/#brave-news")!
@@ -29,42 +28,9 @@ extension URL {
     public static let privacyFeatures = ScoutContact.privacyURL
     public static let support = ScoutContact.supportURL
     public static let p3aHelpArticle = ScoutContact.supportURL
-    public static let braveVPNFaq = URL(
-      string: "https://support.brave.app/hc/en-us/articles/360045045952"
-    )!
-    public static let braveVPNLinkReceiptProd = URL(
-      string:
-        "https://account.brave.com/?intent=connect-receipt&product=vpn&mtm_campaign=linking-ios"
-    )!
-    public static let braveVPNLinkReceiptStaging = URL(
-      string:
-        "https://account.bravesoftware.com/?intent=connect-receipt&product=vpn&mtm_campaign=linking-ios"
-    )!
-    public static let braveVPNLinkReceiptDev = URL(
-      string:
-        "https://account.brave.software/?intent=connect-receipt&product=vpn&mtm_campaign=linking-ios"
-    )!
-    public static let braveVPNRefreshCredentials = URL(
-      string:
-        "https://account.brave.com/?intent=recover&product=vpn&ux=mobile&mtm_campaign=refresh-ios"
-    )!
-    public static let braveVPNCheckoutURL = URL(
-      string: "https://account.brave.com/?intent=checkout&product=vpn&mtm_campaign=iap-ios"
-    )!
-    public static let braveVPNLearnMoreURL = URL(
-      string: "https://brave.com/firewall-vpn/"
-    )!
     public static let safeBrowsingHelp = ScoutContact.supportURL
     public static let screenTimeHelp = URL(
       string: "https://support.apple.com/guide/security/secd8831e732/web"
-    )!
-    public static let braveVPNSmartProxySupport = URL(
-      string:
-        "https://support.brave.app/hc/en-us/articles/32105253704333-What-is-Smart-Proxy-Routing"
-    )!
-    public static let braveVPNKillSwitchSupport = URL(
-      string:
-        "https://support.brave.app/hc/en-us/articles/32389914657549-What-is-the-Brave-VPN-Kill-Switch"
     )!
     public static let newTabTakeoverLearnMoreLinkUrl = URL(
       string:
