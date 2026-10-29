@@ -43,7 +43,10 @@ private struct ShortcutProvider: IntentTimelineProvider {
       configuration.slot2,
       configuration.slot3,
       configuration.slot4,
-    ].filter { !disabledShortcuts.contains($0) }
+    ].filter {
+      // A slot saved by an earlier version can hold a shortcut this version no longer has.
+      WidgetShortcut(rawValue: $0.rawValue) != nil && !disabledShortcuts.contains($0)
+    }
   }
 
   func getSnapshot(
@@ -154,12 +157,8 @@ extension WidgetShortcut {
       return Strings.Widgets.QRCode
     case .braveNews:
       return Strings.Widgets.braveNews
-    case .braveLeo:
-      return Strings.Widgets.braveLeo
     case .askBrave:
       return Strings.Widgets.askBrave
-    case .braveLeoVoiceInput:
-      return Strings.Widgets.braveLeoVoiceInput
     @unknown default:
       assertionFailure()
       return ""
@@ -191,10 +190,8 @@ extension WidgetShortcut {
       return Image(braveSystemName: "leo.qr.code")
     case .braveNews:
       return Image(braveSystemName: "leo.product.brave-news")
-    case .braveLeo, .askBrave:
+    case .askBrave:
       return Image(braveSystemName: "leo.product.brave-leo")
-    case .braveLeoVoiceInput:
-      return Image(braveSystemName: "leo.leo.voice-input")
     @unknown default:
       assertionFailure()
       return Image(systemName: "xmark.octagon")
@@ -280,7 +277,7 @@ private struct ShortcutsView: View {
   timeline: {
     ShortcutEntry(
       date: .now,
-      shortcutSlots: [.newTab, .newPrivateTab, .braveLeoVoiceInput, .askBrave]
+      shortcutSlots: [.newTab, .newPrivateTab, .bookmarks, .history]
     )
   }
 )

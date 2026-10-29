@@ -2,7 +2,6 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-import AIChat
 import BraveCore
 import BraveNews
 import BraveShared
@@ -921,12 +920,6 @@ class SettingsViewController: TableViewController, BraveAccountAuthenticationObs
       )
     }
 
-    if !tabManager.privateBrowsingManager.isPrivateBrowsing
-      && AIChatUtils.isEnabledInScout(for: braveCore.profile.prefs)
-    {
-      section.rows.append(leoSettingsRow)
-    }
-
     if braveCore.profile.prefs.isBraveVPNAvailable {
       section.rows.append(vpnSettingsRow)
     }
@@ -1554,33 +1547,6 @@ class SettingsViewController: TableViewController, BraveAccountAuthenticationObs
     )
   }
 
-  private var leoSettingsRow: Row {
-    return Row(
-      text: Strings.leoMenuItem,
-      selection: { [unowned self] in
-        let model = AIChatSettingsViewModel(
-          helper: AIChatSettingsHelperImpl(profile: braveCore.profile),
-          skusService: Skus.SkusServiceFactory.get(profile: braveCore.profile)
-        )
-        let controller = UIHostingController(
-          rootView: AIChatSettingsView(viewModel: model)
-            .environment(
-              \.openURL,
-              OpenURLAction { [weak self] url in
-                guard let self = self else { return .handled }
-                self.settingsDelegate?.settingsOpenURLInNewTab(url)
-                self.dismiss(animated: true)
-                return .handled
-              }
-            )
-        )
-        self.navigationController?.pushViewController(controller, animated: true)
-      },
-      image: UIImage(braveSystemNamed: "leo.product.brave-leo"),
-      accessory: .disclosureIndicator
-    )
-  }
-
   private lazy var autofillSection: Static.Section = {
     return Section(
       header: .title(Strings.Autofill.settingsSectionTitle),
@@ -1857,15 +1823,6 @@ class SettingsViewController: TableViewController, BraveAccountAuthenticationObs
           text: "VPN Logs",
           selection: { [unowned self] in
             self.navigationController?.pushViewController(VPNLogsViewController(), animated: true)
-          },
-          accessory: .disclosureIndicator,
-          cellClass: MultilineValue1Cell.self
-        ),
-        Row(
-          text: "Leo Logs",
-          selection: { [unowned self] in
-            let controller = UIHostingController(rootView: AIChatLeoSkusLogsView())
-            self.navigationController?.pushViewController(controller, animated: true)
           },
           accessory: .disclosureIndicator,
           cellClass: MultilineValue1Cell.self

@@ -304,6 +304,11 @@ extension BrowserViewController: TabPolicyDecider {
 
     if requestURL.scheme?.contains("brave") == true || requestURL.scheme?.contains("chrome") == true
     {
+      // Scout does not ship Brave's AI chat: brave://leo-ai and its
+      // chrome-untrusted://leo-ai-* frames never load.
+      if requestURL.host?.hasPrefix("leo-ai") == true {
+        return .cancel
+      }
       // brave://account should not be treated as a regular WebUI page.
       // It is part of the Settings UI and is intended to be opened only
       // from within Settings – much like you cannot open a new tab

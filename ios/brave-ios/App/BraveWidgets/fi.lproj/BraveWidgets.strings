@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Haluan vahvistaa, halusit tehdä haun ”Skannaa QR-koodi”?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Haluan vahvistaa, halusit tehdä haun ”Tekoälyavustaja Leo”?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Haluan vahvistaa, halusit tehdä haun ”Historia”?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Haluan vahvistaa, halusit tehdä haun ”Skannaa QR-koodi”?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Haluan vahvistaa, halusit tehdä haun ”Tekoälyavustaja Leo”?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Haluan vahvistaa, halusit tehdä haun ”Historia”?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Hakua ”Skannaa QR-koodi” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Hakua ”Tekoälyavustaja Leo” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Hakua ”Historia” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Haluan vahvistaa, halusit tehdä haun ”Skannaa QR-koodi”?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Haluan vahvistaa, halusit tehdä haun ”Tekoälyavustaja Leo”?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Haluan vahvistaa, halusit tehdä haun ”Historia”?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Hakua ”Skannaa QR-koodi” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Hakua ”Tekoälyavustaja Leo” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Hakua ”Historia” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Hakua ”Skannaa QR-koodi” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Hakua ”Tekoälyavustaja Leo” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Hakua ”Historia” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Arvioituajansäästö";
-
-/* (No Comment) */
-"U0eRbw" = "Leo-tekoäly";
 
 /* (No Comment) */
 "VBH4G6" = "Historia";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Haluan vahvistaa, halusit tehdä haun ”Skannaa QR-koodi”?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Haluan vahvistaa, halusit tehdä haun ”Tekoälyavustaja Leo”?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Haluan vahvistaa, halusit tehdä haun ”Historia”?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Hakua ”Skannaa QR-koodi” vastaa ${count} vaihtoehtoa.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Hakua ”Tekoälyavustaja Leo” vastaa ${count} vaihtoehtoa.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Hakua ”Historia” vastaa ${count} vaihtoehtoa.";

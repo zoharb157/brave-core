@@ -59,9 +59,6 @@
 "e13lS3-qKrzyX" = "'QR 코드 스캔'을 찾고 계신가요?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "'레오 AI'를 찾고 계신가요?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "'기록'을 찾고 계신가요?";
 
 /* (No Comment) */
@@ -93,9 +90,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "'QR 코드 스캔'을 찾고 계신가요?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "'레오 AI'를 찾고 계신가요?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "'기록'을 찾고 계신가요?";
@@ -146,9 +140,6 @@
 "L1fziM-qKrzyX" = "'QR 코드 스캔'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "'레오 AI'와 일치하는 옵션이 ${count}개 있습니다.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "'기록'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
@@ -191,9 +182,6 @@
 "r2EI05-qKrzyX" = "'QR 코드 스캔'을 찾고 계신가요?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "'레오 AI'를 찾고 계신가요?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "'기록'을 찾고 계신가요?";
 
 /* (No Comment) */
@@ -233,9 +221,6 @@
 "tNCrcE-qKrzyX" = "'QR 코드 스캔'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "'레오 AI'와 일치하는 옵션이 ${count}개 있습니다.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "'기록'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
@@ -269,9 +254,6 @@
 "TxuMja-qKrzyX" = "'QR 코드 스캔'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "'레오 AI'와 일치하는 옵션이 ${count}개 있습니다.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "'기록'과 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
@@ -285,9 +267,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "예상 절약 시간";
-
-/* (No Comment) */
-"U0eRbw" = "레오 AI";
 
 /* (No Comment) */
 "VBH4G6" = "기록";
@@ -329,9 +308,6 @@
 "YQiQuz-qKrzyX" = "'QR 코드 스캔'을 찾고 계신가요?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "'레오 AI'를 찾고 계신가요?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "'기록'을 찾고 계신가요?";
 
 /* (No Comment) */
@@ -360,9 +336,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "'QR 코드 스캔'과 일치하는 옵션이 ${count}개 있습니다.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "'레오 AI'와 일치하는 옵션이 ${count}개 있습니다.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "'기록'과 일치하는 옵션이 ${count}개 있습니다.";

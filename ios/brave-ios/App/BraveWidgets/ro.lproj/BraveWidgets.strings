@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Pentru confirmare, ai vrut \"Scanare cod QR\"?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Pentru confirmare, ai vrut \"Leo IA\"?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Pentru confirmare, ai vrut \"Istoric\"?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Pentru confirmare, ai vrut \"Scanare cod QR\"?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Pentru confirmare, ai vrut \"Leo IA\"?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Pentru confirmare, ai vrut \"Istoric\"?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Există ${count} opțiuni care se potrivesc cu \"Scanare cod QR\".";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Există ${count} opțiuni care se potrivesc cu \"Leo IA\".";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Există ${count} opțiuni care se potrivesc cu \"Istoric\".";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Pentru confirmare, ai vrut \"Scanare cod QR\"?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Pentru confirmare, ai vrut \"Leo IA\"?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Pentru confirmare, ai vrut \"Istoric\"?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Există ${count} opțiuni care se potrivesc cu \"Scanare cod QR\".";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Există ${count} opțiuni care se potrivesc cu \"Leo IA\".";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Există ${count} opțiuni care se potrivesc cu \"Istoric\".";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Există ${count} opțiuni care se potrivesc cu \"Scanare cod QR\".";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Există ${count} opțiuni care se potrivesc cu \"Leo IA\".";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Există ${count} opțiuni care se potrivesc cu \"Istoric\".";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Timp economisit (estimativ)";
-
-/* (No Comment) */
-"U0eRbw" = "Leo IA";
 
 /* (No Comment) */
 "VBH4G6" = "Istoric";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Pentru confirmare, ai vrut \"Scanare cod QR\"?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Pentru confirmare, ai vrut \"Leo IA\"?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Pentru confirmare, ai vrut \"Istoric\"?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Există ${count} opțiuni care se potrivesc cu \"Scanare cod QR\".";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Există ${count} opțiuni care se potrivesc cu \"Leo IA\".";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Există ${count} opțiuni care se potrivesc cu \"Istoric\".";

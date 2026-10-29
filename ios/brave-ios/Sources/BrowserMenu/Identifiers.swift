@@ -77,14 +77,6 @@ extension Action.Identifier {
     defaultVisibility: .visible
   )
 
-  public static let braveLeo: Self = .init(
-    id: "BraveLeo",
-    title: Strings.ActionTitles.leoAIChat,
-    braveSystemImage: "leo.product.brave-leo",
-    defaultRank: 400,
-    defaultVisibility: .visible
-  )
-
   public static let braveNews: Self = .init(
     id: "BraveNews",
     title: Strings.ActionTitles.braveNews,

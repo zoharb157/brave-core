@@ -21,10 +21,6 @@ protocol SearchViewControllerDelegate: AnyObject {
     didSubmit query: String,
     braveSearchPromotion: Bool
   )
-  func searchViewController(
-    _ searchViewController: SearchViewController,
-    didSubmitAIChat query: String
-  )
   func searchViewController(_ searchViewController: SearchViewController, didSelectURL url: URL)
   func searchViewController(
     _ searchViewController: SearchViewController,
@@ -140,7 +136,6 @@ public class SearchViewController: UIViewController, LoaderListener {
     static let searchButtonMargin: CGFloat = 8
 
     static let faviconSize: CGFloat = 29
-    static let separatorSize = CGSize(width: 1.0, height: 20.0)
   }
 
   // MARK: ReuseIdentifier
@@ -217,7 +212,7 @@ public class SearchViewController: UIViewController, LoaderListener {
 
   var isUsingBottomBar: Bool = false {
     didSet {
-      if !dataSource.isAIChatAvailable && !dataSource.hasQuickSearchEngines {
+      if !dataSource.hasQuickSearchEngines {
         layoutCollectionView()
       } else {
         layoutSearchEngineScrollView()
@@ -356,7 +351,7 @@ public class SearchViewController: UIViewController, LoaderListener {
 
   public override func viewSafeAreaInsetsDidChange() {
     super.viewSafeAreaInsetsDidChange()
-    if !dataSource.isAIChatAvailable && !dataSource.hasQuickSearchEngines {
+    if !dataSource.hasQuickSearchEngines {
       layoutCollectionView()
     } else {
       layoutSearchEngineScrollView()
@@ -431,8 +426,7 @@ public class SearchViewController: UIViewController, LoaderListener {
   // MARK: Internal
 
   private func setupSearchEngineScrollViewIfNeeded() {
-    guard dataSource.isAIChatAvailable || dataSource.hasQuickSearchEngines
-    else {
+    guard dataSource.hasQuickSearchEngines else {
       layoutCollectionView()
       return
     }
@@ -456,7 +450,7 @@ public class SearchViewController: UIViewController, LoaderListener {
   }
 
   func layoutSearchEngineScrollView() {
-    guard dataSource.isAIChatAvailable || dataSource.hasQuickSearchEngines else { return }
+    guard dataSource.hasQuickSearchEngines else { return }
 
     let keyboardHeight =
       KeyboardHelper.defaultHelper.currentState?.intersectionHeightForView(view) ?? 0
@@ -539,69 +533,6 @@ public class SearchViewController: UIViewController, LoaderListener {
   private func reloadSearchEngines() {
     searchEngineScrollViewContent.subviews.forEach { $0.removeFromSuperview() }
     var leftEdge = searchEngineScrollViewContent.snp.left
-
-    if dataSource.isAIChatAvailable {
-      let leoButtonContainer = UIView().then {
-        $0.layer.cornerRadius = 8.0
-        $0.clipsToBounds = true
-      }
-
-      let leoButtonBackgroundView = GradientView(braveSystemName: .iconsActive)
-
-      let leoButton = UIButton()
-      leoButton.setImage(
-        UIImage(braveSystemNamed: "leo.product.brave-leo")!.template,
-        for: []
-      )
-      leoButton.imageView?.contentMode = .center
-      leoButton.addTarget(self, action: #selector(didClickLeoButton), for: .touchUpInside)
-      leoButton.accessibilityLabel = Strings.searchSettingsButtonTitle
-      leoButton.tintColor = .white
-      leoButton.imageView?.snp.makeConstraints { make in
-        make.width.height.equalTo(SearchViewControllerUX.searchImageWidth)
-        return
-      }
-
-      leoButtonContainer.addSubview(leoButtonBackgroundView)
-      leoButtonContainer.addSubview(leoButton)
-
-      leoButtonBackgroundView.snp.makeConstraints {
-        $0.edges.equalToSuperview()
-      }
-      leoButton.snp.makeConstraints {
-        $0.edges.equalToSuperview()
-      }
-
-      searchEngineScrollViewContent.addSubview(leoButtonContainer)
-      leoButtonContainer.snp.makeConstraints { make in
-        make.size.equalTo(SearchViewControllerUX.faviconSize)
-        // offset the left edge to align with search results
-        make.left.equalTo(leftEdge).offset(
-          SearchViewControllerUX.searchButtonMargin * 2
-        )
-        make.top.equalTo(searchEngineScrollViewContent).offset(
-          SearchViewControllerUX.searchButtonMargin
-        )
-        make.bottom.equalTo(searchEngineScrollViewContent).offset(
-          -SearchViewControllerUX.searchButtonMargin
-        )
-      }
-
-      leftEdge = leoButtonContainer.snp.right
-
-      let separator = UIView().then {
-        $0.backgroundColor = UIColor(braveSystemName: .materialSeparator)
-      }
-
-      searchEngineScrollView.addSubview(separator)
-      separator.snp.makeConstraints { make in
-        make.size.equalTo(SearchViewControllerUX.separatorSize)
-        make.left.equalTo(leftEdge).offset(SearchViewControllerUX.searchButtonMargin * 2)
-        make.centerY.equalTo(leoButtonBackgroundView)
-      }
-
-      leftEdge = separator.snp.right
-    }
 
     // search engines
     for engine in dataSource.quickSearchEngines {
@@ -702,13 +633,6 @@ public class SearchViewController: UIViewController, LoaderListener {
       self,
       didSubmit: dataSource.searchQuery,
       braveSearchPromotion: isBraveSearchPromotion
-    )
-  }
-
-  private func submitSearchQueryToAIChat() {
-    searchDelegate?.searchViewController(
-      self,
-      didSubmitAIChat: dataSource.searchQuery
     )
   }
 
@@ -845,14 +769,12 @@ public class SearchViewController: UIViewController, LoaderListener {
 
   @objc func didSelectEngine(_ sender: UIButton) {
     // The UIButtons are the same cardinality and order as the array of quick search engines.
-    // Subtract 1 from index to account for magnifying glass accessory.
     guard let index = searchEngineScrollViewContent.subviews.firstIndex(of: sender) else {
       assertionFailure()
       return
     }
 
-    let offset = dataSource.isAIChatAvailable ? 1 : 0  // offset for the Leo button
-    let engine = dataSource.quickSearchEngines[index - offset]
+    let engine = dataSource.quickSearchEngines[index]
     let localSearchQuery = dataSource.searchQuery.lowercased()
     let widgetAttr =
       searchDelegate?.searchViewControllerHasPendingWidgetSearchAttribution(self) ?? false
@@ -867,16 +789,11 @@ public class SearchViewController: UIViewController, LoaderListener {
       RecentSearch.addItem(type: .website, text: localSearchQuery, websiteUrl: url.absoluteString)
     }
     searchDelegate?.searchViewController(self, didSelectURL: url)
-    recordQuickSearchActionP3A(option: .searchEngine(engine))
+    recordQuickSearchActionP3A(engine: engine)
   }
 
   @objc func didClickSettingsButton() {
     self.searchDelegate?.presentQuickSearchEnginesViewController()
-  }
-
-  @objc func didClickLeoButton() {
-    submitSearchQueryToAIChat()
-    recordQuickSearchActionP3A(option: .leo)
   }
 
   @objc func onShowMorePressed() {
@@ -1265,7 +1182,6 @@ extension SearchViewController: NSFetchedResultsControllerDelegate {
 // MARK: - P3A
 
 private enum QuickSearchP3AAnswer: Int, CaseIterable {
-  case leo = 1
   case defaultEngine = 2
   case google = 3
   case youtube = 4
@@ -1278,53 +1194,43 @@ private enum QuickSearchP3AAnswer: Int, CaseIterable {
   case other = 11
 }
 
-private enum P3AQuickSearchOption {
-  case leo
-  case searchEngine(OpenSearchEngine)
-}
-
 extension SearchViewController {
-  fileprivate func recordQuickSearchActionP3A(option: P3AQuickSearchOption) {
+  fileprivate func recordQuickSearchActionP3A(engine: OpenSearchEngine) {
     let answer: QuickSearchP3AAnswer
-    switch option {
-    case .leo:
-      answer = .leo
-    case .searchEngine(let engine):
-      if let engineID = engine.engineID, !engine.isCustomEngine {
-        let isDefaultEngine =
-          dataSource.searchEngines?.isEngineDefault(
-            engine,
-            type: dataSource.isPrivate ? .privateMode : .standard
-          ) ?? false
-        if isDefaultEngine {
-          answer = .defaultEngine
-        } else {
-          switch engineID {
-          case InitialSearchEngines.SearchEngineID.google.quickSearchP3AId:
-            answer = .google
-          case InitialSearchEngines.SearchEngineID.bing.quickSearchP3AId:
-            answer = .bing
-          case InitialSearchEngines.SearchEngineID.ecosia.quickSearchP3AId:
-            answer = .ecosia
-          case InitialSearchEngines.SearchEngineID.duckduckgo.quickSearchP3AId:
-            answer = .duckduckgo
-          case InitialSearchEngines.SearchEngineID.qwant.quickSearchP3AId:
-            answer = .qwant
-          case InitialSearchEngines.SearchEngineID.startpage.quickSearchP3AId:
-            answer = .startpage
-          case InitialSearchEngines.SearchEngineID.braveSearch.quickSearchP3AId:
-            answer = .brave
-          default:
-            answer = .other
-          }
-        }
-      } else if engine.isCustomEngine,
-        engine.shortName.caseInsensitiveCompare("Youtube") == .orderedSame
-      {
-        answer = .youtube
+    if let engineID = engine.engineID, !engine.isCustomEngine {
+      let isDefaultEngine =
+        dataSource.searchEngines?.isEngineDefault(
+          engine,
+          type: dataSource.isPrivate ? .privateMode : .standard
+        ) ?? false
+      if isDefaultEngine {
+        answer = .defaultEngine
       } else {
-        answer = .other
+        switch engineID {
+        case InitialSearchEngines.SearchEngineID.google.quickSearchP3AId:
+          answer = .google
+        case InitialSearchEngines.SearchEngineID.bing.quickSearchP3AId:
+          answer = .bing
+        case InitialSearchEngines.SearchEngineID.ecosia.quickSearchP3AId:
+          answer = .ecosia
+        case InitialSearchEngines.SearchEngineID.duckduckgo.quickSearchP3AId:
+          answer = .duckduckgo
+        case InitialSearchEngines.SearchEngineID.qwant.quickSearchP3AId:
+          answer = .qwant
+        case InitialSearchEngines.SearchEngineID.startpage.quickSearchP3AId:
+          answer = .startpage
+        case InitialSearchEngines.SearchEngineID.braveSearch.quickSearchP3AId:
+          answer = .brave
+        default:
+          answer = .other
+        }
       }
+    } else if engine.isCustomEngine,
+      engine.shortName.caseInsensitiveCompare("Youtube") == .orderedSame
+    {
+      answer = .youtube
+    } else {
+      answer = .other
     }
     var storages = Dictionary(
       uniqueKeysWithValues: QuickSearchP3AAnswer.allCases.map {

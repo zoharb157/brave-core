@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "ดูข้อมูลเพิ่มเติม";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "Leo";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "การลงชื่อเข้าใช้ที่บันทึกเอาไว้จะถูกลบแบบถาวร";
 

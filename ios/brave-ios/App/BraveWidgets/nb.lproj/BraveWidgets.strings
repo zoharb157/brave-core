@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Bare for å være sikker, ser du etter «Skann QR-kode»?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Bare for å være sikker, ser du etter «Leo KI»?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Bare som en bekreftelse – du ville ha 'Logg'?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Bare for å være sikker, ser du etter «Skann QR-kode»?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Bare for å være sikker, ser du etter «Leo KI»?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Bare som en bekreftelse – du ville ha 'Logg'?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Det er ${count} alternativer som samsvarer med «Skann QR-kode».";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "${count} alternativer matcher med «Leo KI».";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "${count} alternativer matcher med 'Logg'.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Bare for å være sikker, ser du etter «Skann QR-kode»?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Bare for å være sikker, ser du etter «Leo KI»?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Bare som en bekreftelse – du ville ha 'Logg'?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Det er ${count} alternativer som samsvarer med «Skann QR-kode».";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "${count} alternativer matcher med «Leo KI».";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "${count} alternativer matcher med 'Logg'.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Det er ${count} alternativer som samsvarer med «Skann QR-kode».";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "${count} alternativer matcher med «Leo KI».";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "${count} alternativer matcher med 'Logg'.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Ansl. tid spart";
-
-/* (No Comment) */
-"U0eRbw" = "Leo AI";
 
 /* (No Comment) */
 "VBH4G6" = "Logg";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Bare for å være sikker, ser du etter «Skann QR-kode»?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Bare for å være sikker, ser du etter «Leo KI»?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Bare som en bekreftelse – du ville ha 'Logg'?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Det er ${count} alternativer som samsvarer med «Skann QR-kode».";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "${count} alternativer matcher med «Leo KI».";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "${count} alternativer matcher med 'Logg'.";

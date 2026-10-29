@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Samo da potrdi, ste hoteli »Skeniraj QR kodo«?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Samo da potrdi, ste hoteli »Leo AI«?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Samo da potrdi, ste hoteli »Zgodovina«?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Samo da potrdi, ste hoteli »Skeniraj QR kodo«?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Samo da potrdi, ste hoteli »Leo AI«?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Samo da potrdi, ste hoteli »Zgodovina«?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Obstaja ${count} možnosti, ki se ujemajo z »Skeniraj QR kodo«.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Obstaja ${count} možnosti, ki se ujemajo z »Leo AI«.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Obstaja ${count} možnosti, ki se ujemajo z »Zgodovina«.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Samo da potrdi, ste hoteli »Skeniraj QR kodo«?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Samo da potrdi, ste hoteli »Leo AI«?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Samo da potrdi, ste hoteli »Zgodovina«?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Obstaja ${count} možnosti, ki se ujemajo z »Skeniraj QR kodo«.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Obstaja ${count} možnosti, ki se ujemajo z »Leo AI«.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Obstaja ${count} možnosti, ki se ujemajo z »Zgodovina«.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Obstaja ${count} možnosti, ki se ujemajo z »Skeniraj QR kodo«.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Obstaja ${count} možnosti, ki se ujemajo z »Leo AI«.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Obstaja ${count} možnosti, ki se ujemajo z »Zgodovina«.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Pribl. čas prihranjen";
-
-/* (No Comment) */
-"U0eRbw" = "Leo AI";
 
 /* (No Comment) */
 "VBH4G6" = "Zgodovina";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Samo da potrdi, ste hoteli »Skeniraj QR kodo«?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Samo da potrdi, ste hoteli »Leo AI«?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Samo da potrdi, ste hoteli »Zgodovina«?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Obstaja ${count} možnosti, ki se ujemajo z »Skeniraj QR kodo«.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Obstaja ${count} možnosti, ki se ujemajo z »Leo AI«.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Obstaja ${count} možnosti, ki se ujemajo z »Zgodovina«.";

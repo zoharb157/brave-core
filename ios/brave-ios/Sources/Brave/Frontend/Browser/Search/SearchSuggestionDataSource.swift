@@ -3,7 +3,6 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-import AIChat
 import BraveCore
 import BraveUI
 import Foundation
@@ -31,7 +30,6 @@ class SearchSuggestionDataSource {
   }
 
   let isPrivate: Bool
-  let isAIChatAvailable: Bool
   let isPlaylistAvailable: Bool
   let maxSearchSuggestions = 5
   var suggestions = [String]()
@@ -113,12 +111,10 @@ class SearchSuggestionDataSource {
 
   init(
     isPrivate: Bool,
-    isAIChatAvailable: Bool,
     isPlaylistAvailable: Bool,
     searchEngines: SearchEngines?
   ) {
     self.isPrivate = isPrivate
-    self.isAIChatAvailable = isAIChatAvailable
     self.isPlaylistAvailable = isPlaylistAvailable
     self.searchEngines = searchEngines
   }

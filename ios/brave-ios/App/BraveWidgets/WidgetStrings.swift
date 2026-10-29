@@ -178,25 +178,12 @@ extension Strings {
       value: "News",
       comment: "The name of the feature"
     )
-    public static let braveLeo = NSLocalizedString(
-      "widgets.braveLeo",
-      bundle: widgetBundle,
-      value: "Leo AI",
-      comment: "The name of the feature"
-    )
     public static let askBrave = NSLocalizedString(
       "widgets.askBrave",
       bundle: widgetBundle,
       value: "Ask Scout",
       comment:
         "Title for Ask Scout shortcut. Scout is the app name and should not be translated"
-    )
-    public static let braveLeoVoiceInput = NSLocalizedString(
-      "widgets.braveLeoVoiceInput",
-      bundle: widgetBundle,
-      value: "Leo Voice Input",
-      comment:
-        "Title for the Leo AI voice input shortcut. Leo is the name of a product and should not be translated"
     )
     public static let newsUnavailableByPolicy = NSLocalizedString(
       "widgets.newsUnavailableByPolicy",

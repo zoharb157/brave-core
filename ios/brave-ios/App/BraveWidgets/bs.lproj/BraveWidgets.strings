@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Možete li potvrditi jeste li htjeli „Očitaj kôd QR”?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Samo da potvrdim, htjeli ste „Leo AI”?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Možete li potvrditi jeste li htjeli „Povijest”?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Možete li potvrditi jeste li htjeli „Očitaj kôd QR”?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Samo da potvrdim, htjeli ste „Leo AI”?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Možete li potvrditi jeste li htjeli „Povijest”?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Sljedeći broj mogućnosti: ${count} podudara se s „Očitaj kôd QR”.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Postoji ${count} mogućnosti koje odgovaraju „Leo AI”.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Sljedeći broj mogućnosti: ${count} podudara se s „Povijest”.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Možete li potvrditi jeste li htjeli „Očitaj kôd QR”?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Samo da potvrdim, htjeli ste „Leo AI”?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Možete li potvrditi jeste li htjeli „Povijest”?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Sljedeći broj mogućnosti: ${count} podudara se s „Očitaj kôd QR”.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Postoji ${count} mogućnosti koje odgovaraju „Leo AI”.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Sljedeći broj mogućnosti: ${count} podudara se s „Povijest”.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Sljedeći broj mogućnosti: ${count} podudara se s „Očitaj kôd QR”.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Postoji ${count} mogućnosti koje odgovaraju „Leo AI”.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Sljedeći broj mogućnosti: ${count} podudara se s „Povijest”.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Proc. ušt. vremena";
-
-/* (No Comment) */
-"U0eRbw" = "Pomoćnik Leo potpomognut umjetnom inteligencijom (AI)";
 
 /* (No Comment) */
 "VBH4G6" = "Povijest";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Možete li potvrditi jeste li htjeli „Očitaj kôd QR”?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Samo da potvrdim, htjeli ste „Leo AI”?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Možete li potvrditi jeste li htjeli „Povijest”?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Sljedeći broj mogućnosti: ${count} podudara se s „Očitaj kôd QR”.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Postoji ${count} mogućnosti koje odgovaraju „Leo AI”.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Sljedeći broj mogućnosti: ${count} podudara se s „Povijest”.";

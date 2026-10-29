@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "Научете повече";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "Leo";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "Запазеният вход ще бъде премахнат завинаги.";
 

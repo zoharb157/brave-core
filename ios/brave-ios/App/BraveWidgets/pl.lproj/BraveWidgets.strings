@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Czy na pewno masz na myśli „Skanuj kod QR”?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Czy na pewno masz na myśli „SI Leo”?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Czy na pewno masz na myśli „Historia”?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Czy na pewno masz na myśli „Skanuj kod QR”?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Czy na pewno masz na myśli „SI Leo”?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Czy na pewno masz na myśli „Historia”?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Do „Skanuj kod QR” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Do „SI Leo” pasuje następująca liczba opcji: ${count}";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Do „Historia” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Czy na pewno masz na myśli „Skanuj kod QR”?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Czy na pewno masz na myśli „SI Leo”?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Czy na pewno masz na myśli „Historia”?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Do „Skanuj kod QR” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Do „SI Leo” pasuje następująca liczba opcji: ${count}";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Do „Historia” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Do „Skanuj kod QR” pasuje następująca liczba opcji: ${count}.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Do „SI Leo” pasuje następująca liczba opcji: ${count}";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Do „Historia” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Zaoszczędzony czas";
-
-/* (No Comment) */
-"U0eRbw" = "Sztuczna inteligencja Leo";
 
 /* (No Comment) */
 "VBH4G6" = "Historia";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Czy na pewno masz na myśli „Skanuj kod QR”?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Czy na pewno masz na myśli „SI Leo”?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Czy na pewno masz na myśli „Historia”?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Do „Skanuj kod QR” pasuje następująca liczba opcji: ${count}.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Do „SI Leo” pasuje następująca liczba opcji: ${count}";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Do „Historia” pasuje następująca liczba opcji: ${count}";

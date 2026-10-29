@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "Μάθετε περισσότερα";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "Leo";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "Η αποθηκευμένη σύνδεση θα καταργηθεί οριστικά.";
 

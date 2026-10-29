@@ -71,10 +71,6 @@ public class OriginSettingsViewModel {
   var isRewardsDisabled: Bool
 
   @ObservationIgnored
-  @OriginPolicyBooleanValue(key: .aiChatEnabled)
-  var isAIChatEnabled: Bool
-
-  @ObservationIgnored
   @OriginPolicyBooleanValue(key: .newsDisabled)
   var isNewsDisabled: Bool
 
@@ -118,7 +114,6 @@ public class OriginSettingsViewModel {
   /// Reset all of the policy values back to their defaults
   func reset() {
     self.isRewardsDisabled = true
-    self.isAIChatEnabled = false
     self.isNewsDisabled = true
     self.isP3AEnabled = false
     self.isStatsPingEnabled = false

@@ -40,10 +40,6 @@ class UserScriptManager {
       scripts.append(.youtubeQuality)
     }
 
-    if Preferences.UserScript.leo.value {
-      scripts.append(.braveLeoAIChat)
-    }
-
     return scripts
   }
 
@@ -131,7 +127,6 @@ class UserScriptManager {
     case cardanoProvider
     case searchResultAd
     case youtubeQuality
-    case braveLeoAIChat
     case braveTranslate
     case scoutLinkWarm
     case scoutPageTitle
@@ -175,8 +170,6 @@ class UserScriptManager {
       case .youtubeQuality:
         return Preferences.UserScript.youtubeQuality.value
           ? YoutubeQualityScriptHandler.userScript : nil
-      case .braveLeoAIChat:
-        return Preferences.UserScript.leo.value ? BraveLeoScriptHandler.userScript : nil
       case .braveTranslate:
         return Preferences.UserScript.translate.value && FeatureList.kBraveTranslateEnabled.enabled
           ? BraveTranslateScriptHandler.userScript : nil

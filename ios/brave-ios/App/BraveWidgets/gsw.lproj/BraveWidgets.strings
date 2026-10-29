@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Nur, um sicherzugehen, du hast nach „QR-Code scannen“ gesucht?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Nur um sicherzugehen, du hast nach „Leo-KI“ gesucht?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Nur, um sicherzugehen, du hast nach „Verlauf“ gesucht?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Nur, um sicherzugehen, du hast nach „QR-Code scannen“ gesucht?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Nur um sicherzugehen, du hast nach „Leo-KI“ gesucht?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Nur, um sicherzugehen, du hast nach „Verlauf“ gesucht?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Es gibt ${count} Optionen, die mit „QR-Code scannen“ übereinstimmen.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Es gibt ${count} Optionen, die mit „Leo-KI“ übereinstimmen.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Es gibt ${count} Optionen, die mit „Verlauf“ übereinstimmen.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Nur, um sicherzugehen, du hast nach „QR-Code scannen“ gesucht?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Nur um sicherzugehen, du hast nach „Leo-KI“ gesucht?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Nur, um sicherzugehen, du hast nach „Verlauf“ gesucht?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Es gibt ${count} Optionen, die mit „QR-Code scannen“ übereinstimmen.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Es gibt ${count} Optionen, die mit „Leo-KI“ übereinstimmen.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Es gibt ${count} Optionen, die mit „Verlauf“ übereinstimmen.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Es gibt ${count} Optionen, die mit „QR-Code scannen“ übereinstimmen.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Es gibt ${count} Optionen, die mit „Leo-KI“ übereinstimmen.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Es gibt ${count} Optionen, die mit „Verlauf“ übereinstimmen.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Geschätzte Zeitersparnis";
-
-/* (No Comment) */
-"U0eRbw" = "Leo-KI";
 
 /* (No Comment) */
 "VBH4G6" = "Verlauf";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Nur, um sicherzugehen, du hast nach „QR-Code scannen“ gesucht?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Nur um sicherzugehen, du hast nach „Leo-KI“ gesucht?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Nur, um sicherzugehen, du hast nach „Verlauf“ gesucht?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Es gibt ${count} Optionen, die mit „QR-Code scannen“ übereinstimmen.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Es gibt ${count} Optionen, die mit „Leo-KI“ übereinstimmen.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Es gibt ${count} Optionen, die mit „Verlauf“ übereinstimmen.";

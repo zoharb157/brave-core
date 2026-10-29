@@ -45,12 +45,6 @@ extension Strings {
       value: "Features",
       comment: "A section header title that is shown over a list of Brave specific features"
     )
-    public static let leoAILabel = NSLocalizedString(
-      "leoAILabel",
-      bundle: .module,
-      value: "Leo AI",
-      comment: "A toggle label for Brave Leo AI feature"
-    )
     public static let newsLabel = NSLocalizedString(
       "newsLabel",
       bundle: .module,

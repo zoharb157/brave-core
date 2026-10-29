@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Vouliez-vous dire « Scanner un code QR » ?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Vouliez-vous dire « IA Leo » ?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Vouliez-vous dire « Historique » ?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Vouliez-vous dire « Scanner un code QR » ?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Vouliez-vous dire « IA Leo » ?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Vouliez-vous dire « Historique » ?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Il y a ${count} éléments correspondant à « Scanner un code QR ».";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Il y a ${count} éléments correspondant à « IA Leo ».";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Il y a ${count} éléments correspondant à « Historique ».";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Vouliez-vous dire « Scanner un code QR » ?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Vouliez-vous dire « IA Leo » ?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Vouliez-vous dire « Historique » ?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Il y a ${count} éléments correspondant à « Scanner un code QR ».";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Il y a ${count} éléments correspondant à « IA Leo ».";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Il y a ${count} éléments correspondant à « Historique ».";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Il y a ${count} éléments correspondant à « Scanner un code QR ».";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Il y a ${count} éléments correspondant à « IA Leo ».";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Il y a ${count} éléments correspondant à « Historique ».";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Temps gagné estimé";
-
-/* (No Comment) */
-"U0eRbw" = "IA Leo";
 
 /* (No Comment) */
 "VBH4G6" = "Historique";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Vouliez-vous dire « Scanner un code QR » ?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Vouliez-vous dire « IA Leo » ?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Vouliez-vous dire « Historique » ?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Il y a ${count} éléments correspondant à « Scanner un code QR ».";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Il y a ${count} éléments correspondant à « IA Leo ».";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Il y a ${count} éléments correspondant à « Historique ».";

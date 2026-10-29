@@ -345,7 +345,6 @@ extension BrowserViewController {
       URLPartinessScriptHandler(),
       FaviconScriptHandler(),
       YoutubeQualityScriptHandler(),
-      BraveLeoScriptHandler(),
       RequestBlockingContentScriptHandler(),
     ]
 

@@ -532,19 +532,6 @@ extension BrowserViewController {
         }
       )
     }
-    if AIChatUtils.isEnabledInScout(for: profileController.profile.prefs) {
-      actions.append(
-        .init(
-          id: .braveLeo,
-          attributes: isPrivateBrowsing ? .disabled : []
-        ) { @MainActor [unowned self] _ in
-          self.dismiss(animated: true) {
-            self.openBraveLeo()
-          }
-          return .none
-        }
-      )
-    }
     if profileController.profile.prefs.isBraveNewsAvailable {
       actions.append(
         .init(id: .braveNews) { @MainActor [unowned self] _ in

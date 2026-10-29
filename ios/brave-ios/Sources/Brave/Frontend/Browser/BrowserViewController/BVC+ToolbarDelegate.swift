@@ -348,7 +348,6 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
       return
     }
 
-    let isPrivate = tabManager.selectedTab?.isPrivate ?? false
     let container = SearchContainerViewController(
       tabManager: tabManager,
       bookmarkManager: bookmarkManager,
@@ -356,8 +355,6 @@ extension BrowserViewController: TopToolbarDelegate, SearchContainerViewControll
       searchEngines: profile.searchEngines,
       privateBrowsingManager: privateBrowsingManager,
       speechRecognizer: speechRecognizer,
-      isAIChatAvailable: !isPrivate && Preferences.AIChat.leoInQuickSearchBarEnabled.value
-        && AIChatUtils.isEnabledInScout(for: profileController.profile.prefs),
       isPlaylistAvailable: profileController.profile.prefs.isPlaylistAvailable,
       searchDelegate: self,
       delegate: self,

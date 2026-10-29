@@ -1,9 +1,6 @@
 /* A button title shown on the menu that presents the Brave News feature. */
 "ActionTitles.braveNews" = "Aktualności Scout";
 
-/* A button title shown on the menu that presents the Brave Leo AI feature. */
-"ActionTitles.leoAIChat" = "Czat SI";
-
 /* A button title shown on the menu that presents the Brave Playlist feature */
 "ActionTitles.playlist" = " Lista odtwarzania";
 

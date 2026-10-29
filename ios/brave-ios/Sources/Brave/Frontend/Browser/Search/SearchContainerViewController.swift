@@ -48,7 +48,6 @@ class SearchContainerViewController: UIViewController {
     searchEngines: SearchEngines,
     privateBrowsingManager: PrivateBrowsingManager,
     speechRecognizer: SpeechRecognizer,
-    isAIChatAvailable: Bool,
     isPlaylistAvailable: Bool,
     searchDelegate: SearchViewControllerDelegate,
     delegate: SearchContainerViewControllerDelegate,
@@ -60,7 +59,6 @@ class SearchContainerViewController: UIViewController {
     let searchController = SearchViewController(
       with: .init(
         isPrivate: privateBrowsingManager.isPrivateBrowsing,
-        isAIChatAvailable: isAIChatAvailable,
         isPlaylistAvailable: isPlaylistAvailable,
         searchEngines: searchEngines
       ),

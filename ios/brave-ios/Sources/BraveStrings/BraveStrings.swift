@@ -3519,28 +3519,12 @@ extension Strings {
     value: "Settings",
     comment: "Title for settings menu item"
   )
-  public static let leoMenuItem = NSLocalizedString(
-    "LeoMenuItem",
-    tableName: "BraveShared",
-    bundle: .module,
-    value: "Leo",
-    comment:
-      "Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated"
-  )
   public static let askBraveMenuItem = NSLocalizedString(
     "AskBraveMenuItem",
     tableName: "BraveShared",
     bundle: .module,
     value: "Ask Scout",
     comment: "Title for Ask Brave menu item. Brave is the company name and should not be translated"
-  )
-  public static let leoVoiceInputMenuItem = NSLocalizedString(
-    "LeoVoiceInputMenuItem",
-    tableName: "BraveShared",
-    bundle: .module,
-    value: "Leo Voice Input",
-    comment:
-      "Title for Brave Leo voice input menu item. Brave Leo is the name of a product and should not be translated"
   )
   public static let passwordsMenuItem = NSLocalizedString(
     "PasswordsMenuItem",

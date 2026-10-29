@@ -10,7 +10,7 @@ import Shared
 import os.log
 
 public enum FeatureLinkageType: CaseIterable {
-  case vpn, playlist, leoAI
+  case vpn, playlist
 
   var adKeywords: [String] {
     switch self {
@@ -18,8 +18,6 @@ public enum FeatureLinkageType: CaseIterable {
       return ["vpn, 1.1.1.1"]
     case .playlist:
       return ["youtube", "video player", "playlist"]
-    default:
-      return []
     }
   }
 
@@ -58,8 +56,6 @@ public enum FeatureLinkageType: CaseIterable {
         1_488_162_143,
         1_489_145_748,
       ]
-    default:
-      return []
     }
   }
 }

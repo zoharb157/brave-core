@@ -7,19 +7,12 @@ import BraveCore
 import Foundation
 import Shared
 
-// Gates for the two hidden features whose availability check is Objective-C++
-// and so cannot be edited in Swift. See `ScoutFeatures` in `Shared`.
+// Gate for the hidden feature whose availability check is Objective-C++ and so
+// cannot be edited in Swift. See `ScoutFeatures` in `Shared`.
 
 extension BraveWalletAPI {
   /// Use instead of `isAllowed` at every wallet UI entry point.
   var isAllowedInScout: Bool {
     ScoutFeatures.wallet && isAllowed
-  }
-}
-
-extension AIChatUtils {
-  /// Use instead of `isAIChatEnabled(for:)` at every AI Chat (Leo) entry point.
-  static func isEnabledInScout(for prefs: any PrefService) -> Bool {
-    ScoutFeatures.aiChat && isAIChatEnabled(for: prefs)
   }
 }

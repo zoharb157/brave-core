@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "자세히 알아보기";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "레오";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "저장된 로그인 정보가 영구적으로 제거됩니다.";
 

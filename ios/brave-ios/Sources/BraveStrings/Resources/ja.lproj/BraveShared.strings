@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "詳しく知る";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "Leo";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "保存されたログイン情報が永久に削除されます。";
 

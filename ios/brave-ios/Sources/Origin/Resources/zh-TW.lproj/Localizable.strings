@@ -25,9 +25,6 @@
 /* A button label to get a login code for users who purchased on brave.com */
 "getLoginCodeButton" = "驗證 Scout Origin 購買";
 
-/* A toggle label for Brave Leo AI feature */
-"leoAILabel" = "Leo 人工智能";
-
 /* A button title that when triggered will allow a user to link their App Store purchase with Brave Account */
 "linkPurchase" = "將購買交易連結至您的 Scout 帳戶";
 

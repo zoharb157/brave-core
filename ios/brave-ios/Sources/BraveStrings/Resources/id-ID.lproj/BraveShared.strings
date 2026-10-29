@@ -862,9 +862,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "Pelajari Lebih Lanjut";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "Leo";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "Login yang Disimpan akan dihapus permanen.";
 
@@ -1311,9 +1308,6 @@
 
 /* Button title to that opens a website. */
 "OpenWebsite" = "Buka Situs Web";
-
-/* The subtitle description of menu item Brave Leo. Brave Leo is the name of a product and should not be translated. */
-"optionsMenu.braveLeoItemDescription" = "Leo adalah asisten pintar yang didukung AI, dan dibangun tepat di dalam peramban";
 
 /* The subtitle description of menu item Brave News */
 "optionsMenu.braveNewsItemDescription" = "Berita utama hari ini dalam umpan berita pribadi";

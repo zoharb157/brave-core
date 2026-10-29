@@ -180,16 +180,6 @@
 				</dict>
 				<dict>
 					<key>INEnumValueDisplayName</key>
-					<string>Leo AI</string>
-					<key>INEnumValueDisplayNameID</key>
-					<string>U0eRbw</string>
-					<key>INEnumValueIndex</key>
-					<integer>11</integer>
-					<key>INEnumValueName</key>
-					<string>braveLeo</string>
-				</dict>
-				<dict>
-					<key>INEnumValueDisplayName</key>
 					<string>Ask Scout</string>
 					<key>INEnumValueDisplayNameID</key>
 					<string>bUHTuL</string>
@@ -197,16 +187,6 @@
 					<integer>12</integer>
 					<key>INEnumValueName</key>
 					<string>askBrave</string>
-				</dict>
-				<dict>
-					<key>INEnumValueDisplayName</key>
-					<string>Leo AI Voice Input</string>
-					<key>INEnumValueDisplayNameID</key>
-					<string>vQ8mZ1</string>
-					<key>INEnumValueIndex</key>
-					<integer>13</integer>
-					<key>INEnumValueName</key>
-					<string>braveLeoVoiceInput</string>
 				</dict>
 			</array>
 		</dict>
@@ -539,7 +519,7 @@
 					<key>INIntentParameterMetadata</key>
 					<dict>
 						<key>INIntentParameterMetadataDefaultValue</key>
-						<string>braveLeo</string>
+						<string>history</string>
 					</dict>
 					<key>INIntentParameterName</key>
 					<string>slot4</string>

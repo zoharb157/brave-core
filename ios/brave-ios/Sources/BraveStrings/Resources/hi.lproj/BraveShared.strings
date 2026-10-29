@@ -931,9 +931,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "अधिक जानकारी प्राप्त करें";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "लियो";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "सेव किए गए लॉगिन हमेशा के लिए हटा दिए जाएँगे।";
 

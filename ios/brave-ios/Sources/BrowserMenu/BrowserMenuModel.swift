@@ -164,7 +164,6 @@ extension BrowserMenuModel {
         },
         .init(id: .addBookmark, attributes: .disabled),
         .init(id: .history),
-        .init(id: .braveLeo),
         .init(id: .playlist),
         .init(id: .addFavourites),
         .init(

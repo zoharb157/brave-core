@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Solo per conferma, volevi “Scansiona codice QR”?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Solo per conferma, intendevi “Leo AI”?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Solo per conferma, volevi “Cronologia”?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Solo per conferma, volevi “Scansiona codice QR”?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Solo per conferma, intendevi “Leo AI”?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Solo per conferma, volevi “Cronologia”?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Ci sono ${count} opzioni per “Scansiona codice QR”.";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Ci sono ${count} opzioni per “Leo AI”.";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Ci sono ${count} opzioni che corrispondono a “Cronologia”.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Solo per conferma, volevi “Scansiona codice QR”?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Solo per conferma, intendevi “Leo AI”?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Solo per conferma, volevi “Cronologia”?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Ci sono ${count} opzioni per “Scansiona codice QR”.";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Ci sono ${count} opzioni per “Leo AI”.";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Ci sono ${count} opzioni che corrispondono a “Cronologia”.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Ci sono ${count} opzioni per “Scansiona codice QR”.";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Ci sono ${count} opzioni per “Leo AI”.";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Ci sono ${count} opzioni che corrispondono a “Cronologia”.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Tempo risparmiato stimato";
-
-/* (No Comment) */
-"U0eRbw" = "IA di Leo";
 
 /* (No Comment) */
 "VBH4G6" = "Cronologia";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Solo per conferma, volevi “Scansiona codice QR”?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Solo per conferma, intendevi “Leo AI”?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Solo per conferma, volevi “Cronologia”?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Ci sono ${count} opzioni per “Scansiona codice QR”.";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Ci sono ${count} opzioni per “Leo AI”.";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Ci sono ${count} opzioni che corrispondono a “Cronologia”.";

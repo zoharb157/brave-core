@@ -58,41 +58,6 @@ extension URL {
     public static let screenTimeHelp = URL(
       string: "https://support.apple.com/guide/security/secd8831e732/web"
     )!
-    public static let braveLeoManageSubscriptionProd = URL(
-      string: "https://account.brave.com/plans?mtm_campaign=iap-ios"
-    )!
-    public static let braveLeoManageSubscriptionStaging = URL(
-      string: "https://account.bravesoftware.com/plans?mtm_campaign=iap-ios"
-    )!
-    public static let braveLeoManageSubscriptionDev = URL(
-      string: "https://account.brave.software/plans?mtm_campaign=iap-ios"
-    )!
-    public static let braveLeoCheckoutURL = URL(
-      string: "https://account.brave.com/?intent=checkout&product=leo&mtm_campaign=iap-ios"
-    )!
-    public static let braveLeoLinkReceiptProd = URL(
-      string: "https://account.brave.com/?intent=link-order&product=leo&mtm_campaign=linking-ios"
-    )!
-    public static let braveLeoLinkReceiptStaging = URL(
-      string:
-        "https://account.bravesoftware.com/?intent=link-order&product=leo&mtm_campaign=linking-ios"
-    )!
-    public static let braveLeoLinkReceiptDev = URL(
-      string:
-        "https://account.brave.software/?intent=link-order&product=leo&mtm_campaign=linking-ios"
-    )!
-    public static let braveLeoRefreshCredentials = URL(
-      string:
-        "https://account.brave.com/?intent=recover&product=leo&ux=mobile&mtm_campaign=refresh-ios"
-    )!
-    public static let braveLeoModelCategorySupport = URL(
-      string:
-        "https://support.brave.app/hc/en-us/articles/26727364100493-What-are-the-differences-between-Leo-s-AI-Models"
-    )!
-    public static let braveLeoPrivacyFeedbackLearnMoreLinkUrl = URL(
-      string:
-        "https://brave.com/privacy/browser/#your-feedback"
-    )!
     public static let braveVPNSmartProxySupport = URL(
       string:
         "https://support.brave.app/hc/en-us/articles/32105253704333-What-is-Smart-Proxy-Routing"
@@ -120,8 +85,6 @@ extension URL {
     )!
   }
   public enum WebUI {
-    public static let aiChat = URL(string: "brave://leo-ai")!
-
     public enum Wallet {
       public static let home = URL(string: "brave://wallet/crypto/portfolio/assets")!
       public static let buy = URL(string: "brave://wallet/crypto/buy")!

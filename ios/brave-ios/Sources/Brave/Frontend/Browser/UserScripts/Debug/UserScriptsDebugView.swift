@@ -44,9 +44,6 @@ struct UserScriptsDebugView: View {
   private var youtubeQuality = Preferences.UserScript.youtubeQuality
 
   @ObservedObject
-  private var leo = Preferences.UserScript.leo
-
-  @ObservedObject
   private var translate = Preferences.UserScript.translate
 
   var body: some View {
@@ -80,8 +77,6 @@ struct UserScriptsDebugView: View {
         Toggle("Solana Provider", isOn: $solanaProvider.value)
 
         Toggle("Youtube Quality", isOn: $youtubeQuality.value)
-
-        Toggle("Leo/AI-Chat", isOn: $leo.value)
 
         Toggle("Brave Translate", isOn: $translate.value)
       }

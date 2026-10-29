@@ -862,9 +862,6 @@
 /* No comment provided by engineer. */
 "learnMore" = "자세히 알아보기";
 
-/* Title for Brave Leo menu item. Brave Leo is the name of a product and should not be translated */
-"LeoMenuItem" = "레오";
-
 /* The message displayed in alert when a login entry deleted */
 "login.loginEntryDeleteAlertMessage" = "저장된 로그인 정보가 영구적으로 제거됩니다.";
 
@@ -1311,9 +1308,6 @@
 
 /* Button title to that opens a website. */
 "OpenWebsite" = "웹사이트 열기";
-
-/* The subtitle description of menu item Brave Leo. Brave Leo is the name of a product and should not be translated. */
-"optionsMenu.braveLeoItemDescription" = "브라우저에 바로 통합된 AI 기반 스마트 어시스턴트, 레오";
 
 /* The subtitle description of menu item Brave News */
 "optionsMenu.braveNewsItemDescription" = "비공개 뉴스 피드에 오늘의 인기 스토리 제공";

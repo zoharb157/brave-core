@@ -258,16 +258,6 @@ extension BrowserViewController {
     }
   }
 
-  func presentBraveLeoDeepLink() {
-    // If the onboarding has not completed we do not show any promo screens.
-    // This will most likely be the case for users who have not installed the app yet.
-    if Preferences.Onboarding.basicOnboardingCompleted.value != OnboardingState.completed.rawValue {
-      return
-    }
-
-    openBraveLeo()
-  }
-
   func presentDataImporter() {
     // DataImportView is typically presented from inside settings, so we need to:
     //   1. Set up a UINavigationController container

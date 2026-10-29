@@ -33,7 +33,6 @@ var package = Package(
     .library(name: "BraveStrings", targets: ["BraveStrings"]),
     .library(name: "BraveVPN", targets: ["BraveVPN"]),
     .library(name: "BraveNews", targets: ["BraveNews"]),
-    .library(name: "AIChat", targets: ["AIChat"]),
     .library(name: "BraveStore", targets: ["BraveStore"]),
     .library(name: "Favicon", targets: ["Favicon"]),
     .library(name: "FaviconModels", targets: ["FaviconModels"]),
@@ -99,7 +98,6 @@ var package = Package(
         "BraveWidgetsModels",
         "BraveVPN",
         "BraveNews",
-        "AIChat",
         "BraveStore",
         "Onboarding",
         "Growth",
@@ -208,9 +206,6 @@ var package = Package(
         ),
         .copy(
           "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Paged/YoutubeQualityScript.js"
-        ),
-        .copy(
-          "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Sandboxed/TextContentDistillerScript.js"
         ),
         .copy(
           "Frontend/UserContent/UserScripts/Scripts_Dynamic/Scripts/Sandboxed/DarkReaderScript.js"
@@ -435,21 +430,6 @@ var package = Package(
       ],
       resources: [
         .copy("LottieAssets/brave-today-welcome-graphic.json")
-      ],
-      plugins: ["LoggerPlugin"]
-    ),
-    .target(
-      name: "AIChat",
-      dependencies: [
-        "BraveCore",
-        "BraveShared",
-        "BraveStore",
-        "BraveStrings",
-        "BraveUI",
-        "DesignSystem",
-        "Preferences",
-        "Strings",
-        "Web",
       ],
       plugins: ["LoggerPlugin"]
     ),

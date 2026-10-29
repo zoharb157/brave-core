@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Var det \"Skanna QR-kod\" du sökte efter?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Bara för att bekräfta, du ville ha \"Leo AI\"?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Var det ”Historik” du sökte efter?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Var det \"Skanna QR-kod\" du sökte efter?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Bara för att bekräfta, du ville ha \"Leo AI\"?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Var det ”Historik” du sökte efter?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Det finns ${count} alternativ som matchar \"Skanna QR-kod\".";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Det finns ${count} alternativ som matchar \"Leo AI\".";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Det finns ${count} alternativ som matchar ”Historik”.";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Var det \"Skanna QR-kod\" du sökte efter?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Bara för att bekräfta, du ville ha \"Leo AI\"?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Var det ”Historik” du sökte efter?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Det finns ${count} alternativ som matchar \"Skanna QR-kod\".";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Det finns ${count} alternativ som matchar \"Leo AI\".";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Det finns ${count} alternativ som matchar ”Historik”.";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Det finns ${count} alternativ som matchar \"Skanna QR-kod\".";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Det finns ${count} alternativ som matchar \"Leo AI\".";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Det finns ${count} alternativ som matchar ”Historik”.";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Uppskattad tid sparad";
-
-/* (No Comment) */
-"U0eRbw" = "Leo AI";
 
 /* (No Comment) */
 "VBH4G6" = "Historik";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Var det \"Skanna QR-kod\" du sökte efter?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Bara för att bekräfta, du ville ha \"Leo AI\"?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Var det ”Historik” du sökte efter?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Det finns ${count} alternativ som matchar \"Skanna QR-kod\".";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Det finns ${count} alternativ som matchar \"Leo AI\".";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Det finns ${count} alternativ som matchar ”Historik”.";

@@ -12,7 +12,6 @@ import Shared
 // To open a URL use /open-url or to open a blank tab use /open-url with no params
 public enum DeepLink: String {
   case vpnCrossPlatformPromo = "vpn_promo"
-  case braveLeo = "brave_leo"
   case playlist
   case browserMenu = "menu"
   case setDefaultBrowser = "set-default"
@@ -91,8 +90,6 @@ public enum NavigationPath: Equatable {
     switch link {
     case .vpnCrossPlatformPromo:
       bvc.presentVPNInAppEventCallout()
-    case .braveLeo:
-      bvc.presentBraveLeoDeepLink()
     case .playlist:
       let helper = BrowserNavigationHelper(bvc)
       helper.openPlaylist()
@@ -218,13 +215,6 @@ public enum NavigationPath: Equatable {
         return
       }
       newTabPageController.scrollToBraveNews()
-    case .braveLeo:
-      bvc.popToBVC()
-      bvc.openBraveLeo()
-    case .braveLeoVoiceInput:
-      bvc.popToBVC {
-        bvc.presentLeoVoiceInput()
-      }
     case .askBrave:
       guard let url = URL(string: "https://search.brave.com/ask") else { return }
       bvc.popToBVC()

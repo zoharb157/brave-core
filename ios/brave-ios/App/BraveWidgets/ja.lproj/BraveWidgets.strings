@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "'QRコードをスキャン' をお探しですか？";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "'Leo AI' をお探しですか？";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "確認ですが、'履歴' を探していましたか？";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "'QRコードをスキャン' をお探しですか？";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "'Leo AI' をお探しですか？";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "確認ですが、'履歴' を探していましたか？";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "‘QRコードをスキャン’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "‘Leo AI’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "‘履歴’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "'QRコードをスキャン' をお探しですか？";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "'Leo AI' をお探しですか？";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "確認ですが、'履歴' を探していましたか？";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "‘QRコードをスキャン’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "‘Leo AI’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "‘履歴’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "‘QRコードをスキャン’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "‘Leo AI’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "‘履歴’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "節約された時間（推定）";
-
-/* (No Comment) */
-"U0eRbw" = "Leo AI";
 
 /* (No Comment) */
 "VBH4G6" = "履歴";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "'QRコードをスキャン' をお探しですか？";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "'Leo AI' をお探しですか？";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "確認ですが、'履歴' を探していましたか？";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "‘QRコードをスキャン’ に一致する ${count} 件の選択肢があります";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "‘Leo AI’ に一致する ${count} 件の選択肢があります";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "‘履歴’ に一致する ${count} 件の選択肢があります";

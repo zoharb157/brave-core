@@ -65,9 +65,6 @@
 "e13lS3-qKrzyX" = "Lige for at bekræfte, du ville have \"Scan QR-kode\"?";
 
 /* (No Comment) */
-"e13lS3-U0eRbw" = "Lige for at bekræfte, du ville have \"Leo AI\"?";
-
-/* (No Comment) */
 "e13lS3-VBH4G6" = "Lige for at bekræfte, du ville have \"Historik\"?";
 
 /* (No Comment) */
@@ -102,9 +99,6 @@
 
 /* (No Comment) */
 "EvESs0-qKrzyX" = "Lige for at bekræfte, du ville have \"Scan QR-kode\"?";
-
-/* (No Comment) */
-"EvESs0-U0eRbw" = "Lige for at bekræfte, du ville have \"Leo AI\"?";
 
 /* (No Comment) */
 "EvESs0-VBH4G6" = "Lige for at bekræfte, du ville have \"Historik\"?";
@@ -158,9 +152,6 @@
 "L1fziM-qKrzyX" = "Der er ${count} indstillinger, der matcher \"Scan QR-kode\".";
 
 /* (No Comment) */
-"L1fziM-U0eRbw" = "Der er ${count} indstillinger, der matcher \"Leo AI\".";
-
-/* (No Comment) */
 "L1fziM-VBH4G6" = "Der er ${count} indstillinger, der matcher \"Historik\".";
 
 /* (No Comment) */
@@ -206,9 +197,6 @@
 "r2EI05-qKrzyX" = "Lige for at bekræfte, du ville have \"Scan QR-kode\"?";
 
 /* (No Comment) */
-"r2EI05-U0eRbw" = "Lige for at bekræfte, du ville have \"Leo AI\"?";
-
-/* (No Comment) */
 "r2EI05-VBH4G6" = "Lige for at bekræfte, du ville have \"Historik\"?";
 
 /* (No Comment) */
@@ -251,9 +239,6 @@
 "tNCrcE-qKrzyX" = "Der er ${count} indstillinger, der matcher \"Scan QR-kode\".";
 
 /* (No Comment) */
-"tNCrcE-U0eRbw" = "Der er ${count} indstillinger, der matcher \"Leo AI\".";
-
-/* (No Comment) */
 "tNCrcE-VBH4G6" = "Der er ${count} indstillinger, der matcher \"Historik\".";
 
 /* (No Comment) */
@@ -290,9 +275,6 @@
 "TxuMja-qKrzyX" = "Der er ${count} indstillinger, der matcher \"Scan QR-kode\".";
 
 /* (No Comment) */
-"TxuMja-U0eRbw" = "Der er ${count} indstillinger, der matcher \"Leo AI\".";
-
-/* (No Comment) */
 "TxuMja-VBH4G6" = "Der er ${count} indstillinger, der matcher \"Historik\".";
 
 /* (No Comment) */
@@ -306,9 +288,6 @@
 
 /* (No Comment) */
 "tYwiRd" = "Est. tidgemt";
-
-/* (No Comment) */
-"U0eRbw" = "Leo AI";
 
 /* (No Comment) */
 "VBH4G6" = "Historik";
@@ -353,9 +332,6 @@
 "YQiQuz-qKrzyX" = "Lige for at bekræfte, du ville have \"Scan QR-kode\"?";
 
 /* (No Comment) */
-"YQiQuz-U0eRbw" = "Lige for at bekræfte, du ville have \"Leo AI\"?";
-
-/* (No Comment) */
 "YQiQuz-VBH4G6" = "Lige for at bekræfte, du ville have \"Historik\"?";
 
 /* (No Comment) */
@@ -387,9 +363,6 @@
 
 /* (No Comment) */
 "z517nu-qKrzyX" = "Der er ${count} indstillinger, der matcher \"Scan QR-kode\".";
-
-/* (No Comment) */
-"z517nu-U0eRbw" = "Der er ${count} indstillinger, der matcher \"Leo AI\".";
 
 /* (No Comment) */
 "z517nu-VBH4G6" = "Der er ${count} indstillinger, der matcher \"Historik\".";

@@ -40,7 +40,10 @@ struct LockScreenShortcutProvider: IntentTimelineProvider {
 
   private func shortcut(for configuration: Intent) async -> WidgetShortcut? {
     let disabledShortcuts = await DisabledShortcutsWidgetData.loadDisabledShortcuts()
-    if disabledShortcuts.contains(configuration.shortcut) {
+    // A shortcut saved by an earlier version can be one this version no longer has.
+    if WidgetShortcut(rawValue: configuration.shortcut.rawValue) == nil
+      || disabledShortcuts.contains(configuration.shortcut)
+    {
       return nil
     }
     return configuration.shortcut

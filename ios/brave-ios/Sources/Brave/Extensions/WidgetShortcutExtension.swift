@@ -24,9 +24,6 @@ extension WidgetShortcut {
       .playlist,
       .wallet,
       .braveNews,
-      .braveLeo,
-      .askBrave,
-      .braveLeoVoiceInput,
     ])
     if !prefs.isPlaylistAvailable {
       options.remove(.playlist)
@@ -37,11 +34,6 @@ extension WidgetShortcut {
     if !isWalletAvailable {
       options.remove(.wallet)
     }
-    if !AIChatUtils.isEnabledInScout(for: prefs) {
-      options.remove(.braveLeo)
-      options.remove(.askBrave)
-      options.remove(.braveLeoVoiceInput)
-    }
     return options
   }
 
@@ -51,7 +43,8 @@ extension WidgetShortcut {
     prefs: any PrefService,
     isWalletAvailable: Bool
   ) -> Set<WidgetShortcut> {
-    var disabled: Set<WidgetShortcut> = []
+    // Ask Brave is Brave Search's AI chat, which Scout does not offer.
+    var disabled: Set<WidgetShortcut> = [.askBrave]
     if !prefs.isPlaylistAvailable {
       disabled.insert(.playlist)
     }
@@ -60,11 +53,6 @@ extension WidgetShortcut {
     }
     if !isWalletAvailable {
       disabled.insert(.wallet)
-    }
-    if !AIChatUtils.isEnabledInScout(for: prefs) {
-      disabled.insert(.braveLeo)
-      disabled.insert(.askBrave)
-      disabled.insert(.braveLeoVoiceInput)
     }
     return disabled
   }
@@ -85,12 +73,8 @@ extension WidgetShortcut {
       return Strings.Wallet.wallet
     case .braveNews:
       return Strings.braveNewsItemTitle
-    case .braveLeo:
-      return Strings.leoMenuItem
     case .askBrave:
       return Strings.askBraveMenuItem
-    case .braveLeoVoiceInput:
-      return Strings.leoVoiceInputMenuItem
     default:
       return ""
     }
@@ -120,10 +104,8 @@ extension WidgetShortcut {
       return "leo.qr.code"
     case .braveNews:
       return "leo.product.brave-news"
-    case .braveLeo, .askBrave:
+    case .askBrave:
       return "leo.product.brave-leo"
-    case .braveLeoVoiceInput:
-      return "leo.microphone"
     @unknown default:
       return nil
     }
