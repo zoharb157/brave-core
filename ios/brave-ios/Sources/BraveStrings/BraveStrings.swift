@@ -3290,6 +3290,13 @@ extension Strings {
     value: "Terms of Use",
     comment: "Show Brave Browser TOS page from the Privacy section in the settings."
   )
+  public static let scoutSourceCode = NSLocalizedString(
+    "ScoutSourceCode",
+    tableName: "BraveShared",
+    bundle: .module,
+    value: "Source Code",
+    comment: "A row in the About section of settings. It opens the page where the app's source code can be downloaded."
+  )
   public static let privateTabBody = NSLocalizedString(
     "PrivateTabBody",
     tableName: "BraveShared",

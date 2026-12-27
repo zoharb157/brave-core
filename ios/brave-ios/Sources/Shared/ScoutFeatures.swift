@@ -52,6 +52,13 @@ public enum ScoutContact {
   public static let supportURL = site.appending(path: "support")
   public static let privacyURL = site.appending(path: "privacy")
   public static let termsURL = site.appending(path: "terms")
+  /// Where anyone who has the app can get its source. Scout is built on Brave,
+  /// whose licence (MPL-2.0) asks that people who receive the app be told how
+  /// to obtain the source of the files we changed. Point this at the branch
+  /// the shipped build was made from, and move it when that branch changes.
+  public static let sourceURL = URL(
+    string: "https://github.com/zoharb157/brave-core/tree/scout-49"
+  )!
 
   /// Scout's own public pages: never put through the safety check.
   public static let ownHosts = ["zaatar-scout.fly.dev", "scout.zaatar.tech"]

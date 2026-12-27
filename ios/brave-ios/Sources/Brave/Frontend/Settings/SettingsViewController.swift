@@ -1540,6 +1540,14 @@ class SettingsViewController: TableViewController, BraveAccountAuthenticationObs
           cellClass: MultilineValue1Cell.self
         ),
         Row(
+          text: Strings.scoutSourceCode,
+          selection: { [unowned self] in
+            settingsDelegate?.settingsOpenURLInNewTab(ScoutContact.sourceURL)
+          },
+          accessory: .disclosureIndicator,
+          cellClass: MultilineValue1Cell.self
+        ),
+        Row(
           text: Strings.settingsLicenses,
           selection: { [unowned self] in
             if let url = URL(string: "brave://credits") {
