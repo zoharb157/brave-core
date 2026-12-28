@@ -19,6 +19,7 @@
 #include "brave/browser/net/brave_reduce_language_network_delegate_helper.h"
 #include "brave/browser/net/brave_service_key_network_delegate_helper.h"
 #include "brave/browser/net/brave_site_hacks_network_delegate_helper.h"
+#include "brave/browser/scout/scout_trial_request_check.h"
 #include "brave/browser/net/brave_stp_util.h"
 #include "brave/browser/net/brave_user_agent_network_delegate_helper.h"
 #include "brave/browser/net/global_privacy_control_network_delegate_helper.h"
@@ -70,6 +71,10 @@ template <template <typename> class T>
 void BraveRequestHandlerImpl<T>::SetupCallbacks() {
   brave::OnBeforeURLRequestCallback callback =
       base::BindRepeating(brave::OnBeforeURLRequest_SiteHacksWork<T>);
+  before_url_request_callbacks_.push_back(callback);
+
+  // Scout trial: refuse every request to one pretend fake site.
+  callback = base::BindRepeating(scout::OnBeforeURLRequest_ScoutTrialWork<T>);
   before_url_request_callbacks_.push_back(callback);
 
   callback = base::BindRepeating(brave::OnBeforeURLRequest_AdBlockTPPreWork<T>);

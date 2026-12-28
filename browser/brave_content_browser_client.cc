@@ -80,6 +80,7 @@
 #include "brave/components/cosmetic_filters/browser/cosmetic_filters_resources.h"
 #include "brave/components/cosmetic_filters/common/cosmetic_filters.mojom.h"
 #include "brave/components/de_amp/browser/de_amp_body_handler.h"
+#include "brave/browser/scout/scout_trial_navigation_throttle.h"
 #include "brave/components/debounce/content/browser/debounce_navigation_throttle.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
 #include "brave/components/global_privacy_control/global_privacy_control_utils.h"
@@ -1463,6 +1464,9 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
       g_browser_process->local_state(),
       g_browser_process->GetApplicationLocale());
 #endif
+
+  // Scout trial: stop one pretend fake page, with a fixed answer.
+  scout::ScoutTrialNavigationThrottle::MaybeCreateAndAdd(registry);
 
   // Debounce
   debounce::DebounceNavigationThrottle::MaybeCreateAndAdd(
