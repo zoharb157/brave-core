@@ -32,10 +32,18 @@ constexpr char kStoppedPage[] =
 }  // namespace
 
 bool IsKnownFakeForTrial(const GURL& url) {
-  if (!url.SchemeIsHTTPOrHTTPS()) {
+  // WebSockets too. Brave passes them through the same request callbacks, and
+  // the first version of this trial looked at http and https only, so page
+  // code could send data to the fake over "ws://" (phish-guard PHI-5).
+  if (!url.SchemeIsHTTPOrHTTPS() && !url.SchemeIsWSOrWSS()) {
     return false;
   }
-  const std::string host(url.host());
+  // "northwlnd-bank.test." with a dot at its end is the same site. The first
+  // version compared the name as written and let it through (PHI-5).
+  std::string host(url.host());
+  while (!host.empty() && host.back() == '.') {
+    host.pop_back();
+  }
   return host == kFakeHost ||
          base::EndsWith(host, kFakeHostSuffix, base::CompareCase::SENSITIVE);
 }
