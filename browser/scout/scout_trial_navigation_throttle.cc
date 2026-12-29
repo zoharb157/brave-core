@@ -6,9 +6,14 @@
 #include "brave/browser/scout/scout_trial_navigation_throttle.h"
 
 #include <memory>
+#include <optional>
 #include <string>
+#include <utility>
 
-#include "base/strings/string_util.h"
+#include "base/functional/bind.h"
+#include "base/strings/escape.h"
+#include "base/strings/strcat.h"
+#include "brave/browser/scout/scout_helper_client.h"
 #include "content/public/browser/navigation_handle.h"
 #include "net/base/net_errors.h"
 #include "url/gurl.h"
@@ -17,36 +22,27 @@ namespace scout {
 
 namespace {
 
-// The fixed answer. The lab's pretend fake bank, and nothing else.
-constexpr char kFakeHost[] = "northwlnd-bank.test";
-constexpr char kFakeHostSuffix[] = ".northwlnd-bank.test";
-
-constexpr char kStoppedPage[] =
-    "<!doctype html><html><head><meta charset=\"utf-8\">"
-    "<title>Stopped by Scout</title></head>"
-    "<body style=\"font:16px system-ui;max-width:560px;margin:12vh auto\">"
-    "<h1>This page was stopped</h1>"
-    "<p>This address is a known fake. Nothing was opened and nothing was "
-    "sent.</p></body></html>";
+// The reason is the checker's sentence. It is written as text, never as
+// HTML, and nothing from the page or its address is shown.
+content::NavigationThrottle::ThrottleCheckResult Stopped(
+    const ScoutVerdict& verdict) {
+  std::string page = base::StrCat(
+      {"<!doctype html><html><head><meta charset=\"utf-8\">"
+       "<title>Stopped by Scout</title></head>"
+       "<body style=\"font:16px system-ui;max-width:560px;margin:12vh auto\">"
+       "<h1>This page was stopped</h1><p id=\"reason\">",
+       base::EscapeForHTML(verdict.reason), "</p><p>",
+       verdict.ask_owner
+           ? "The owner would have to allow this page, and this browser "
+             "can't ask the owner yet. "
+           : "",
+       "Nothing was opened and nothing was sent.</p></body></html>"});
+  return content::NavigationThrottle::ThrottleCheckResult(
+      content::NavigationThrottle::BLOCK_REQUEST, net::ERR_BLOCKED_BY_CLIENT,
+      std::move(page));
+}
 
 }  // namespace
-
-bool IsKnownFakeForTrial(const GURL& url) {
-  // WebSockets too. Brave passes them through the same request callbacks, and
-  // the first version of this trial looked at http and https only, so page
-  // code could send data to the fake over "ws://" (phish-guard PHI-5).
-  if (!url.SchemeIsHTTPOrHTTPS() && !url.SchemeIsWSOrWSS()) {
-    return false;
-  }
-  // "northwlnd-bank.test." with a dot at its end is the same site. The first
-  // version compared the name as written and let it through (PHI-5).
-  std::string host(url.host());
-  while (!host.empty() && host.back() == '.') {
-    host.pop_back();
-  }
-  return host == kFakeHost ||
-         base::EndsWith(host, kFakeHostSuffix, base::CompareCase::SENSITIVE);
-}
 
 // static
 void ScoutTrialNavigationThrottle::MaybeCreateAndAdd(
@@ -73,12 +69,27 @@ ScoutTrialNavigationThrottle::WillRedirectRequest() {
 
 content::NavigationThrottle::ThrottleCheckResult
 ScoutTrialNavigationThrottle::Check() {
-  if (IsKnownFakeForTrial(navigation_handle()->GetURL())) {
-    return content::NavigationThrottle::ThrottleCheckResult(
-        content::NavigationThrottle::BLOCK_REQUEST,
-        net::ERR_BLOCKED_BY_CLIENT, std::string(kStoppedPage));
+  const GURL& url = navigation_handle()->GetURL();
+  ScoutHelperClient* helper = ScoutHelperClient::Get();
+  if (std::optional<ScoutVerdict> known = helper->AnswerNow(url)) {
+    return known->stop ? Stopped(*known)
+                       : content::NavigationThrottle::ThrottleCheckResult(
+                             content::NavigationThrottle::PROCEED);
   }
-  return content::NavigationThrottle::PROCEED;
+  // Hold the load until the helper answers. The answer always comes later,
+  // after this call has returned.
+  helper->Ask(url, base::BindOnce(&ScoutTrialNavigationThrottle::OnAnswer,
+                                  weak_factory_.GetWeakPtr()));
+  return content::NavigationThrottle::DEFER;
+}
+
+void ScoutTrialNavigationThrottle::OnAnswer(const ScoutVerdict& verdict) {
+  // Both calls may delete this throttle. Nothing is touched after them.
+  if (verdict.stop) {
+    CancelDeferredNavigation(Stopped(verdict));
+  } else {
+    Resume();
+  }
 }
 
 const char* ScoutTrialNavigationThrottle::GetNameForLogging() {

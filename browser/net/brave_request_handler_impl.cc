@@ -73,7 +73,7 @@ void BraveRequestHandlerImpl<T>::SetupCallbacks() {
       base::BindRepeating(brave::OnBeforeURLRequest_SiteHacksWork<T>);
   before_url_request_callbacks_.push_back(callback);
 
-  // Scout trial: refuse every request to one pretend fake site.
+  // Scout trial: ask the helper program about each request.
   callback = base::BindRepeating(scout::OnBeforeURLRequest_ScoutTrialWork<T>);
   before_url_request_callbacks_.push_back(callback);
 

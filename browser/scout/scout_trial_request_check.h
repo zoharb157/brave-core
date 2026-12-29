@@ -11,9 +11,11 @@
 namespace scout {
 
 // A trial, not a product. The navigation throttle only sees page loads. Page
-// code can also send data without loading a page: a background request, or the
-// address of a picture. This callback sees every request the browser makes,
-// and refuses the ones that go to the pretend fake bank.
+// code can also send data without loading a page: a background request, the
+// address of a picture, a WebSocket. This callback sees every request a page
+// makes. It asks the helper program about the address (see
+// scout_helper_client.h), holds the request until the answer comes, and
+// refuses the request when the answer is "block" or "ask the owner".
 template <template <typename> class T>
 int OnBeforeURLRequest_ScoutTrialWork(
     const brave::ResponseCallback& next_callback,

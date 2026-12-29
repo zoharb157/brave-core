@@ -1465,7 +1465,7 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
       g_browser_process->GetApplicationLocale());
 #endif
 
-  // Scout trial: stop one pretend fake page, with a fixed answer.
+  // Scout trial: ask the helper program about each page load.
   scout::ScoutTrialNavigationThrottle::MaybeCreateAndAdd(registry);
 
   // Debounce

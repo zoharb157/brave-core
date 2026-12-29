@@ -6,22 +6,19 @@
 #ifndef BRAVE_BROWSER_SCOUT_SCOUT_TRIAL_NAVIGATION_THROTTLE_H_
 #define BRAVE_BROWSER_SCOUT_SCOUT_TRIAL_NAVIGATION_THROTTLE_H_
 
+#include "base/memory/weak_ptr.h"
 #include "content/public/browser/navigation_throttle.h"
-
-class GURL;
 
 namespace scout {
 
-// The trial's fixed answer: is this the lab's pretend fake bank?
-bool IsKnownFakeForTrial(const GURL& url);
+struct ScoutVerdict;
 
-// A trial, not a product. It stops the browser from opening one pretend fake
-// page, with the answer fixed in the code and no checker behind it. It exists
-// to find out how much work a check built into the desktop browser takes, and
-// what such a check can and can't see (phish-guard PHI-4).
-//
-// It runs before the request leaves the browser, and again on every redirect,
-// so the fake site never receives a visit.
+// A trial, not a product (phish-guard PHI-4). Before a page load leaves the
+// browser, and again on every redirect, it asks the helper program about the
+// address (see scout_helper_client.h) and holds the load until the answer
+// comes. "Block" and "ask the owner" stop the load and show a page with the
+// checker's reason, so the site never receives a visit. Anything else, and no
+// answer at all, lets the load go on.
 class ScoutTrialNavigationThrottle : public content::NavigationThrottle {
  public:
   explicit ScoutTrialNavigationThrottle(
@@ -41,6 +38,9 @@ class ScoutTrialNavigationThrottle : public content::NavigationThrottle {
 
  private:
   ThrottleCheckResult Check();
+  void OnAnswer(const ScoutVerdict& verdict);
+
+  base::WeakPtrFactory<ScoutTrialNavigationThrottle> weak_factory_{this};
 };
 
 }  // namespace scout
