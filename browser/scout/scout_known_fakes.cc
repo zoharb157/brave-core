@@ -29,7 +29,7 @@ constexpr char kFileVariable[] = "SCOUT_FAKES_FILE";
 // What only an old copy of a list says doesn't count.
 constexpr base::TimeDelta kTooOld = base::Days(7);
 constexpr base::TimeDelta kReadAgainEvery = base::Minutes(10);
-// The real list was about 40 MB on 29 December 2026.
+// The real list was 17 MB on 30 December 2026. This leaves room to grow.
 constexpr size_t kMaxFileBytes = 512 * 1024 * 1024;
 
 constexpr char kHostReason[] =
@@ -146,31 +146,44 @@ void ReadMap(const base::DictValue* from,
   }
 }
 
+// Says in the log why a file gave no list. Without a list of its own the
+// browser stops no known fake by itself, and nothing else shows that, so this
+// line is the only sign (asked for in review). A product needs something the
+// owner can see.
+std::unique_ptr<ScoutKnownFakes::List> NoList(const base::FilePath& path,
+                                              const char* why) {
+  LOG(ERROR) << "Scout known fakes: NO LIST from " << path.value() << ": "
+             << why
+             << ". If no earlier read worked, the browser has no list of its "
+                "own.";
+  return nullptr;
+}
+
 // Runs on a worker thread. Null when the file can't be used, or hasn't
 // changed since `last_changed`.
 std::unique_ptr<ScoutKnownFakes::List> ReadList(const base::FilePath& path,
                                                 base::Time last_changed) {
   base::File::Info info;
   if (!base::GetFileInfo(path, &info)) {
-    return nullptr;
+    return NoList(path, "there is no such file");
   }
   if (!last_changed.is_null() && info.last_modified == last_changed) {
     return nullptr;
   }
   std::string text;
   if (!base::ReadFileToStringWithMaxSize(path, &text, kMaxFileBytes)) {
-    return nullptr;
+    return NoList(path, "the file can't be read, or is too big");
   }
   std::optional<base::DictValue> dict =
       base::JSONReader::ReadDict(text, base::JSON_PARSE_RFC);
   if (!dict || dict->FindInt("format") != 0) {
-    return nullptr;  // A form this version can't read.
+    return NoList(path, "it isn't JSON in format 0");
   }
   const base::DictValue* sources = dict->FindDict("sources");
   const base::DictValue* hosts = dict->FindDict("hosts");
   const base::DictValue* pages = dict->FindDict("pages");
   if (!sources || !hosts || !pages) {
-    return nullptr;
+    return NoList(path, "sources, hosts or pages are missing");
   }
   auto list = std::make_unique<ScoutKnownFakes::List>();
   list->file_changed = info.last_modified;
@@ -182,6 +195,17 @@ std::unique_ptr<ScoutKnownFakes::List> ReadList(const base::FilePath& path,
     if (read_at && base::Time::FromUTCString(read_at->c_str(), &when)) {
       list->sources.emplace_back(letter, when);
     }
+  }
+  // A list is kept even when every source is too old today: it says nothing
+  // then, and the log says so once per read.
+  bool any_fresh = false;
+  for (const auto& [letter, when] : list->sources) {
+    any_fresh = any_fresh || base::Time::Now() - when < kTooOld;
+  }
+  if (!any_fresh) {
+    LOG(ERROR) << "Scout known fakes: every list in " << path.value()
+               << " was read more than seven days ago, or has no time. The "
+                  "browser's own copy says nothing until a newer file comes.";
   }
   ReadMap(hosts, &list->hosts);
   ReadMap(pages, &list->pages);
