@@ -44,6 +44,12 @@ std::optional<GURL> ContentBrowserClient::SanitizeURL(content::RenderFrameHost*,
   return std::nullopt;
 }
 
+void ContentBrowserClient::ScoutCheckAddress(
+    const GURL& url,
+    base::OnceCallback<void(bool)> done) {
+  std::move(done).Run(false);
+}
+
 bool ContentBrowserClient::IsWindowsRecallDisabled() {
   return false;
 }

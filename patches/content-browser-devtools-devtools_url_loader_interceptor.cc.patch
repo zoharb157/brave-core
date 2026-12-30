@@ -1,0 +1,51 @@
+diff --git a/content/browser/devtools/devtools_url_loader_interceptor.cc b/content/browser/devtools/devtools_url_loader_interceptor.cc
+index 48bc520cb237fdaec586f5f729addd7a0d9075c5..3c7aa9f9347a28a2cc058840d48694c469ac4392 100644
+--- a/content/browser/devtools/devtools_url_loader_interceptor.cc
++++ b/content/browser/devtools/devtools_url_loader_interceptor.cc
+@@ -460,6 +460,8 @@ class InterceptionJob : public network::mojom::URLLoaderClient,
+   }
+ 
+   Response InnerContinueRequest(std::unique_ptr<Modifications> modifications);
++  void ScoutStartAtChangedAddress(std::unique_ptr<Modifications> modifications,
++                                  bool stop);
+   void ProcessFollowRedirect(
+       const net::HttpRequestHeaders& modified_cors_exempt_headers);
+   void ProcessAuthResponse(
+@@ -1326,12 +1328,37 @@ Response InterceptionJob::InnerContinueRequest(
+   }
+ 
+   DCHECK_EQ(State::kNotStarted, state_);
++  if (modifications->modified_url.has_value()) {
++    // Scout trial: the embedder's check saw the address the page asked for,
++    // not this one. Ask about the new address before the request starts.
++    const GURL scout_url(modifications->modified_url.value());
++    GetContentClient()->browser()->ScoutCheckAddress(
++        scout_url,
++        base::BindOnce(&InterceptionJob::ScoutStartAtChangedAddress,
++                       weak_ptr_factory_.GetWeakPtr(),
++                       std::move(modifications)));
++    return Response::Success();
++  }
+   ApplyModificationsToRequest(std::move(modifications));
+   headers_before_redirect_.reset();
+   StartRequest();
+   return Response::Success();
+ }
+ 
++void InterceptionJob::ScoutStartAtChangedAddress(
++    std::unique_ptr<Modifications> modifications,
++    bool stop) {
++  if (stop) {
++    network::URLLoaderCompletionStatus status(net::ERR_BLOCKED_BY_CLIENT);
++    status.completion_time = base::TimeTicks::Now();
++    CompleteRequest(status);
++    return;
++  }
++  ApplyModificationsToRequest(std::move(modifications));
++  headers_before_redirect_.reset();
++  StartRequest();
++}
++
+ void InterceptionJob::ProcessFollowRedirect(
+     const net::HttpRequestHeaders& modified_cors_exempt_headers) {
+   CHECK(headers_before_redirect_);

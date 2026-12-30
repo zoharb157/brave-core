@@ -41,6 +41,11 @@ class StoragePartitionConfig;
       const content::StoragePartitionConfig& partition_config) const;        \
   virtual bool ShouldUseDefaultHostZoomMapForStoragePartition(               \
       const content::StoragePartitionConfig& partition_config) const;        \
+  /* Scout trial: lets code in content ask the page check about an address */ \
+  /* that DevTools changed. `done` gets true when the address must be */      \
+  /* stopped. It may run inside this call. */                                 \
+  virtual void ScoutCheckAddress(const GURL& url,                            \
+                                 base::OnceCallback<void(bool)> done);       \
   virtual void SetBrowserStartupIsCompleteForTesting
 
 #include <content/public/browser/content_browser_client.h>  // IWYU pragma: export

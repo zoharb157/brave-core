@@ -186,6 +186,8 @@ class BraveContentBrowserClient : public ChromeContentBrowserClient {
                               blink::web_pref::WebPreferences* prefs) override;
   blink::UserAgentMetadata GetUserAgentMetadata() override;
 
+  void ScoutCheckAddress(const GURL& url,
+                         base::OnceCallback<void(bool)> done) override;
   std::optional<GURL> SanitizeURL(content::RenderFrameHost* render_frame_host,
                                   const GURL& url) override;
 

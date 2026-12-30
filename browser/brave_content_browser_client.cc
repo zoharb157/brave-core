@@ -80,6 +80,7 @@
 #include "brave/components/cosmetic_filters/browser/cosmetic_filters_resources.h"
 #include "brave/components/cosmetic_filters/common/cosmetic_filters.mojom.h"
 #include "brave/components/de_amp/browser/de_amp_body_handler.h"
+#include "brave/browser/scout/scout_helper_client.h"
 #include "brave/browser/scout/scout_trial_navigation_throttle.h"
 #include "brave/components/debounce/content/browser/debounce_navigation_throttle.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
@@ -1603,6 +1604,25 @@ blink::UserAgentMetadata BraveContentBrowserClient::GetUserAgentMetadata() {
   metadata.full_version =
       base::StrCat({base::NumberToString(version.components()[0]), ".0.0.0"});
   return metadata;
+}
+
+// Scout trial: an address that DevTools put in place of the one the check
+// saw (Fetch.continueRequest with a new address) is asked about here.
+void BraveContentBrowserClient::ScoutCheckAddress(
+    const GURL& url,
+    base::OnceCallback<void(bool)> done) {
+  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
+  scout::ScoutHelperClient* helper = scout::ScoutHelperClient::Get();
+  if (std::optional<scout::ScoutVerdict> known = helper->AnswerNow(url)) {
+    std::move(done).Run(known->stop);
+    return;
+  }
+  helper->Ask(url, base::BindOnce(
+                       [](base::OnceCallback<void(bool)> done,
+                          const scout::ScoutVerdict& verdict) {
+                         std::move(done).Run(verdict.stop);
+                       },
+                       std::move(done)));
 }
 
 std::optional<GURL> BraveContentBrowserClient::SanitizeURL(

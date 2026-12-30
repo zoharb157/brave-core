@@ -1,0 +1,18 @@
+diff --git a/content/browser/devtools/protocol/network_handler.cc b/content/browser/devtools/protocol/network_handler.cc
+index dab476e9e68cd49b8cb0a8c26a9d8104465791ca..94003b199e011a261d58b46d65c0f8df9f9d225b 100644
+--- a/content/browser/devtools/protocol/network_handler.cc
++++ b/content/browser/devtools/protocol/network_handler.cc
+@@ -4151,7 +4151,12 @@ CreateNetworkFactoryForDevTools(
+         ContentBrowserClient::URLLoaderFactoryType::kDevTools,
+         url_loader_factory::TerminalParams::ForNetworkContext(
+             host->GetStoragePartition()->GetNetworkContext(),
+-            std::move(params)));
++            std::move(params)),
++        // Scout trial: without this the embedder is never asked about a
++        // resource DevTools loads itself (Network.loadNetworkResource).
++        url_loader_factory::ContentClientParams(
++            host->GetBrowserContext(), nullptr, host->GetDeprecatedID(), origin,
++            net::IsolationInfo(), ukm::kInvalidSourceIdObj));
+   }
+ 
+   if (scheme != url::kFileScheme) {
