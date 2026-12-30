@@ -42,7 +42,8 @@ constexpr base::TimeDelta kMaxWait = base::Milliseconds(1200);
 // most parts come from the same host.
 constexpr base::TimeDelta kKeepFor = base::Seconds(5);
 constexpr size_t kMaxKept = 256;
-// "Couldn't check" is reused this long, and only for the same address.
+// "Couldn't check" is reused this long, and only for the same address, and
+// only when the helper itself said it.
 constexpr base::TimeDelta kKeepNotCheckedFor = base::Seconds(2);
 constexpr size_t kMaxAnswerBytes = 16 * 1024;
 constexpr size_t kMaxReasonChars = 300;
@@ -145,6 +146,19 @@ ScoutVerdict ReadAnswer(const std::optional<std::string>& body) {
   verdict.stop = *action == "block" || verdict.ask_owner;
   verdict.reason = reason->substr(0, kMaxReasonChars);
   return verdict;
+}
+
+// Did the helper itself say "couldn't check"? That is different from the
+// browser giving up on the helper after 1.2 seconds, or not being able to
+// read the answer.
+bool HelperSaidCouldNotCheck(const std::optional<std::string>& body) {
+  if (!body) {
+    return false;
+  }
+  std::optional<base::DictValue> dict =
+      base::JSONReader::ReadDict(*body, base::JSON_PARSE_RFC);
+  const std::string* answer = dict ? dict->FindString("answer") : nullptr;
+  return answer && *answer == "could_not_check";
 }
 
 // May this answer be reused for other addresses on the same host? Only when
@@ -281,8 +295,12 @@ void ScoutHelperClient::OnHelperAnswered(const std::string& question,
     return;
   }
   // "Couldn't check" is never kept for the host. It is kept two seconds for
-  // this one address, so the same page load doesn't wait a second time.
-  if (keep_answers_ && !verdict.checked) {
+  // this one address, so the same page load doesn't wait a second time. Only
+  // when the helper itself said it. When the browser's own wait ran out, the
+  // question may only have stood in line behind slow ones, and the second
+  // question of the page load is what still gets the real answer. A page
+  // could fill that line on purpose just before it opens a known fake.
+  if (keep_answers_ && !verdict.checked && HelperSaidCouldNotCheck(body)) {
     if (not_checked_.size() >= kMaxKept) {
       not_checked_.clear();
     }

@@ -32,8 +32,8 @@ struct ScoutVerdict {
   // The helper said "ask the owner". The browser can't ask yet, so it stops.
   bool ask_owner = false;
   // False when no usable answer came: "couldn't check". Never kept for a
-  // host. Kept two seconds for the one address asked about, so one page load
-  // doesn't wait for it twice.
+  // host. Kept two seconds for the one address asked about, and only when
+  // the helper itself said it, so one page load doesn't wait for it twice.
   bool checked = false;
   // The checker's one sentence. It never holds text from a page.
   std::string reason;
@@ -112,7 +112,8 @@ class ScoutHelperClient {
   // page load asks about its address twice in a row: the throttle, then the
   // request callback. Without this the second question waited a second time,
   // and a page whose check never answers opened after two seconds. The
-  // contract allows one.
+  // contract allows one. Not kept when the browser gave up waiting for the
+  // helper: see OnHelperAnswered().
   std::map<std::string, base::TimeTicks> not_checked_;
   base::WeakPtrFactory<ScoutHelperClient> weak_factory_{this};
 };
