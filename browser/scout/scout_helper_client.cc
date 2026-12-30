@@ -42,6 +42,8 @@ constexpr base::TimeDelta kMaxWait = base::Milliseconds(1200);
 // most parts come from the same host.
 constexpr base::TimeDelta kKeepFor = base::Seconds(5);
 constexpr size_t kMaxKept = 256;
+// "Couldn't check" is reused this long, and only for the same address.
+constexpr base::TimeDelta kKeepNotCheckedFor = base::Seconds(2);
 constexpr size_t kMaxAnswerBytes = 16 * 1024;
 constexpr size_t kMaxReasonChars = 300;
 
@@ -201,6 +203,14 @@ std::optional<ScoutVerdict> ScoutHelperClient::AnswerNow(const GURL& url) {
   }
   auto it = kept_.find(HostWithoutFinalDots(url));
   if (it == kept_.end()) {
+    // The same address couldn't be checked a moment ago: don't wait again.
+    auto failed = not_checked_.find(QuestionFor(url).spec());
+    if (failed != not_checked_.end()) {
+      if (failed->second > base::TimeTicks::Now()) {
+        return CouldNotCheck();
+      }
+      not_checked_.erase(failed);
+    }
     return std::nullopt;
   }
   if (it->second.until <= base::TimeTicks::Now()) {
@@ -270,7 +280,14 @@ void ScoutHelperClient::OnHelperAnswered(const std::string& question,
   if (found == pending_.end()) {
     return;
   }
-  // "Couldn't check" is never kept: the next request asks again.
+  // "Couldn't check" is never kept for the host. It is kept two seconds for
+  // this one address, so the same page load doesn't wait a second time.
+  if (keep_answers_ && !verdict.checked) {
+    if (not_checked_.size() >= kMaxKept) {
+      not_checked_.clear();
+    }
+    not_checked_[question] = base::TimeTicks::Now() + kKeepNotCheckedFor;
+  }
   if (keep_answers_ && verdict.checked && CoversHost(body)) {
     if (kept_.size() >= kMaxKept) {
       kept_.clear();
