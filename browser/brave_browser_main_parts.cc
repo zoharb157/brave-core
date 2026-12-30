@@ -58,6 +58,7 @@
 
 #if !BUILDFLAG(IS_ANDROID)
 #include "brave/browser/infobars/brave_confirm_p3a_infobar_delegate.h"
+#include "brave/browser/scout/scout_known_fakes.h"
 #include "brave/browser/infobars/brave_sync_account_deleted_infobar_delegate.h"
 #include "brave/browser/infobars/sync_cannot_run_infobar_delegate.h"
 #include "chrome/browser/ui/browser.h"
@@ -103,6 +104,10 @@ void ChromeBrowserMainParts::PreBrowserStart() {
 
 void ChromeBrowserMainParts::PostBrowserStart() {
   ChromeBrowserMainParts_ChromiumImpl::PostBrowserStart();
+
+  // Scout trial: start reading the browser's own copy of the known fakes
+  // now, not when the first page is opened.
+  scout::ScoutKnownFakes::Get();
 
 #if BUILDFLAG(ENABLE_TOR)
   ProfileManager* profile_manager = g_browser_process->profile_manager();

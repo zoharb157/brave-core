@@ -16,6 +16,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/values.h"
+#include "brave/browser/scout/scout_known_fakes.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/net/system_network_context_manager.h"
 #include "content/public/browser/browser_thread.h"
@@ -215,6 +216,22 @@ std::optional<ScoutVerdict> ScoutHelperClient::AnswerNow(const GURL& url) {
     verdict.checked = true;
     return verdict;
   }
+  // While the browser's own copy of the known fakes is still being read at
+  // start-up, nothing is answered: the caller holds the page or the request
+  // and calls Ask(), which waits for the read.
+  if (!ScoutKnownFakes::Get()->ready()) {
+    return std::nullopt;
+  }
+  // The browser's own copy of the known fakes comes first. A fake we already
+  // know is stopped whatever the helper says, and when it says nothing.
+  if (std::optional<std::string> reason =
+          ScoutKnownFakes::Get()->ReasonIfFake(url)) {
+    ScoutVerdict verdict;
+    verdict.checked = true;
+    verdict.stop = true;
+    verdict.reason = *reason;
+    return verdict;
+  }
   auto it = kept_.find(HostWithoutFinalDots(url));
   if (it == kept_.end()) {
     // The same address couldn't be checked a moment ago: don't wait again.
@@ -234,8 +251,23 @@ std::optional<ScoutVerdict> ScoutHelperClient::AnswerNow(const GURL& url) {
   return it->second.verdict;
 }
 
+void ScoutHelperClient::AskWhenFakesAreRead(const GURL& url,
+                                            AnswerCallback callback) {
+  if (std::optional<ScoutVerdict> known = AnswerNow(url)) {
+    std::move(callback).Run(*known);
+    return;
+  }
+  Ask(url, std::move(callback));
+}
+
 void ScoutHelperClient::Ask(const GURL& url, AnswerCallback callback) {
   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
+  if (!ScoutKnownFakes::Get()->ready()) {
+    ScoutKnownFakes::Get()->WhenReady(
+        base::BindOnce(&ScoutHelperClient::AskWhenFakesAreRead,
+                       weak_factory_.GetWeakPtr(), url, std::move(callback)));
+    return;
+  }
   const GURL question_url = QuestionFor(url);
   const std::string question = question_url.spec();
 

@@ -106,6 +106,8 @@ brave_chrome_browser_sources = [
   "//brave/browser/brave_shell_integration.cc",
   "//brave/browser/scout/scout_helper_client.cc",
   "//brave/browser/scout/scout_helper_client.h",
+  "//brave/browser/scout/scout_known_fakes.cc",
+  "//brave/browser/scout/scout_known_fakes.h",
   "//brave/browser/scout/scout_trial_navigation_throttle.cc",
   "//brave/browser/scout/scout_trial_navigation_throttle.h",
   "//brave/browser/scout/scout_trial_request_check.cc",

@@ -74,6 +74,9 @@ class ScoutHelperClient {
   void Ask(const GURL& url, AnswerCallback callback);
 
  private:
+  // Asked while the known fakes were still being read: look again, then ask.
+  void AskWhenFakesAreRead(const GURL& url, AnswerCallback callback);
+
   friend class base::NoDestructor<ScoutHelperClient>;
 
   struct Pending {
