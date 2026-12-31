@@ -38,7 +38,7 @@ namespace scout {
 //
 // The rules are those of knownFakes() in phish-guard's
 // service/known-fakes.mjs, written again here:
-// - A source read more than seven days ago doesn't count.
+// - An old list counts like a new one, until a new one replaces it.
 // - A listed host is a fake, with or without "www." and a final dot.
 // - A listed page is a fake, also when something is added to its link.
 //
@@ -68,8 +68,8 @@ class ScoutKnownFakes {
   ScoutKnownFakes& operator=(const ScoutKnownFakes&) = delete;
 
   // The one sentence to show when this address is a known fake. Nullopt when
-  // it isn't listed, and also when nothing can be said: no file, not read
-  // yet, or every source too old.
+  // it isn't listed, and also when nothing can be said: no file, or not read
+  // yet.
   std::optional<std::string> ReasonIfFake(const GURL& url) const;
 
   // False while a file was named and its first read isn't over. True when no

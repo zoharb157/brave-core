@@ -26,8 +26,6 @@ namespace scout {
 namespace {
 
 constexpr char kFileVariable[] = "SCOUT_FAKES_FILE";
-// What only an old copy of a list says doesn't count.
-constexpr base::TimeDelta kTooOld = base::Days(7);
 constexpr base::TimeDelta kReadAgainEvery = base::Minutes(10);
 // The real list was 17 MB on 30 December 2026. This leaves room to grow.
 constexpr size_t kMaxFileBytes = 512 * 1024 * 1024;
@@ -191,40 +189,21 @@ std::unique_ptr<ScoutKnownFakes::List> ReadList(const base::FilePath& path,
     const std::string* read_at =
         about.is_dict() ? about.GetDict().FindString("read_at") : nullptr;
     base::Time when;
-    // A source with no time, or one we can't read, never counts.
+    // Kept for the log only. How old a source is changes no answer.
     if (read_at && base::Time::FromUTCString(read_at->c_str(), &when)) {
       list->sources.emplace_back(letter, when);
     }
-  }
-  // A list is kept even when every source is too old today: it says nothing
-  // then, and the log says so once per read.
-  bool any_fresh = false;
-  for (const auto& [letter, when] : list->sources) {
-    any_fresh = any_fresh || base::Time::Now() - when < kTooOld;
-  }
-  if (!any_fresh) {
-    LOG(ERROR) << "Scout known fakes: every list in " << path.value()
-               << " was read more than seven days ago, or has no time. The "
-                  "browser's own copy says nothing until a newer file comes.";
   }
   ReadMap(hosts, &list->hosts);
   ReadMap(pages, &list->pages);
   return list;
 }
 
+// An old list counts like a new one, until a new one replaces it. So being
+// named is enough, whichever list names the address and however old it is.
 bool Listed(const std::unordered_map<std::string, std::string>& map,
-            const std::string& key,
-            const std::vector<std::string_view>& fresh) {
-  auto it = map.find(key);
-  if (it == map.end()) {
-    return false;
-  }
-  for (std::string_view letter : fresh) {
-    if (it->second.find(letter) != std::string::npos) {
-      return true;
-    }
-  }
-  return false;
+            const std::string& key) {
+  return map.find(key) != map.end();
 }
 
 }  // namespace
@@ -295,22 +274,11 @@ std::optional<std::string> ScoutKnownFakes::ReasonIfFake(
   if (!list_) {
     return std::nullopt;
   }
-  // Each source by when it was read, not by when the file was made.
-  const base::Time now = base::Time::Now();
-  std::vector<std::string_view> fresh;
-  for (const auto& [letter, read_at] : list_->sources) {
-    if (now - read_at < kTooOld) {
-      fresh.push_back(letter);
-    }
-  }
-  if (fresh.empty()) {
-    return std::nullopt;  // Too old to say anything.
-  }
   const std::string host = BareHost(url);
   if (host.empty()) {
     return std::nullopt;
   }
-  if (Listed(list_->hosts, host, fresh)) {
+  if (Listed(list_->hosts, host)) {
     return kHostReason;
   }
   const std::string page = PageOf(url, host);
@@ -319,8 +287,8 @@ std::optional<std::string> ScoutKnownFakes::ReasonIfFake(
   }
   // A page listed without a query stays a fake when something is added to its
   // link: scams often add the victim's email address there.
-  if (Listed(list_->pages, page, fresh) ||
-      Listed(list_->pages, page.substr(0, page.find('?')), fresh)) {
+  if (Listed(list_->pages, page) ||
+      Listed(list_->pages, page.substr(0, page.find('?')))) {
     return kPageReason;
   }
   return std::nullopt;
